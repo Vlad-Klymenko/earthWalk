@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import clip from 'polygon-clipping';
 import { CAMPUS } from '../dist/campus-enhancements.js';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
-import { BUSINESS_ID, BUSINESS_ARCHITECT, businessGeometry, businessCanopyFaces } from '../dist/business-data.js';
+import { BUSINESS_ID, BUSINESS_ARCHITECT, businessGeometry, businessCanopyFaces, businessAwningGeometry } from '../dist/business-data.js';
 import { buildingAppearance } from '../dist/visual-data.js';
 import { terrainHeight } from '../dist/terrain.js';
 const b=CAMPUS.buildings.find(b=>b.id===BUSINESS_ID),raw=SOURCE.buildings.find(q=>q.id===b.id),g=businessGeometry(b);
@@ -49,4 +49,48 @@ test('sloping entrance canopy faces point outward so its deep fascia is visible'
   assert.ok(normal(mesh.top)[1]>0);assert.ok(normal(mesh.bottom)[1]<0);
   const centre=[...mesh.top,...mesh.bottom].reduce((a,p)=>a.map((v,i)=>v+p[i]/8),[0,0,0]);
   for(const face of mesh.sides){const n=normal(face),mid=face.reduce((a,p)=>a.map((v,i)=>v+p[i]/4),[0,0,0]);assert.ok(n.reduce((s,v,i)=>s+v*(mid[i]-centre[i]),0)>0,'fascia normal points away from canopy interior');}
+});
+
+test('Business glass awning panels preserve southern extent and the separate western canopy gap',()=>{
+  for(const face of g.faces){
+    const awning=businessAwningGeometry(g,face);
+    if(face.kind!=='south-grid'){assert.equal(awning,null);continue;}
+    assert.ok(awning.panels.length>0);
+    const au=g.local(face.a).u,cu=g.local(face.c).u;
+    for(const panel of awning.panels){
+      assert.ok(panel.d1>panel.d0&&panel.d0>=0&&panel.d1<=face.len);
+      assert.equal(panel.y,g.awningHeight);assert.equal(panel.near,.08);assert.equal(panel.far,g.awningDepth);
+      const us=[panel.d0,panel.d1].map(d=>au+(cu-au)*d/face.len);
+      assert.ok(Math.max(...us)<=g.canopy.u-g.canopy.width/2||Math.min(...us)>=g.canopy.u+g.canopy.width/2,'glass avoids western canopy');
+    }
+    for(const span of awning.spans){
+      const panels=awning.panels.filter(p=>p.d0>span.d0&&p.d1<span.d1);
+      const covered=panels.reduce((sum,p)=>sum+p.d1-p.d0,0);
+      assert.ok(Math.abs(covered+panels.length*awning.joint-(span.d1-span.d0))<1e-7,'only panel joints remove coverage');
+      for(let i=1;i<panels.length;i++)assert.ok(Math.abs(panels[i].d0-panels[i-1].d1-awning.joint)<1e-7);
+    }
+  }
+});
+
+test('Business canopy beams sit above glass and clamps join beams to panels with clear headroom',()=>{
+  for(const face of g.faces){
+    const awning=businessAwningGeometry(g,face);if(!awning)continue;
+    for(const support of awning.supports){
+      assert.ok(support.bottom>awning.y&&support.top>support.bottom);
+      assert.ok(support.near<=awning.near&&support.far<awning.far);
+      assert.ok(support.clamps.length===2||support.clamps.length===4,'end supports clamp only existing glazing');
+      const pierPitch=face.len/Math.max(1,Math.round(face.len/3));
+      assert.ok(Math.abs(support.d/pierPitch-Math.round(support.d/pierPitch))<1e-8,'beam root meets an existing white pier');
+      for(const clamp of support.clamps){
+        assert.ok(clamp.bottom<awning.y&&clamp.top>support.top,'clamp connects glazing and beam');
+        assert.ok(Math.abs(clamp.side)-clamp.width/2<=support.width/2+1e-9,'plate contacts beam side');
+        assert.ok(clamp.offset-clamp.depth/2>support.near&&clamp.offset+clamp.depth/2<support.far);
+        assert.ok(awning.panels.some(panel=>support.d+clamp.side-.05>=panel.d0&&support.d+clamp.side+.05<=panel.d1),'clamp pad rests on a sheet');
+      }
+    }
+    for(const panel of awning.panels)for(const d of [panel.d0,(panel.d0+panel.d1)/2,panel.d1])for(const off of [0,awning.soffitDepth]){
+      const t=d/face.len,x=face.a.x+(face.c.x-face.a.x)*t+face.normal.x*off,z=face.a.z+(face.c.z-face.a.z)*t+face.normal.z*off;
+      assert.ok(g.base+awning.soffitBottom-terrainHeight(x,z)>.22+3.2,'paving plus standing/jumping clearance');
+    }
+  }
 });

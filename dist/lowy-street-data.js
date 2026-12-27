@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=3b14066234f0';
-import {medicalGeometry} from './medical-data.js?v=3b14066234f0';
-import {lowyFacadeFaces,LOWY_ID} from './lowy-facade-data.js?v=3b14066234f0';
-import {framePoint} from './geometry.js?v=3b14066234f0';
+import {CAMPUS as RAW} from './campus-data.js?v=411063f16051';
+import {medicalGeometry} from './medical-data.js?v=411063f16051';
+import {lowyFacadeFaces,LOWY_ID} from './lowy-facade-data.js?v=411063f16051';
+import {framePoint} from './geometry.js?v=411063f16051';
 export const LOWY_STREET_BUILDING=RAW.buildings.find(b=>b.id===LOWY_ID);
 export const LOWY_STREET_GEOMETRY=medicalGeometry(LOWY_STREET_BUILDING);
 export const LOWY_STREET_FRAME=LOWY_STREET_GEOMETRY.frame;

@@ -1,0 +1,20 @@
+{
+  "title": "Quadrangle tower visual review for next geometry pass",
+  "reviewedOn": "2026-12-27",
+  "photo": "https://digitalcollections.library.unsw.edu.au/assets/display/351322-max?u=a79e1995ac20e569308dcda55c39c49e",
+  "page": "https://digitalcollections.library.unsw.edu.au/nodes/view/125890",
+  "sha256": "58c3ac770e4929502013d8d24f506d0692c53489bd18e75f1d2b021d001cb580",
+  "observations": [
+    "Projecting central sundial/lower-window bay, recessed flanking strips and shoulders are absent from the constant-section model.",
+    "Upper louvre opening has four pale panels in a2x2 arrangement.",
+    "Broad pale crown beams differ from current thin dark bars.",
+    "Source circular gallery opening differs from the current top-only elliptical arch."
+  ],
+  "status": "Research only; geometry not changed. Exact component dimensions remain unverified.",
+  "unavailableSources": [
+    "quad-courtyard-2019 HTTP403",
+    "quad-courtyard-2010 HTTP403",
+    "quad-lawn HTTP403"
+  ],
+  "accessNote": "Each failed photo retrieval stopped; independent official archive image succeeded. Archive record-page metadata was not available, so capture date remains unverified."
+}

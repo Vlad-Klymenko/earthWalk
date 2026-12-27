@@ -1,5 +1,5 @@
-import { orientedFrame, clipFrameStrip } from './geometry.js?v=3b14066234f0';
-import { buildingBase } from './terrain.js?v=3b14066234f0';
+import { orientedFrame, clipFrameStrip } from './geometry.js?v=411063f16051';
+import { buildingBase } from './terrain.js?v=411063f16051';
 
 export const POOL_ID='osm-way-45604576',GYM_ID='osm-way-45604587';
 const heading=(a,b)=>Math.atan2(b.x-a.x,a.z-b.z);

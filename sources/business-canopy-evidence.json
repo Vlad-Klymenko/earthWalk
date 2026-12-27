@@ -1,0 +1,55 @@
+{
+  "title": "Business School southern glass canopy structure",
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {
+      "id": "business-east-lobby-official",
+      "url": "https://www.unsw.edu.au/business/our-research/research-centres-institutes",
+      "photo": "https://www.unsw.edu.au/content/unsw-sites/au/en/business/our-research/research-centres-institutes/_jcr_content/root/responsivegrid-layout-fixed-width/responsivegrid-full-top/column_layout_copy/par_1/tabs_copy/item_1792730468442/par_1/column_layout_copy/par_1/column_layout_472864/par_2_1_25/image.coreimg.jpeg/1794274692142/2018-09-business-school-exterior-0003.jpeg",
+      "file": "official-research.jpeg",
+      "sha256": "57788e43b8de37c162287a67b3285a687c21544f4acac0ef1aa9f173e6f45ba6",
+      "visuallyInspectedOn": "2026-12-27",
+      "observation": "Glazed southern East Lobby frontage, green-edged glass awning, stout white cantilever beams above glazing, paired upright brackets, tall framed windows and a separate shallow entrance stair. Exact stair position is not transferred to the existing western flight."
+    },
+    {
+      "id": "business-canopy-close-official",
+      "url": "https://www.unsw.edu.au/about-us/social-media",
+      "photo": "https://www.unsw.edu.au/content/unsw-sites/au/en/about-us/social-media/_jcr_content/root/responsivegrid-layout-fixed-width/responsivegrid-full-top/column_layout_copy_1026004788/par_3_2/column_layout/par_1/image.coreimg.jpeg/1757672895004/2019-02-business-school-exterior-0003.jpeg",
+      "file": "official-social.jpeg",
+      "sha256": "1441cb664a232869f99b60e41df516ca42c631b4a65ad35aca37f0916a061327",
+      "visuallyInspectedOn": "2026-12-27",
+      "observation": "Close southern walkway view: separate green-edged glass panels, white beams and paired upright clamps above glass, dark panelled soffit with round recessed lights and glazed ground frontage. Detailed component dimensions remain fitted estimates."
+    }
+  ],
+  "independentReview": "Both new official close-ups and three existing exterior references were visually inspected. A separate reviewer identified above-glass rectangular beams / paired clamps as the clearest mismatch with the former under-glass thin tubes.",
+  "reconstruction": {
+    "glassLevelAboveBase": 5.4,
+    "retainedProjectionMetres": 1.8,
+    "glassThicknessMetres": 0.022,
+    "panelJointMetres": 0.014,
+    "beamWidthMetres": 0.12,
+    "beamDepthMetres": 0.26,
+    "beamBottomAboveGlass": 0.18,
+    "clampPlateWidthMetres": 0.028,
+    "soffitBottomBelowGlass": 0.22,
+    "soffitProjectionMetres": 0.55,
+    "dimensionStatus": "All component dimensions, spacing, colours and lamp positions are fitted estimates, not measured construction data.",
+    "panelSpacing": "Shares existing southern white-pier grid: round(face length / 3 m) bays; end sheets clipped around western canopy."
+  },
+  "preservedEvidence": [
+    "Source building footprint and mapped 32 m / eight-level evidence remain separate from architect six-storey description.",
+    "Existing glass-awning extent and gap around western sloping canopy.",
+    "Western seven-tread flight, building collision, terrain and walking routes."
+  ],
+  "limits": [
+    "Historical photos do not establish current signage or access.",
+    "East Lobby steps are distinct from the west-entry flight; their exact location and grades are not reconstructed in this pass.",
+    "No source photo pixels are redistributed as textures.",
+    "Supported browser is unavailable; runtime visual review remains pending."
+  ],
+  "reviewCorrections": [
+    "Independent review found initial canopy beams between facade piers. Supports and sheet joints now share the existing white-pier stations.",
+    "End clamp pads are retained only where a glass sheet exists.",
+    "Shared source-vertex beam and crossbolts render once; both adjacent sheets retain their clamp plates."
+  ]
+}

@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=3b14066234f0';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=3b14066234f0';
-import { terrainHeight, buildingBase } from './terrain.js?v=3b14066234f0';
+import { CAMPUS as SOURCE } from './campus-data.js?v=411063f16051';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=411063f16051';
+import { terrainHeight, buildingBase } from './terrain.js?v=411063f16051';
 export const BUSINESS_ID='business-school';
 export const BUSINESS_ARCHITECT={url:'https://www.lahznimmo.com/australian-school-of-business-unsw',title:'lahznimmo / FJC · Heffron refurbishment, 2008',describedStoreys:6};
 export function businessGeometry(b){
@@ -37,4 +37,29 @@ export function businessCanopyFaces(g){
   const top=[point(-w,c.backV,c.back),point(-w,c.frontV-.35,c.front),point(w,c.frontV-.35,c.front),point(w,c.backV,c.back)];
   const bottom=[point(-w,c.backV,c.backBottom),point(-w,c.frontV,c.frontBottom),point(w,c.frontV,c.frontBottom),point(w,c.backV,c.backBottom)];
   return {top,bottom:[...bottom].reverse(),sides:top.map((p,i)=>{const j=(i+1)%4;return [bottom[j],top[j],p,bottom[i]];})};
+}
+
+// Photo-fitted glass canopy on the southern frontage. Keep its former extent
+// and the separate western entrance canopy gap; component sizes are estimates.
+export function businessAwningGeometry(g,face){
+  if(face.kind!=='south-grid')return null;
+  const au=g.local(face.a).u,cu=g.local(face.c).u,cuts=[0,1];
+  if(Math.abs(cu-au)>.01)for(const u of [g.canopy.u-g.canopy.width/2,g.canopy.u+g.canopy.width/2]){
+    const t=(u-au)/(cu-au);if(t>0&&t<1)cuts.push(t);
+  }
+  cuts.sort((a,b)=>a-b);
+  const spans=[],panels=[],supports=[],y=g.awningHeight,near=.08,far=g.awningDepth,joint=.014;
+  // These are the same stations as the existing southern white facade piers.
+  const gridCount=Math.max(1,Math.round(face.len/3)),gridPitch=face.len/gridCount;
+  const grid=Array.from({length:gridCount+1},(_,i)=>i*gridPitch);
+  for(let i=0;i<cuts.length-1;i++){
+    const l=cuts[i],r=cuts[i+1],u=au+(cu-au)*(l+r)/2;
+    if(Math.abs(u-g.canopy.u)<g.canopy.width/2)continue;
+    const d0=l*face.len,d1=r*face.len,bounds=[d0,...grid.filter(d=>d>d0+1e-7&&d<d1-1e-7),d1];
+    spans.push({d0,d1});
+    for(let k=0;k<bounds.length-1;k++)panels.push({d0:bounds[k]+joint/2,d1:bounds[k+1]-joint/2,y,near,far,thickness:.022,light:k%2===0});
+    for(const d of grid.filter(d=>d>=d0-1e-7&&d<=d1+1e-7&&(d0===0||d-.06>=d0)&&(d1===face.len||d+.06<=d1)))supports.push({d,near:0,far:far-.08,bottom:y+.18,top:y+.44,width:.12,
+      clamps:[.52,far-.22].flatMap(offset=>[-.074,.074].filter(side=>d+side-.05>=d0&&d+side+.05<=d1).map(side=>({side,offset,bottom:y-.035,top:y+.62,width:.028,depth:.13}))),reconstructed:true});
+  }
+  return {spans,panels,supports,y,near,far,joint,gridPitch,soffitBottom:y-.22,soffitTop:y-.02,soffitDepth:.55,reconstructed:true};
 }

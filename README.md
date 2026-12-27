@@ -2,7 +2,11 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Mathews teaching frontage
+## Latest visual update: Business School glass canopy
+
+The southern canopy now has separate green-edged glass panels, white rectangular beams above the glass, paired clamps and a dark panelled soffit with round lights. Two new official close-ups guide this correction. Existing canopy extent, western stairs and walking routes remain; fine dimensions are reconstructed. The reference library has 511 records. Browser visual review remains pending.
+
+## Previous visual update: Mathews teaching frontage
 
 The Library Walk side now has broader pale concrete bands and shorter recessed windows, correcting its overly glazed appearance. Horizontal board impressions, dark divided frames and rectangular blue-grey piers follow the official UNSW exterior photo. Four rows, source heights, terrain and walking routes remain. Detailed dimensions are fitted estimates; browser visual review remains pending.
 

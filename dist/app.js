@@ -1,9 +1,9 @@
-import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=3b14066234f0';
-import { CAMPUS } from './campus-enhancements.js?v=3b14066234f0';
-import { createGame } from './game.js?v=3b14066234f0';
-import { TERRAIN_SOURCE } from './terrain.js?v=3b14066234f0';
-import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=3b14066234f0';
-import { heightDescription } from './building-heights.js?v=3b14066234f0';
+import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=411063f16051';
+import { CAMPUS } from './campus-enhancements.js?v=411063f16051';
+import { createGame } from './game.js?v=411063f16051';
+import { TERRAIN_SOURCE } from './terrain.js?v=411063f16051';
+import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=411063f16051';
+import { heightDescription } from './building-heights.js?v=411063f16051';
 
 const $ = id => document.getElementById(id);
 let game, state, started = false, toastTimer, restoreAfterModal = false, mapProjection, selected;

@@ -1,4 +1,4 @@
-import { ELEVATION } from './elevation-data.js?v=3b14066234f0';
+import { ELEVATION } from './elevation-data.js?v=411063f16051';
 
 // Local campus coordinates: east +x, south +z. Elevations remain in real metres.
 const EARTH = 6371008.8, RAD = Math.PI / 180;
