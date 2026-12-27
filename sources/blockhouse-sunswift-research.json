@@ -1,0 +1,51 @@
+{
+  "title": "Blockhouse Sunswift showroom — research lead",
+  "researchedOn": "2026-12-27",
+  "status": "Primary text verified; exterior imagery and bay placement unverified",
+  "building": {
+    "id": "blockhouse",
+    "campusCode": "G6"
+  },
+  "sources": [
+    {
+      "url": "https://www.sunswift.com/",
+      "publisher": "Sunswift Racing",
+      "type": "Official team website",
+      "access": "Page text opened and read on 2026-12-27",
+      "observation": "The team lists its base as Room G14 in Blockhouse G6 on University Mall at UNSW Kensington. This identifies the building and room but does not establish the exterior entrance, frontage bay or public access.",
+      "observationWordCount": 35,
+      "imageryViewed": false
+    },
+    {
+      "url": "https://www.graphiteprojects.com.au/portfolio-item/unsw-g6-sunswift/",
+      "publisher": "Graphite Projects",
+      "type": "Contractor project account",
+      "access": "Page text opened and read on 2026-12-27; separate direct HTML retrieval returned HTTP 403",
+      "observation": "The contractor describes converting two teaching spaces in G6 into an electric vehicle workshop and showroom. Specified finishes include glossy epoxy flooring, slim aluminium transoms, perforated joinery panels, shadow lines and door jambs forming a continuous visual datum. These are written interior descriptions, not newly inspected visual evidence.",
+      "observationWordCount": 48,
+      "imageryViewed": false
+    }
+  ],
+  "existingModelContext": {
+    "reviewedFiles": [
+      "docs/visual-fidelity.md",
+      "dist/visual-data.js",
+      "dist/blockhouse-data.js"
+    ],
+    "finding": "Existing Blockhouse references cover its brick facade, upper glazing, southern recess, concrete stair shaft and northern canopy. They do not include the Sunswift showroom fitout.",
+    "sceneChanged": false,
+    "referenceLibraryChanged": false
+  },
+  "evidenceLimits": [
+    "No new photograph or Street View panorama was visually inspected during this research pass.",
+    "The named room cannot yet be assigned to a particular exterior bay from the verified sources.",
+    "No completion date, current facade treatment, dimensions, opening state or public access is established.",
+    "The existing footprint, source height tags and reconstruction dimensions remain unchanged."
+  ],
+  "nextVerification": [
+    "Inspect the contractor gallery in an available browser and identify a full exterior context photograph, if one exists.",
+    "Match any exterior showroom view to the unchanged Blockhouse footprint using visible building corners, the stair core and neighboring campus landmarks.",
+    "Check a dated public street-level view or official UNSW image for the same frontage before changing doors, signage or glazing.",
+    "Only add fitted geometry after the location and visible appearance are corroborated; keep all unfounded dimensions labelled as estimates."
+  ]
+}

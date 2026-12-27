@@ -1,5 +1,5 @@
-import * as THREE from './vendor/three.module.js?v=e9883400adb4';
-import {GLOBE} from './globe-data.js?v=e9883400adb4';
+import * as THREE from './vendor/three.module.js?v=5740aff8f98a';
+import {GLOBE} from './globe-data.js?v=5740aff8f98a';
 // An original procedural interpretation of the photographed organic tracery.
 // Both families spiral between oblique poles; no opaque sphere fills the cells.
 export function globeLatticeGeometry(){

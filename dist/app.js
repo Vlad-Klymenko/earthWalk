@@ -1,9 +1,9 @@
-import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=e9883400adb4';
-import { CAMPUS } from './campus-enhancements.js?v=e9883400adb4';
-import { createGame } from './game.js?v=e9883400adb4';
-import { TERRAIN_SOURCE } from './terrain.js?v=e9883400adb4';
-import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=e9883400adb4';
-import { heightDescription } from './building-heights.js?v=e9883400adb4';
+import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=5740aff8f98a';
+import { CAMPUS } from './campus-enhancements.js?v=5740aff8f98a';
+import { createGame } from './game.js?v=5740aff8f98a';
+import { TERRAIN_SOURCE } from './terrain.js?v=5740aff8f98a';
+import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=5740aff8f98a';
+import { heightDescription } from './building-heights.js?v=5740aff8f98a';
 
 const $ = id => document.getElementById(id);
 let game, state, started = false, toastTimer, restoreAfterModal = false, mapProjection, selected;
@@ -75,6 +75,9 @@ function choose(place) {
   const dimensions=heightDescription(building,visual);
   const height=dimensions?` ${dimensions.quantity}: ${dimensions.metres.toFixed(1)} m (${dimensions.label}).${building.heightNote?` ${building.heightNote}`:''}`:'';
   $('selected-description').textContent = (descriptions[place.id] || (place.description ? `${place.description}. Explore the exterior and nearby paths.` : 'A place on campus. Jump nearby, then explore on foot.')) + ` Ground: ${terrainHeight(place.x,place.z).toFixed(1)} m.`+height;
+  const locationLink=$('selected-location-source');
+  locationLink.hidden=!place.locationSource;
+  if(place.locationSource)locationLink.href=place.locationSource;
   const sourceLink=$('selected-height-source');
   sourceLink.hidden=!dimensions?.reference;
   if(dimensions?.reference){sourceLink.href=dimensions.reference.url;sourceLink.textContent=dimensions.reference.printedPage?`Height source · report p. ${dimensions.reference.printedPage} ↗`:(dimensions.reference.linkLabel||'Height source · OpenStreetMap part')+' ↗';}

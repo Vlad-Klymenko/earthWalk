@@ -1,0 +1,103 @@
+{
+  "implemented": "2026-11-08",
+  "visualObservationsRetainedFrom": "2026-11-04",
+  "accessNote": "This implementation uses photographs already inspected before the interruption. No fresh architect-image access or current-condition verification is claimed for 8 November.",
+  "architect": {
+    "url": "https://grimshaw.global/projects/education-and-science/unsw-hilmer-building/",
+    "description": "Architect describes full-height glazing, honed off-white cast GRC louvres angled in response to solar orientation, and a deep colonnade addressing Alumni Green. Project year 2015 is separate from image capture dates. Gallery credits Peter Bennetts."
+  },
+  "photographs": [
+    {
+      "id": "hilmer-frontal-fields",
+      "name": "Hilmer · rectangular blade fields and northern colonnade",
+      "url": "https://grimshaw.global/projects/education-and-science/unsw-hilmer-building/",
+      "photo": "https://grimshaw.global/assets/uploads/11053-n66-a3-2.jpg",
+      "notes": "Complete displayed architect overview inspected at fit-to-window size on 4 November 2026, then the lower facade inspected using the browser's native image zoom. Large rectangular groups of broad closed blades alternate with open blades / dark full-height glazing. A dark upper plant enclosure is distinct from the pale facade. Deep shaded colonnade, square posts and a ground-level blade screen are visible. Exact photo date, blade schedule, recess depth and levels unverified. The model uses an original fitted arrangement, not traced or copied photo pixels."
+    },
+    {
+      "id": "hilmer-edge-returns",
+      "name": "Hilmer · GRC edge returns, seams and recessed glazing",
+      "url": "https://grimshaw.global/projects/education-and-science/unsw-hilmer-building/",
+      "photo": "https://grimshaw.global/assets/uploads/11053-n1776.jpg",
+      "notes": "Entire displayed architect detail inspected on 4 November 2026: deep off-white blades with narrow raised / returned long edges, fine horizontal panel seams, small metal attachments, dark glazing and transoms. Original channel-like section, 0.88 m chord, illustrative seam pitch, fixing details and open / closed angles are fitted estimates; no fabrication profile or image pixels copied. Exact capture date and current condition unverified."
+    }
+  ],
+  "excludedObservation": {
+    "photo": "https://grimshaw.global/assets/uploads/11053-n46-1.jpg",
+    "notes": "Interior circulation photo was inspected but is not used to apply its perforated ceiling, stairs or furniture to the exterior colonnade. Interior rooms remain closed."
+  },
+  "preserved": {
+    "building": "hilmer",
+    "upperFootprintVertices": 6,
+    "heightSource": "Existing derived parapet RL 68.90 m minus existing DEM foundation, unchanged",
+    "planningSource": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-7518%2120190227T232843.857+GMT",
+    "retainedMainCladdingRL": 65.1,
+    "retainedPlantTopRL": 68.9,
+    "heightLimits": "Planning evidence is not asserted as an as-built survey. The 3.8 m plant-zone split remains an existing reconstruction. Original map tags, previous 22.4 m estimate, seven-level tag and paired-building bridge floors remain separate and unchanged.",
+    "footway": {
+      "id": "osm-way-767998739",
+      "width": 2.1,
+      "notes": "Source centreline lies inside the mapped upper footprint. New lower occupied regions, columns and ground blade profiles leave its full original width clear. All source path centrelines / widths remain unchanged."
+    },
+    "terrainAndTrees": "Original NSW DEM and public tree inventory positions unchanged. New ground follows the retained terrain using shared rendered / walking triangles."
+  },
+  "reconstruction": {
+    "upperFields": "Seven appearance fields; the former small upper blade strip is grouped with the field below. This changes visual blade grouping, not source floor-count or bridge-height evidence.",
+    "northPattern": "Original fitted rectangular open / closed groups informed by the overview, replacing the old sine-wave pattern. It approximates the character without claiming an exact panel schedule.",
+    "otherElevations": "East and south retain illustrative orientation fields with the new blade section. Western link-side glazing remains simplified; these elevations are not individually verified to the same detail as the north overview.",
+    "finChord": 0.88,
+    "finSectionDepth": 0.1425,
+    "nominalFinPitch": 1.0,
+    "finStandoff": 0.52,
+    "anglesRadians": {
+      "closed": 0.06,
+      "open": 1.32
+    },
+    "colonnadeDepth": 5.2,
+    "colonnadeCeilingRL": 33.14,
+    "ceilingReference": "Existing precinct anchor used as a fitted soffit level, not a measured Hilmer ceiling. Rendered soffit is 0.10 m below it; clearance is checked against the fitted paving.",
+    "floor": "Original NSW DEM triangles clipped to the fitted colonnade, lifted by 0.12 m. Rendering and walking share 119 triangles, replacing the unfinished dense 0.5 m resampling grid. No source raster samples or outside ground are changed.",
+    "squareColumns": "Six fitted 0.50 × 0.60 m columns outside the upper source boundary beneath the projecting facade. Positions are estimates selected to preserve the source footway and inventory tree roots. Their bases are embedded 0.02 m below the lowest rendered terrain-mesh corner of each footprint; the outside supports do not use the raised colonnade paving level.",
+    "groundScreen": "Original fitted fixed-blade screen sits farther inside the colonnade to preserve the complete mapped footway. Individual profiles have matching colliders; a second clear route remains behind them. Exact field width, setback, access gaps and present-day placement are not measured.",
+    "limits": "External approach steps, exact doors, ground-screen plan / access, blade fabrication details, rear facades, precise floor levels and current access remain incomplete or estimated. No photograph pixels are redistributed as scene textures.",
+    "frontBeam": {
+      "depth": 0.25,
+      "outwardProjection": 0.95,
+      "inwardOverlap": 0.15,
+      "notes": "Fitted edge connecting outside posts to the recessed soffit; source building outline unchanged."
+    }
+  },
+  "resumed": "2026-12-27",
+  "currentSourceChecks": {
+    "checked": "2026-12-27",
+    "architectDescription": "Re-read public Grimshaw project text: off-white GRC louvres, full-height glazing and Alumni Green colonnade. Image downloads returned HTTP 403; previous recorded visual observations retained without claiming a fresh photograph inspection.",
+    "mcicLocation": {
+      "url": "https://www.making.unsw.edu.au/access/contact-us/",
+      "finding": "UNSW Making lists Michael Crouch Innovation Centre (MCIC) Makerspace in Hilmer Building (E10). Search aliases lead to the reconstructed exterior colonnade, not an asserted exact door or interior."
+    }
+  },
+  "reviewCorrections": {
+    "date": "2026-12-27",
+    "method": "Independent code and geometry review; browser rendering and walking verification pending.",
+    "overlappingFootway": "The original footway mesh at DEM +0.22 m overlapped the new priority walking floor at DEM +0.12 m. Generated remnants now clip that rendered path at the colonnade boundary so the shared paving is the visible and walkable floor. Exterior path area, source centreline and width are unchanged; the boundary retains a reconstructed 0.10 m change of paving level.",
+    "floatingColumns": "The original column bases used DEM +0.12 m despite standing outside the paving on terrain rendered at DEM -0.08 m. Bases now extend to 0.02 m below the minimum terrain-mesh height across each support footprint.",
+    "sourceLimit": "These are model integration corrections, not newly measured site dimensions.",
+    "disconnectedColumnTops": "Outside posts previously ended beyond the source-boundary soffit. A fitted 0.25 m deep front beam now spans all six supports and overlaps the recessed soffit; it extends 0.95 m outward and 0.15 m inward from the northern source edge. Rendered and collision dimensions agree. Headroom and positive overlap are tested. This is reconstructed structural continuity, not a surveyed beam profile."
+  },
+  "verification": {
+    "date": "2026-12-27",
+    "assetRevision": "5740aff8f98a",
+    "automatedTests": {
+      "passed": 520,
+      "failed": 0,
+      "hilmerTests": 11
+    },
+    "sitePreparation": "501 references; asset versions prepared",
+    "syntaxAndWhitespace": "passed",
+    "generator": "byte-identical regeneration; 119 floor triangles; one clipped path; zero altered plaza or green layers",
+    "browser": "Not performed in this resumed pass: no browser session available",
+    "deployment": "User-requested release through existing GitHub Pages pipeline; workflow success and published bytes to be checked separately. Browser visual and walking review remains pending.",
+    "moduleGraph": "Game entry point and full imported module graph resolve successfully in Node; this is not a rendering test.",
+    "releaseException": "After disclosure of unavailable browser verification, the user requested a workaround and continuation. Automated checks and public-file verification are used for this release; no browser permissions are changed or bypassed."
+  }
+}

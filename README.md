@@ -2,7 +2,13 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Old Main main entrance and Falconer
+## Latest visual update: Hilmer facade and MCIC colonnade
+
+Resumed the unfinished Hilmer E10 model: rectangular fields of off-white GRC blades now have returned edges, panel seams and metal fixings over recessed glazing, with a separate dark rooftop plant zone. The northern ground floor opens into a shaded colonnade with square columns and a blade screen. Its original 2.1 m mapped footway remains clear, with a second passage behind the screen. Two searchable viewpoints reach the Alumni Lawn facade and colonnade; “MCIC” and “Michael Crouch Innovation Centre” find the exterior approach, linked to UNSW Making’s official location information.
+
+The paving now clips the original NSW DEM triangles instead of resampling a dense grid, keeping rendered and walking heights aligned with 119 floor triangles. Original building outlines, map tags, paths, tree records and planning-derived parapet remain. Blade arrangements, recess depth, columns and detailed levels are reconstructions informed by Grimshaw’s public project documentation; exact doors and current access are unverified. Regenerate with `node scripts/make-hilmer-colonnade.mjs`. The reference library has 501 records. Visual and walking verification remain pending. At the user’s request, this release uses automated checks and the GitHub Pages pipeline so it can be reviewed on mobile.
+
+## Previous visual update: Old Main main entrance and Falconer
 
 The main entrance has moved from the plain eastern corner to the central GIS return. A turned stair reaches the published RL33.59 floor beneath the DH35.80 door heads. The complete procedural Falconer now follows the catalogue’s14 ×5.5 ×0.2m envelope, including the sun, dove, cloud/rain, constellation and connecting rays. The western roof / upper window bands, fin, exact stair plan and artwork mounting remain estimates; the eastern survey bands and separate roof profile are retained. All 349 checks pass, with about 54 m of browser walking; the reference library has 413 records.
 
