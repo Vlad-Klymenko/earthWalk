@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import clip from 'polygon-clipping';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
 import { CAMPUS } from '../dist/campus-enhancements.js';
-import { mathewsGeometry, mathewsTowerFacade, MATHEWS_SHARED_LANE } from '../dist/mathews-data.js';
+import { mathewsGeometry, mathewsTowerFacade, mathewsPodiumFacade, MATHEWS_SHARED_LANE } from '../dist/mathews-data.js';
 import { MATHEWS_ROOFS, MATHEWS_LOWER, MATHEWS_TOWER, MATHEWS_ENTRY_FLOOR, MATHEWS_PODIUM_FACES, MATHEWS_SIRF_PAVING } from '../dist/mathews-parts.js';
 import { framePoint } from '../dist/geometry.js';
 import { terrainHeight } from '../dist/terrain.js';
@@ -120,4 +120,36 @@ test('Mathews long facade retains six bays, fourteen bands and attached rectangu
     }
   }
   assert.equal(mathewsTowerFacade(framePoint(g.frame,-18.2,.2),framePoint(g.frame,-18.2,15.3),g),null,'end-face pattern is unchanged');
+});
+
+test('Photographed Mathews podium has balanced solid and glazed bands only on Library Walk',()=>{
+  const observed=MATHEWS_PODIUM_FACES.map(({a,c})=>mathewsPodiumFacade(a,c,g)).filter(Boolean);
+  assert.equal(observed.length,2);
+  for(const f of observed){
+    assert.equal(f.rows.length,4);assert.equal(f.windows.length,f.bays*4);
+    for(const [i,row] of f.rows.entries()){
+      assert.equal(row.high,g.podiumRows[i].high,'retains prior opening head levels');
+      assert.ok(row.low>=g.entry.ceiling&&row.high<g.podiumHeight);
+      assert.ok((row.high-row.low)/3.2>=.45&&(row.high-row.low)/3.2<=.55,'roughly half-height glazing');
+    }
+    for(const w of f.windows)assert.ok(w.front-w.depth<f.front);
+  }
+  for(const [a,c] of [[[-38,24],[-38,-26]],[[-38,-26],[-18,-26]],[[-18,-26],[-18,0]],[[38,1],[38,26]]]){
+    assert.equal(mathewsPodiumFacade(framePoint(g.frame,...a),framePoint(g.frame,...c),g),null,'unobserved faces stay unchanged');
+  }
+});
+
+test('Mathews podium panels cover the facade without blocking inset glazing in either winding',()=>{
+  for(const face of MATHEWS_PODIUM_FACES)for(const reverse of [false,true]){
+    const f=mathewsPodiumFacade(...(reverse?[face.c,face.a]:[face.a,face.c]),g);if(!f)continue;
+    const rect=r=>[[r.d0,r.low],[r.d1,r.low],[r.d1,r.high],[r.d0,r.high],[r.d0,r.low]];
+    const panels=f.panels.map(r=>[rect(r)]),windows=f.windows.map(r=>[rect(r)]);
+    const full=[[[0,g.entry.ceiling],[f.length,g.entry.ceiling],[f.length,g.podiumHeight],[0,g.podiumHeight],[0,g.entry.ceiling]]];
+    const union=clip.union(...panels,...windows);
+    assert.ok(area(clip.difference(full,union))<1e-6);
+    assert.ok(area(clip.difference(union,full))<1e-6);
+    const sum=[...f.panels,...f.windows].reduce((sum,r)=>sum+(r.d1-r.d0)*(r.high-r.low),0);
+    assert.ok(Math.abs(sum-f.length*(g.podiumHeight-g.entry.ceiling))<1e-6);
+    for(const w of f.windows)assert.ok(area(clip.intersection([rect(w)],clip.union(...panels)))<1e-6);
+  }
 });

@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1ccd9d7ad9ab';
-import { buildingBase, terrainHeight } from './terrain.js?v=1ccd9d7ad9ab';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=3b14066234f0';
+import { buildingBase, terrainHeight } from './terrain.js?v=3b14066234f0';
 export const NEWTON_ID='osm-way-45489051',KEITH_ID='osm-way-45489639',PHYSICS_ID='osm-way-45489666';
 const frameFor=b=>orientedFrame(b.points,{x:-.16,z:1});
 const heading=(a,c)=>Math.atan2(c.x-a.x,a.z-c.z);

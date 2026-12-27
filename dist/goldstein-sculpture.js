@@ -1,5 +1,5 @@
-import * as THREE from './vendor/three.module.js?v=1ccd9d7ad9ab';
-import { GOLDSTEIN_ART } from './goldstein-courtyard-data.js?v=1ccd9d7ad9ab';
+import * as THREE from './vendor/three.module.js?v=3b14066234f0';
+import { GOLDSTEIN_ART } from './goldstein-courtyard-data.js?v=3b14066234f0';
 // Simplified, pierced figurative silhouettes reconstructed from the linked
 // public catalogue and restoration photographs; not a scan of the artwork.
 const figures=[

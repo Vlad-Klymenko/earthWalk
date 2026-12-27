@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=1ccd9d7ad9ab';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1ccd9d7ad9ab';
-import { buildingBase } from './terrain.js?v=1ccd9d7ad9ab';
+import { CAMPUS as SOURCE } from './campus-data.js?v=3b14066234f0';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=3b14066234f0';
+import { buildingBase } from './terrain.js?v=3b14066234f0';
 export const BLOCKHOUSE_ID='blockhouse';
 export const BLOCKHOUSE_PHOTO={url:'https://www.learningenvironments.unsw.edu.au/physical-spaces/k-g6',title:'UNSW Learning Environments · Blockhouse exterior'};
 export const BLOCKHOUSE_FRAME=orientedFrame(SOURCE.buildings.find(b=>b.id===BLOCKHOUSE_ID).points,{x:-.16,z:1});

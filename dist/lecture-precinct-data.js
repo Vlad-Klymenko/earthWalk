@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1ccd9d7ad9ab';
-import { buildingBase, terrainHeight } from './terrain.js?v=1ccd9d7ad9ab';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=3b14066234f0';
+import { buildingBase, terrainHeight } from './terrain.js?v=3b14066234f0';
 const frameFor=b=>orientedFrame(b.points,{x:-.16,z:1});
 export function civilGeometry(b){
   const frame=frameFor(b),base=buildingBase(b.points),bodyRoof=b.height-3,upperBase=7,rows=8;

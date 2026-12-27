@@ -2,6 +2,14 @@
 
 The goal remains a detailed, recognizable recreation of the entire main Kensington campus. This pass does not establish photorealistic accuracy for the whole campus.
 
+## Mathews teaching frontage: proportions and concrete — December 2026
+
+Two reviewers re-inspected the complete official UNSW Learning Environments exterior photograph. The model had 2.45 m glazing in each 3.2 m repeat (about 77%), whereas the photo shows broad pale concrete spandrels roughly comparable in height to the glazing. The Library Walk facade now uses 1.65 m-high openings (about 52% of each repeat), retaining four upper rows and the previous opening head heights. These proportions are fitted estimates, not measured elevations.
+
+The two southern source spans have real openings with 0.24 m inset glazing, four textured reveals, dark slate frames with divided panes and a transom, rectangular blue-grey piers, and procedural horizontal board impressions on the broad concrete fields. No photograph pixels are redistributed. Dedicated texture mapping follows local facade distance / height; the old front-mounted glass and line overlays are suppressed on these spans. Pier sections are fitted at 0.62 × 0.56 m, with a 0.22 m centre offset that intersects the wall.
+
+Source footprints, recorded height / level evidence, tower, roof parts, DEM, entrances, collision and walking routes remain. Other podium faces, blank end fields and the illustrative ground service-bay pattern are not claimed as newly resolved. The official photo does not establish exact current ground-bay use. Evidence and limits are recorded in `sources/mathews-podium-facade-evidence.json`; the linked reference library remains at 509 records. All 529 automated tests, site preparation, syntax and whitespace checks pass. Prepared asset revision: `3b14066234f0`. Two new tests cover photographed-face selection, retained head levels, glazing proportions, exact facade coverage and unobstructed recesses in either winding. Independent code review found no remaining blocker. Supported browser inventory remains empty, so runtime visual / lighting review is pending.
+
 ## Mathews tower: recessed glazing and rectangular piers — December 2026
 
 The complete dated 20 June 2014 facade photograph and official UNSW teaching-spaces exterior were retrieved and visually inspected again by two reviewers. The former renderer put glass 0.105 m in front of a continuous beige wall at 0.035 m. The photographs show narrow dark glazing behind concrete edges. The long tower faces now partition concrete around the existing window rectangles, with a fitted 0.28 m recess, four reveals, dark inset frames and taller lower-band transoms. Rectangular piers replace the pointed four-sided tube sections, with duplicate shared bay boundaries removed. Pier width 0.68 m, depth 0.60 m and centre offset 0.15 m are reconstructed; they intersect the wall plane.

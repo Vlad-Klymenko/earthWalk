@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=1ccd9d7ad9ab';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1ccd9d7ad9ab';
-import { buildingBase, terrainHeight } from './terrain.js?v=1ccd9d7ad9ab';
+import { CAMPUS as SOURCE } from './campus-data.js?v=3b14066234f0';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=3b14066234f0';
+import { buildingBase, terrainHeight } from './terrain.js?v=3b14066234f0';
 
 export const MATHEWS_ID='mathews';
 export const MATHEWS_SHARED_LANE={id:'osm-way-1384227356',renderWidth:5.8,url:'https://www.google.com/maps/@?api=1&map_action=pano&pano=Xg7JfVHtHLbiVeBYlHBtkg&heading=350&pitch=20'};
@@ -51,4 +51,22 @@ export function mathewsTowerFacade(a,c,g){
     let d=0;for(const w of cuts){panel(d,w.d0,low,high);d=w.d1;}panel(d,length,low,high);
   }
   return {length,front,windows,panels,piers,reconstructed:true};
+}
+
+// The Library Walk photograph supports this long, southern teaching frontage.
+// Other podium elevations retain their earlier illustrative window pattern.
+export function mathewsPodiumFacade(a,c,g){
+  const la=g.local(a),lc=g.local(c),length=Math.hypot(c.x-a.x,c.z-a.z);
+  if(Math.min(la.v,lc.v)<=23||Math.abs(lc.u-la.u)<=4)return null;
+  const bays=Math.max(1,Math.round(length/7.1)),pitch=length/bays,front=0,depth=.24;
+  const rows=g.podiumRows.map(row=>({low:row.high-1.65,high:row.high}));
+  const windows=[],panels=[];
+  for(let k=0;k<bays;k++)for(const row of rows)windows.push({d0:k*pitch+.55,d1:(k+1)*pitch-.55,...row,front,depth});
+  const levels=[...new Set([g.entry.ceiling,g.podiumHeight,...rows.flatMap(row=>[row.low,row.high])])].sort((a,b)=>a-b);
+  const panel=(d0,d1,low,high)=>{if(d1-d0>1e-8&&high>low)panels.push({d0,d1,low,high});};
+  for(let i=0;i<levels.length-1;i++){
+    const low=levels[i],high=levels[i+1],cuts=windows.filter(w=>w.low<high&&w.high>low).sort((a,b)=>a.d0-b.d0);
+    let d=0;for(const w of cuts){panel(d,w.d0,low,high);d=w.d1;}panel(d,length,low,high);
+  }
+  return {length,bays,pitch,rows,front,windows,panels,reconstructed:true};
 }

@@ -1,0 +1,38 @@
+{
+  "title": "Mathews Library Walk teaching frontage",
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {
+      "id": "mathews-entry",
+      "photo": "https://www.learningenvironments.unsw.edu.au/sites/default/files/styles/teaser_mobile/public/images/matthews.jpg?itok=37YmCdzA",
+      "file": "mathews-entry.jpg",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "07795efe357fe4d66f6f1ef77a17bc629b30b953f3a50d0d7cd7b7bb13a47156",
+      "observation": "Official photograph shows roughly comparable-height glazed bands and broad pale horizontal concrete spandrels. Recessed divided windows and flat rectangular piers are dark slate / blue-grey. The blank end fields show vertical markings, and ground bays contain mixed glazing / infill / service areas."
+    }
+  ],
+  "independentReview": "Two reviewers inspected the complete official photograph. A separate code review checked facade selection, reveal winding / UVs, frame placement, pier contact and suppression of old glass overlays.",
+  "reconstruction": {
+    "scope": "Only the two southern Library Walk source spans; other podium elevations retain prior illustrative treatment.",
+    "windowHeightMetres": 1.65,
+    "retainedPitchMetres": 3.2,
+    "glazingHeightFraction": 0.5156249999999999,
+    "previousGlazingHeightFraction": 0.765625,
+    "recessDepthMetres": 0.24,
+    "pierWidthMetres": 0.62,
+    "pierDepthMetres": 0.56,
+    "pierOffsetMetres": 0.22,
+    "material": "Procedural horizontal board impressions on pale concrete, slate-grey frames, blue-grey piers. No photograph pixels.",
+    "dimensionStatus": "Facade dimensions and colours are visual fits, not surveyed quantities."
+  },
+  "preservedEvidence": [
+    "Four upper rows and previous opening head levels.",
+    "Original mapped perimeter, reported maximum and separate OSM height / level evidence.",
+    "Tower, roof regions, terrain, entry recess, collision, planters and routes."
+  ],
+  "limits": [
+    "The photograph is historical; exact current bay-by-bay ground treatment remains unverified.",
+    "Unchanged end-wall pattern remains illustrative; this pass does not claim to resolve all blank fields or all elevations.",
+    "Supported browser inventory is empty. Runtime appearance / lighting review is pending."
+  ]
+}

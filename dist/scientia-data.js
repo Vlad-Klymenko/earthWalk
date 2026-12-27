@@ -1,5 +1,5 @@
-import {CAMPUS as RAW} from './campus-data.js?v=1ccd9d7ad9ab';
-import {buildingBase,terrainHeight} from './terrain.js?v=1ccd9d7ad9ab';
+import {CAMPUS as RAW} from './campus-data.js?v=3b14066234f0';
+import {buildingBase,terrainHeight} from './terrain.js?v=3b14066234f0';
 export const SCIENTIA_ID='osm-way-1178531037';
 export const SCIENTIA_NORTH_ID='osm-way-1116164557';
 export const SCIENTIA_SOURCE='https://fjcstudio.com/projects/john-niland-scientia-building/';
