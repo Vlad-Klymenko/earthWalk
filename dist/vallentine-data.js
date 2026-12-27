@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=a74430cc0b5f';
-import { buildingBase, terrainHeight } from './terrain.js?v=a74430cc0b5f';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=ab876df370f8';
+import { buildingBase, terrainHeight } from './terrain.js?v=ab876df370f8';
 export const VALLENTINE_ID='osm-way-45604879';
 export function vallentineGeometry(b){
   const frame=orientedFrame(b.points,{x:-.16,z:1}),base=buildingBase(b.points),east=frame.width/2;

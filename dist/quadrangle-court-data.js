@@ -1,8 +1,8 @@
-import {CAMPUS} from './campus-data.js?v=a74430cc0b5f';
-import {TREE_INVENTORY} from './tree-inventory-data.js?v=a74430cc0b5f';
-import {QUADRANGLE_ID,quadrangleGeometry} from './quadrangle-data.js?v=a74430cc0b5f';
-import {framePoint,frameRectangle} from './geometry.js?v=a74430cc0b5f';
-import {terrainHeight} from './terrain.js?v=a74430cc0b5f';
+import {CAMPUS} from './campus-data.js?v=ab876df370f8';
+import {TREE_INVENTORY} from './tree-inventory-data.js?v=ab876df370f8';
+import {QUADRANGLE_ID,quadrangleGeometry} from './quadrangle-data.js?v=ab876df370f8';
+import {framePoint,frameRectangle} from './geometry.js?v=ab876df370f8';
+import {terrainHeight} from './terrain.js?v=ab876df370f8';
 
 // ATG's completed-project exterior informs forms and materials, not surveyed
 // furniture coordinates. Retain the public inventory tree; fit the seat to it.

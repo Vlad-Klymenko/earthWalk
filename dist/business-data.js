@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=a74430cc0b5f';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=a74430cc0b5f';
-import { terrainHeight, buildingBase } from './terrain.js?v=a74430cc0b5f';
+import { CAMPUS as SOURCE } from './campus-data.js?v=ab876df370f8';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=ab876df370f8';
+import { terrainHeight, buildingBase } from './terrain.js?v=ab876df370f8';
 export const BUSINESS_ID='business-school';
 export const BUSINESS_ARCHITECT={url:'https://www.lahznimmo.com/australian-school-of-business-unsw',title:'lahznimmo / FJC · Heffron refurbishment, 2008',describedStoreys:6};
 export function businessGeometry(b){

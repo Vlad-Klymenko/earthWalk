@@ -1,6 +1,6 @@
-import {CAMPUS} from './campus-data.js?v=a74430cc0b5f';
-import {terrainHeight,buildingBase} from './terrain.js?v=a74430cc0b5f';
-import {orientedFrame,framePoint,frameRectangle,roundedFrameRectangle} from './geometry.js?v=a74430cc0b5f';
+import {CAMPUS} from './campus-data.js?v=ab876df370f8';
+import {terrainHeight,buildingBase} from './terrain.js?v=ab876df370f8';
+import {orientedFrame,framePoint,frameRectangle,roundedFrameRectangle} from './geometry.js?v=ab876df370f8';
 export const MATHEWS_PAVILIONS_ID='osm-relation-15937009-0';
 export const MATHEWS_PAVILIONS_REFERENCE='https://studentvip.com.au/unsw/kensington/maps/133719';
 export const MATHEWS_PAVILIONS_PANORAMA='https://www.google.com/maps/@-33.9173922,151.2344323,3a,90y,100t/data=!3m4!1e1!3m2!1sCIHM0ogKEICAgICmuczLEg!2e10';

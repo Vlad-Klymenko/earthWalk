@@ -368,17 +368,17 @@
     "geometry": "Fitted podium split, tower and ground shell clipped inside original perimeter; sloping white hood frames with faceted curved aperture corners; glass west bridge endpoints fitted to mapped buildings.",
     "bridge": "Planned span31.110 m and clear width2.800 m retained as independent evidence; reconstructed span between map endpoints differs. No interior route.",
     "terrain": "NSW5m DEM remains unchanged. Bounded reconstructed entrance, ramps and eastern plaza sit above it with solid retaining sides. Bounds stay inside existing DEM coverage.",
-    "limitations": "Eastern hospital bridge/buildings, water feature, exact terrace seating folds, detailed planting, signage, service cores and interiors remain incomplete. Historical levels and fitted geometry are not as-built survey data. Browser runtime visual QA pending.",
+    "limitations": "Eastern hospital bridge/buildings, water feature, exact terrace seating folds, detailed planting, remaining signage, service cores and interiors remain incomplete. Historical levels and fitted geometry are not as-built survey data. Browser runtime visual QA pending.",
     "entrance": "Planned FFL56.240 terrace and eight fitted170mm tapered L treads, closed revolving/hinged doors, warm panelled soffit and planted edge. Count, rise/run, door dimensions, terrace perimeter, column positions and handrail are reconstructed. Two fitted approach runs now reference Mod3 1:22 labels, joined by a level bend and terrain toe transition. Stepped corten beds and high-edge rails are reconstructed; see approachReconstruction.",
-    "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200, with fine framing. Upper notch finish remains simplified. Northern short elevation has4podium and5towerhood bays fromDA2001 and completedphoto.",
+    "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200. North facade corrected to three broad aperture groups in each podium/tower row, with unequal edge widths alternating between levels. Earlier4podium/5tower reading from oblique photos was incorrect and superseded by frontal completed photo.",
     "plaza": {
       "status": "Bounded original low-poly reconstruction, not as-built survey",
       "extent": "Fitted polygon follows entrance landing, east frontage and southern projection, maximum local u63; source plan eastern boundary approximatelyu62\u201364. Occupied ground footprint excluded.",
       "levels": "Western paving56.240; fitted grade break u45, east-rising1:40 plane reaches56.690 at u63. Historical lawnRL56.800. This does not claim one plane matching all source spot heights: Mod2 eastern56.635 and Mod3 sectionboundary56.790 are separate markers.",
       "stairs": "Three reconstructed186.7mm rises,450mm treads,4m clear nominal run width; fitted west edge location. Shared walking/render planes and continuous collision coverage.",
       "landscape": "Angular raised lawn with pale coping, three lawn palms and five southern palms, five corten beds, four timber bench runs and four dark lamps. Dimensions, plants/species/counts and fixture positions are photo-fitted. Original procedural geometry only; source pixels not copied.",
-      "terrain": "Retained DEM lies approximately2\u20134.3m below the planned plaza. Bounded solid retaining sides extend into it; entrance is reached through the existing fitted ramps. These exposed model boundaries are not photo-verified built walls; adjacent hospital context and northern lower terraces remain incomplete.",
-      "remaining": "Northern lower lawn terraces, eastern hospital bridge/buildings, water feature, detailed service entries and exact paving patterns remain incomplete. Later Mod4 landscape revisions unverified; browser runtime QA pending."
+      "terrain": "Retained DEM lies approximately2\u20134.3m below the planned plaza. Bounded solid retaining sides extend into it; entrance is reached through the existing fitted ramps. These exposed model boundaries are not photo-verified built walls; adjacent hospital context remains incomplete; northern lower terraces are now reconstructed.",
+      "remaining": "Eastern hospital bridge/buildings, water feature, detailed service entries and exact paving patterns remain incomplete. Later Mod4 landscape revisions unverified; browser runtime QA pending."
     },
     "lowerTerraces": {
       "status": "Original fitted reconstruction from completed photographs and historical plans; no as-built survey",
@@ -388,7 +388,9 @@
       "bank": "Eight fitted planted transition triangles have outer vertices at retained DEM+60mm and inner edge55.200 just below the lawn/copings. Outer edges interpolate between vertices and can differ by about22mm from DEM+60mm between samples. Extent stays north of lawn and within approximate northern planboundaryv-6.5. This is not a surveyed biofiltration/drainage design.",
       "landscape": "Four fitted young trees with open narrow-leaf clusters and original low-poly grass clumps. Species/counts/positions are not a tree inventory. Corten skin6mm visual offset prevents coplanar flicker at retained underlying wall.",
       "limitations": "Mod4 Design Levels North B-ASP-LA-1303 P (01 July2024) not obtained. 2021 landscape levels55.34/54.44/53.76 are historical context only, not merged into a verified current schedule. Eastern hospital context, finer seating folds, exact planting and drainage remain incomplete. Browser runtime visual QA pending."
-    }
+    },
+    "northFacade": "North only: three photo-fitted aperture groups, alternating stations, cheeks broad near head and narrow at sill, faceted rounded top returns, fine independent mullions. Cheek widths, radius, projection, depths and station ratios are fitted. Other elevations retain earlier simplified treatment pending equivalent evidence.",
+    "northSkySign": "White UNSW outline lettering in eastern group of north tower upper band, fitted(u17.9,v9.9), centreRL122.3, advancewidth4.8m. Licensed DejaVu Sans derivative approximates lettering; not exact UNSW typeface. This reduced fit is not the historical nominal6.260m sign dimension. East podium two-line HEALTH/TRANSLATION HUB sign remains unmodelled pending correction of its facade bays. No source pixels redistributed."
   },
   "entryAtriumEvidence": {
     "subject": "C29 northern entrance and central west atrium",
@@ -1452,5 +1454,264 @@
     "status": "16 HTH tests pass; actual mesh views coherent; no blocking geometry/collision defect found.",
     "bankJoin": "Endpoint-based interpolation differs from DEM+60mm by up to21.4mm between samples; disclosed as approximate.",
     "preview": "Slender foreground green shape is inset lawn cap across pale coping, not a stray triangle."
+  },
+  "northFacadeCorrection": {
+    "review_date": "2026-12-27",
+    "scope": "Read-only HTH visual audit after lower-terrace release.",
+    "priority": "Correct north facade aperture count, alternating row stations and rounded hood returns.",
+    "implementation_evidence": {
+      "file": "dist/hth-model.js",
+      "observed_code": "facade() uses constant j*width for every row; hood() receives no row phase and uses the same polygon each time. hthFacadeStyle currently specifies four north podium bays and five north tower bays.",
+      "consequence": "Identical vertically aligned apertures miss the prominent alternating north pattern."
+    },
+    "frontal_photo": {
+      "url": "https://images.adsttc.com/media/images/69b4/2f89/785c/2724/7893/1a48/large_jpg/unsw-health-translation-hub-architectus_16.jpg?1773416382",
+      "source_page": "https://www.archdaily.com/1039612/unsw-health-translation-hub-architectus/69b42f89785c272478931a48-unsw-health-translation-hub-architectus-photo",
+      "path": "/tmp/earthwalk-hth-research/archdaily-north-large.jpg",
+      "sha256": "45114f8b5cdd9cc8786aa3c59ba9974aa9b309e07a9abc3cfecba851c39b8e42",
+      "http_status": 200,
+      "viewed_pixels": true,
+      "observation": "Completed frontal north view shows three broad opening groups per visible podium and tower row. Two internal pale piers shift horizontally on alternate rows; edge openings therefore differ in width. Upper hood corners are rounded.",
+      "location": "North: hospital left/east, Wurth right/west, High Street tram tracks foreground.",
+      "dimensions_px": [
+        2000,
+        2883
+      ]
+    },
+    "correction_to_earlier_research": "Earlier four-podium/five-tower count was incorrect. The prior perspective view did not isolate the short north face reliably. The new frontal view should supersede that count; do not use old code as evidence.",
+    "image_fit": {
+      "status": "Approximate visual ratios, not survey; around +/-0.03 fractional tolerance.",
+      "reference": "Photo x normalized left-to-right across glazing face at mid-row, excluding projecting outer hood lip.",
+      "podium_lowest_visible_row_photo_pier_centres": [
+        0.38,
+        0.75
+      ],
+      "podium_next_row_photo_pier_centres": [
+        0.18,
+        0.6
+      ],
+      "tower_top_visible_row_photo_pier_centres": [
+        0.35,
+        0.72
+      ],
+      "tower_next_row_photo_pier_centres": [
+        0.19,
+        0.6
+      ],
+      "local_u_orientation": "Local +u points east, opposite photo left-to-right. Reverse fractions before assigning model stations.",
+      "podium_lowest_row_local_u_pier_centres": [
+        0.25,
+        0.62
+      ],
+      "podium_next_row_local_u_pier_centres": [
+        0.4,
+        0.82
+      ],
+      "tower_top_visible_row_local_u_pier_centres": [
+        0.28,
+        0.65
+      ],
+      "tower_next_row_local_u_pier_centres": [
+        0.4,
+        0.81
+      ],
+      "phase_warning": "Determine phase from actual level; photo top row is not renderer row zero. Three aperture groups need unequal edge widths, not identical equal thirds."
+    },
+    "closeup_sources": [
+      {
+        "published_primary_image_url": "https://cunneen.com.au/wp-content/uploads/2025/11/UNSW-HTH-skysign-nonilluminated.jpg",
+        "source_page": "https://cunneen.com.au/unsw-health-translation-hub/",
+        "local_path": "/tmp/earthwalk-hth-research/cunneen-UNSW-HTH-skysign-nonilluminated.jpg",
+        "sha256": "24c0085926471087401a62e4bec8787c9032e6e79076d4a55579d08f52b00a95",
+        "viewed_pixels": true,
+        "provenance_note": "Image downloaded by parent; corresponding primary image URL independently observed in page HTML."
+      },
+      {
+        "published_primary_image_url": "https://cunneen.com.au/wp-content/uploads/2025/11/UNSW-HTH-skysign-cunneen.jpg",
+        "source_page": "https://cunneen.com.au/unsw-health-translation-hub/",
+        "local_path": "/tmp/earthwalk-hth-research/cunneen-UNSW-HTH-skysign-cunneen.jpg",
+        "sha256": "0cb053a82de164b03c8ed45acce64a8a85f9ba51019642cb9f56b3c4ac65bed0",
+        "viewed_pixels": true,
+        "provenance_note": "Image downloaded by parent; corresponding primary image URL independently observed in page HTML."
+      },
+      {
+        "published_primary_image_url": "https://cunneen.com.au/wp-content/uploads/2025/11/UNSW-HTH-skysign-boomlift-install.jpg",
+        "source_page": "https://cunneen.com.au/unsw-health-translation-hub/",
+        "local_path": "/tmp/earthwalk-hth-research/cunneen-UNSW-HTH-skysign-boomlift-install.jpg",
+        "sha256": "79b8ab548d6e55c7d796462469367e4355ecd457a98b66c6af4981240dd29e27",
+        "viewed_pixels": true,
+        "provenance_note": "Image downloaded by parent; corresponding primary image URL independently observed in page HTML."
+      }
+    ],
+    "closeup_observation": "Cunneen close-ups show smooth rounded head returns, broad tapered pale cheeks, fine parallel underside ribs and narrow panel joints. The atrium close-up also shows an opaque/louvred band above tall glass; this is a separate future correction.",
+    "bounded_next_step": "Apply the corrected alternating three-group pattern to the verified north short faces. Round the hood outer/head profile with a small tessellation budget and preserve existing massing and ground routes. Do not propagate an unverified north phase to every facade.",
+    "other_deferred_gaps": "Eastern ground walls currently uniformly glazed, unlike large pale service/louvre fields in Leathwood429. Rooftop dark mesh/screen fields also vary by face. These require separate placement verification.",
+    "taper_correction": {
+      "observed": "Pale cheeks are broader near the head and narrower near the sill.",
+      "code_mismatch": "Current inner-left1.55 at bottom versus0.20 at top makes that cheek broadest at the bottom.",
+      "fit": "Reversing the inner-left taper is supported; proposed0.20bottom/1.3top and0.45radius are fitted dimensions.",
+      "scope": "North-face handedness must respect +u being opposite photo x. Other elevations need independent handedness checks; CCW traversal alone is not evidence of identical physical orientation."
+    }
+  },
+  "upperTerraceSignageResearch": {
+    "subject": "HTH Level8 north terrace and north/east facade signage",
+    "scope": "Read-only research. Public approved2023 plans and completed photographs; later Mod4 facade/signage/landscape revisions unverified. No repository edits.",
+    "sources": [
+      {
+        "key": "mod2-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod2-plans.pdf",
+        "sha256": "703ea62ec2979cd0b1653f4461b8da80b095ab7552e9771d440a36b6afab5299",
+        "download_status": 200
+      },
+      {
+        "key": "mod3-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2024/06/SSD-10822510-Mod-3-Approved-Plans.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod3-plans.pdf",
+        "sha256": "dc3442a85b534c300f39f7777413d44403af05e81aa064250949435a76b35a8a",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-consent",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510-MOD-4%2120250416T012359.395+GMT",
+        "local": "/tmp/earthwalk-hth-research/mod4-consent.pdf",
+        "sha256": "637012218d4468460553229e0fcf56ce8488507a30bf8e374efd34986a4e5a92",
+        "download_status": 200
+      }
+    ],
+    "photographs": [
+      {
+        "local": "/tmp/earthwalk-hth-research/architectus-1.jpg",
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-1600x1586.jpg",
+        "sha256": "0502f9194320c394fb65de30d5428fe1bb89d8da882282574d844840f0c8d762",
+        "inspected_pixels": true
+      },
+      {
+        "local": "/tmp/earthwalk-hth-research/archdaily-aerial-large.jpg",
+        "url": "https://images.adsttc.com/media/images/69b4/2f72/314f/664f/06ca/e9c9/large_jpg/unsw-health-translation-hub-architectus_2.jpg?1773416347",
+        "sha256": "b88bfbd7f22fbdca383edb10d47641a40ff0eb25d0bee9791eac22ecbe9870d4",
+        "inspected_pixels": true
+      }
+    ],
+    "additional_inspected_local_photos": [
+      "archdaily-38.jpg",
+      "cunneen-UNSW-HTH-skysign-vinyl.jpg",
+      "cunneen-UNSW-HTH-skysign-nonilluminated.jpg",
+      "cunneen-UNSW-HTH-skysign-lettering-illumination.jpg"
+    ],
+    "plan_images": [
+      {
+        "local": "/tmp/earthwalk-hth-research/mod2-level08.png",
+        "pdf": "mod2-plans",
+        "page1based": 12,
+        "drawing": "DA1009 C, Level08"
+      },
+      {
+        "local": "/tmp/earthwalk-hth-research/mod2-signage.png",
+        "pdf": "mod2-plans",
+        "page1based": 30,
+        "drawing": "DA9315 B, Signage"
+      }
+    ],
+    "terrace": {
+      "plan_observations": "Accessible roof terrace is at north end of tower, approximately gridsA-C/1-2.5. Plan labels indicative landscape zone and tenant design to be confirmed. Narrow east/west perimeter strips are maintenance-access-only with perimeter balustrade.",
+      "photo_observations": "Completed aerial shows clear glass balustrade with slender posts/rails, low planting along north/NE rim, and open paving behind. No large rooftop grove is visible. Specific planter compartments, furniture and plant species are unresolved.",
+      "levels_AHD": {
+        "floor": 92.9,
+        "historical_top_of_wall": 93.8
+      },
+      "fitted_model_zone": "North apron between current main north edge nearv0 and tower north edgev10, approximatelyu0..23.5. Bound planting/rail strips within actual HTH_PARTS.terrace polygon. Tall trees or a fully furnished terrace would exceed evidence.",
+      "priority": "Replace opaque perimeter with visibly transparent glazing and slender posts; add restrained low planting at north/NE edge later.",
+      "unavailable_current_plan": "Mod4 lists B-ASP-LA-1802 B, Planting Plan Level08 North,01July2024, but sheet not inspected."
+    },
+    "north_UNSW_sign": {
+      "observed": "White dimensional UNSW lettering mounted on glass near NE corner of tower NORTH face, within highest double-height-looking plant/top window band. Completed close view shows shallow external supports.",
+      "source": "Architectus1 aerial plus archdaily38 close view; Mod2 DA9315 B north elevation agrees on face and upper band.",
+      "current_frame_edge_uv": [
+        [
+          2,
+          10
+        ],
+        [
+          21,
+          10
+        ]
+      ],
+      "fitted_centre_uv": [
+        17,
+        10
+      ],
+      "facing_local": [
+        0,
+        -1
+      ],
+      "verified_band_AHD": [
+        118.42,
+        125.07
+      ],
+      "fitted_centre_RL": 122.3,
+      "historical_nominal_dimensions_m": {
+        "width": 6.26,
+        "height": 1.585
+      },
+      "fitting_limit": "Exact letter bounds/centre not dimensioned against current footprint. Historical width nearly fills one6.33m model group; completed photo sign occupies less than full glass bay. Scale to the corrected three-group north facade rather than force old nominal width through a pier. Approximate4.8-5.4m width is a visual-fit option, not measured."
+    },
+    "east_HTH_sign": {
+      "observed": "White two-line HEALTH / TRANSLATION HUB, right-aligned, near top of northernmost east-facing podium window group, immediately below L8 terrace. Aerial unmistakably places it east of NE corner, not north face.",
+      "source": "Architectus1 / ArchDaily aerial; Mod2 DA9315 B east elevation agrees with general podium location, but its three-line detail differs from completed lettering.",
+      "current_frame_edge_uv": [
+        [
+          23.45,
+          -0.33
+        ],
+        [
+          35.52,
+          32.01
+        ]
+      ],
+      "fitted_distance_along_edge_from_north_m": [
+        4,
+        5
+      ],
+      "fitted_centre_uv": [
+        25.2,
+        4.35
+      ],
+      "facing_local_approx": [
+        0.937,
+        -0.35
+      ],
+      "verified_band_AHD": [
+        87.4,
+        92.9
+      ],
+      "fitted_centre_RL": 91.1,
+      "historical_nominal_three_line_dimensions_m": {
+        "width": 7.21,
+        "height": 2.55
+      },
+      "fitting_limit": "Do not apply obsolete three-line aspect ratio. Fit actual two-line lettering inside corrected northernmost glazed group, avoiding opaque hood/piers; approximate5.6m wide by1.5m high is only a reconstruction starting point."
+    },
+    "other_signs_caution": {
+      "cunneen_vinyl": "Inspected image shows reverse UNSW vinyl viewed through ground lobby glass toward Wallace Wurth, not upper skysign.",
+      "cunneen_nonilluminated": "Single-line HEALTH TRANSLATION HUB above Minderoo lettering occupies another lower corner facade. Do not reuse this typography/stacking at the clearly photographed northeast L7 sign.",
+      "additional_faces": "Old DA9315 has south/west signs too; those require individually located completed photographs before detailed placement."
+    },
+    "renderer_risks": [
+      "Current hthFacadeStyle says4podium/5tower north groups; actual completed photo supports3broad groups. Correct grouping first so signs do not cross invented piers.",
+      "Use explicit surface placement and outward direction; north is\u2212v, east angled edge outward is approximately+.937u\u2212.35v.",
+      "Preserve letter shape without an opaque rectangular backing; these are individual letters on glass.",
+      "Do not let emissive sign material become an implausible bright daytime billboard."
+    ],
+    "evidence_limits": [
+      "All fitted coordinates/heights remain approximate; only bandRLs and historical nominal dimensions are plan-derived.",
+      "Mod4 DA9315 C dated09Dec2024 is listed but not inspected.",
+      "Photographs establish built appearance, not surveyed dimensions or exact plant inventory."
+    ]
+  },
+  "northFacadeIndependentReview": {
+    "status": "18 HTH tests independently passed; no blocking mesh, sign or walking defect. Three groups, alternating phase and corrected taper agree with frontal photo. Lettering faces outward, clears opaque hoods and includes font license.",
+    "repair": "Preserved earlier57-percent mullion station on non-north faces after reviewer identified unintended50-percent shift.",
+    "runtime": "Static real-mesh projections inspected. Browser runtime remains unverified."
   }
 }

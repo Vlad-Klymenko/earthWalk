@@ -12,17 +12,25 @@ export const HTH_TOWER_FIT=[[2,10],[21,10],[34.5,44],[34.5,88],[2,92]].map(([u,v
 export const HTH_GROUND_FIT=[[1,11],[20,11],[34,43],[34,73],[46,73],[46,93],[20,96],[1,98]].map(([u,v])=>hthPoint(u,v));
 export const HTH_COLUMNS=[[2,3.4],[20,3.4]].map(([u,v])=>hthPoint(u,v));
 export function hthLocal(p){const f=HTH_FRAME,dx=p.x-f.x,dz=p.z-f.z;return{u:dx*f.u.x+dz*f.u.z,v:dx*f.v.x+dz*f.v.z};}
-// DA2001 and completed north photograph: four broad podium / five tower
-// hoods on the SHORT north face, not a generic spacing on every elevation.
+// Completed frontal photographs supersede the earlier oblique-photo count.
+// Three broad aperture groups on the SHORT north face; unequal end bays
+// alternate between rows. Dimensions/stations are visual fits, not survey data.
 export function hthFacadeStyle(a,b,role){
  const length=Math.hypot(b.x-a.x,b.z-a.z),nx=(b.z-a.z)/length,nz=-(b.x-a.x)/length;
  const north=nx*HTH_FRAME.v.x+nz*HTH_FRAME.v.z<-.9;
  const p=hthLocal({x:(a.x+b.x)/2,z:(a.z+b.z)/2});
  const northFace=north&&p.v<11;
- return{count:northFace&&role==='podium'?4:northFace&&role==='tower'?5:Math.max(1,Math.round(length/3.25)),atrium:role==='podium'&&p.u>-2&&p.u<2.5&&p.v>40&&p.v<55};
+ return{northFace,role,count:northFace&&(role==='podium'||role==='tower')?3:Math.max(1,Math.round(length/3.25)),atrium:role==='podium'&&p.u>-2&&p.u<2.5&&p.v>40&&p.v<55};
 }
 // Endpoints fitted to the two independently mapped shells, not georeferenced
 // drawing coordinates. The source's 31.110 m dimension remains separate.
 export const HTH_BRIDGE={a:{x:711.1,z:-65.7},b:hthPoint(1.1,60),width:3.2,clearWidth:2.8,plannedSpan:31.11,westFloor:65.53,eastFloor:65.2,roof:68.773,soffit:64.702};
 const view=hthPoint(32,-17),target=hthPoint(15,35);
 export const HTH_VIEW={id:'health-translation-hub',name:'Health Translation Hub',code:'C29',kind:'building',...view,heading:Math.atan2(target.x-view.x,view.z-target.z),pitch:.55,showSign:false,description:'C29 · Completed 2025. Stepped research tower and sculpted white window hoods. Public 2023 planned parapet RL125.07 m AHD; later revised elevations and as-built levels unverified. Detailed geometry reconstructed from Architectus photographs.'};
+
+// Ratios run NW→NE (+u), reversing photo-left→right when looking south.
+// Podium row0 is L2→L3; tower row6 is the taller top band in the model.
+export function hthNorthBays(length,row,role){
+ const stations=role==='tower'?(row%2?[0,.40,.81,1]:[0,.28,.65,1]):(row%2?[0,.40,.82,1]:[0,.25,.62,1]);
+ return stations.slice(0,-1).map((t,i)=>({start:t*length,width:(stations[i+1]-t)*length}));
+}

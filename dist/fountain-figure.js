@@ -1,5 +1,5 @@
-import * as THREE from './vendor/three.module.js?v=a74430cc0b5f';
-import {CHANCELLOR_ART} from './chancellors-garden-data.js?v=a74430cc0b5f';
+import * as THREE from './vendor/three.module.js?v=ab876df370f8';
+import {CHANCELLOR_ART} from './chancellors-garden-data.js?v=ab876df370f8';
 // A small low-poly interpretation of the photographed reclining copper form,
 // constrained to catalogue dimensions. This is not a scan or exact replica.
 export function fountainFigureGeometry(){

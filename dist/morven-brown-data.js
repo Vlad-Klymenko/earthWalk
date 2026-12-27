@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=a74430cc0b5f';
-import { orientedFrame, framePoint } from './geometry.js?v=a74430cc0b5f';
-import { buildingBase } from './terrain.js?v=a74430cc0b5f';
+import { CAMPUS as SOURCE } from './campus-data.js?v=ab876df370f8';
+import { orientedFrame, framePoint } from './geometry.js?v=ab876df370f8';
+import { buildingBase } from './terrain.js?v=ab876df370f8';
 export const MORVEN_ID='osm-relation-2328645-0';
 export const MORVEN_PHOTO={url:'https://www.unsw.edu.au/arts-design-architecture/our-schools/education/about-us/contact-us',title:'UNSW School of Education · Morven Brown courtyard'};
 export function morvenGeometry(b){

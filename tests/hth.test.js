@@ -92,7 +92,7 @@ test('north facade uses the observed broad hood counts and the mapped atrium sta
  for(const [role,parts] of [['podium',HTH_PARTS.main],['tower',HTH_PARTS.tower]])for(const p of parts){
   const r=p.points;for(let i=0;i<r.length;i++){
    const a=r[i],b=r[(i+1)%r.length],t=hthFacadeStyle(a,b,role),pa=hthLocal(a),pb=hthLocal(b);
-   if(Math.abs(pa.v-pb.v)<.6&&Math.max(pa.v,pb.v)<11){assert.equal(t.count,role==='podium'?4:5);treatments.push(role);}
+   if(Math.abs(pa.v-pb.v)<.6&&Math.max(pa.v,pb.v)<11){assert.equal(t.count,3);treatments.push(role);}
    if(t.atrium){assert.ok((pa.u+pb.u)/2>-2&&(pa.u+pb.u)/2<2.5);treatments.push('atrium');}
   }
  }
@@ -292,4 +292,37 @@ test('lower transition surfaces use the actual rendered triangle planes and fini
   }
   assert.ok(found,'real transition top found');
  }
+});
+
+// Sample the built geometry, not just the chosen station arrays. Three clear
+// openings must survive on alternate north floors and shift visibly.
+test('north hood geometry has three broad apertures that alternate between floors',()=>{
+ const pale=world.children[0],ray=new THREE.Raycaster(),frameA=hthPoint(0,0),frameB=hthPoint(0,1),direction=new THREE.Vector3(frameB.x-frameA.x,0,frameB.z-frameA.z);
+ pale.updateMatrixWorld(true);
+ const apertures=y=>{
+  const groups=[];let start=null;
+  for(let u=.1;u<=23.3;u+=.05){
+   const p=hthPoint(u,-3);ray.set(new THREE.Vector3(p.x,y,p.z),direction);
+   const open=!ray.intersectObject(pale).some(hit=>hit.distance<4);
+   if(open&&start===null)start=u;
+   if(!open&&start!==null){if(u-start>.8)groups.push([start,u]);start=null;}
+  }
+  if(start!==null&&23.3-start>.8)groups.push([start,23.3]);return groups;
+ };
+ const first=apertures(67.45),second=apertures(71.95);
+ assert.equal(first.length,3,JSON.stringify(first));assert.equal(second.length,3,JSON.stringify(second));
+ assert.ok(Math.abs(first[1][0]-second[1][0])>2,'internal hood moves between floors');
+});
+
+test('north UNSW lettering faces outwards and remains clear of opaque hood geometry',()=>{
+ const metal=world.children[2],p=metal.geometry.attributes.position,n=metal.geometry.attributes.normal,pale=world.children[0],f=hthPoint(0,1),o=hthPoint(0,0),out=new THREE.Vector3(o.x-f.x,0,o.z-f.z),ray=new THREE.Raycaster();let count=0;
+ pale.updateMatrixWorld(true);
+ for(let i=0;i<p.count;i+=3){
+  const vs=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(p,i+j));
+  if(!vs.every(q=>q.y>121&&q.y<123.5&&Math.abs(hthLocal({x:q.x,z:q.z}).v-9.9)<.002))continue;
+  count++;assert.ok(new THREE.Vector3().fromBufferAttribute(n,i).dot(out)>.99,'letter faces High Street');
+  const centre=vs.reduce((a,q)=>a.add(q),new THREE.Vector3()).multiplyScalar(1/3);ray.set(centre,out);
+  assert.equal(ray.intersectObject(pale).some(hit=>hit.distance<2),false,'letter remains in visible glass opening');
+ }
+ assert.ok(count>50,'actual outline triangles generated');
 });

@@ -1,5 +1,5 @@
-import {hthPoint,hthLocal} from './hth-data.js?v=a74430cc0b5f';
-import {terrainHeight} from './terrain.js?v=a74430cc0b5f';
+import {hthPoint,hthLocal} from './hth-data.js?v=ab876df370f8';
+import {terrainHeight} from './terrain.js?v=ab876df370f8';
 
 const shape=uv=>uv.map(p=>hthPoint(...p));
 // Mod2 labels 55.300 / 56.200 in terrace regions, not wall-top elevations.
