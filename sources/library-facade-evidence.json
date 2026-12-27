@@ -1,0 +1,70 @@
+{
+  "title": "Main Library tower facade correction",
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {
+      "id": "library-estate-north",
+      "url": "https://www.unsw.edu.au/estate/campus-development",
+      "photo": "https://www.unsw.edu.au/content/unsw-sites/au/en/estate/campus-development/_jcr_content/root/responsivegrid-layout-fixed-width/responsivegrid-full-top/column_layout_113061/par_2_2_50/image.coreimg.jpeg/1748833367773/2025-05-unsw-sydney-main-library.jpeg",
+      "file": "estate-library.jpeg",
+      "observation": "Four northern bays contain eight narrow dark opening bands over broad pale textured concrete fields. The lowest band remains visible in the right-hand bays while the canopy conceals its left part. The seven-band reading from the closer photo was incomplete.",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "788eda4ee4c8174994b41255eed9657f6bd8d7bc070a44041c2b755e0bcf983f"
+    },
+    {
+      "id": "library-entry-exterior",
+      "url": "https://studentvip.com.au/unsw/kensington/maps/132751",
+      "photo": "https://s3.studentvip.com.au/photos/unsw-main-library-174185-small.jpg",
+      "file": "north-exterior.jpg",
+      "observation": "Closer northern view shows seven exposed bands with the lower tower obscured by the canopy. Narrow upper openings and broad concrete fields are consistent with the wider official image.",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "c80b0890509892b72398ba0a7d4c3d9ca2d64b0eb26cbe1c87c1d33c0b031a5c"
+    },
+    {
+      "id": "library-north",
+      "url": "https://www.unsw.edu.au/engineering/our-schools/chemical-engineering/about-us",
+      "photo": "https://www.unsw.edu.au/content/unsw-sites/au/en/engineering/our-schools/chemical-engineering/about-us/_jcr_content/root/responsivegrid-layout-fixed-width/responsivegrid-full-top/column_layout_133130/par_2_1_50/image.coreimg.jpeg/1757716647210/2019-01-library-0001.jpeg",
+      "file": "north-unsw-2019-current.jpg",
+      "observation": "Despite its historical reference ID this is a Scientia-side corner view: rough pale concrete, deeply projecting ribs, narrow dark ribbon openings and dark ribbed sign fascia. It does not show four northern bays.",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "a4f6c22cbb65647b2b39c4a40b41fb92e47bce93b7310a71b014fe62cdf67917"
+    },
+    {
+      "id": "library-2024-exterior",
+      "url": "https://commons.wikimedia.org/wiki/File:UNSW_library_building_001.jpg",
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/d/dc/UNSW_library_building_001.jpg",
+      "file": "scientia-2024.jpg",
+      "observation": "Scientia-side corner corroborates narrow recessed slots, broad concrete fields, strong vertical ribs, panel joints and weathered vertical texture.",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "380bdacf3c5788940980ccf0673099c8fbf64e55deb429de7b9c514b402db544"
+    }
+  ],
+  "independentReview": "Research agent independently counted eight northern bands in the wider official image after rechecking the original seven-band interpretation.",
+  "reconstruction": {
+    "northOpeningCount": 32,
+    "northBayCount": 4,
+    "northBandCount": 8,
+    "northOpeningHeightMetres": 0.9,
+    "northBandPitchMetres": 4.6,
+    "northLowestOpeningBottomAboveModelBase": 19.4,
+    "scientiaOpeningHeightMetres": 0.85,
+    "recessDepthMetres": 0.38,
+    "surface": "Procedural pale rough concrete with fine vertical grain; no source pixels",
+    "dimensionStatus": "All fine levels, opening heights, depths and material microstructure are fitted estimates, not surveyed data.",
+    "scientiaPierOffsetMetres": 0.3
+  },
+  "preservedEvidence": [
+    "57.74 m reported maximum, 60 m OSM maximum and fourteen-level tag remain separate.",
+    "All five source part outlines, their heights, annexes, canopy geometry and walking routes remain unchanged.",
+    "Unseen rear faces retain their previous illustrative pattern; northern photographs are not evidence for those faces."
+  ],
+  "limits": [
+    "Current appearance and photo capture dates are not independently established by image filenames.",
+    "The pale fields are visually consistent with concrete; no authoritative material specification was found.",
+    "Browser rendering and walking review remain pending because the supported in-app browser reports unavailable."
+  ],
+  "reviewCorrections": [
+    "Explicit local distance/height UVs for textured vertical reveals and piers.",
+    "Western pier offset reduced from 0.40 m to 0.30 m so its existing section intersects the wall plane."
+  ]
+}

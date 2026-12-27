@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=9d1288b15355';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=9d1288b15355';
-import { buildingBase } from './terrain.js?v=9d1288b15355';
+import { CAMPUS as SOURCE } from './campus-data.js?v=09d4c225c252';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=09d4c225c252';
+import { buildingBase } from './terrain.js?v=09d4c225c252';
 export const RED_CENTRE_IDS=['red-centre-west','red-centre-east'];
 export const LAWRENCE_RENAME={url:'https://www.unsw.edu.au/arts-design-architecture/our-schools/built-environment/about-us/facilities-services',title:'UNSW Built Environment · April 2023 rename to Anita B. Lawrence Centre'};
 export const RED_CENTRE_ARCHITECT={url:'https://fjcstudio.com/projects/red-centre/',title:'FJC Studio · Red Centre exterior photographs and massing sketch'};

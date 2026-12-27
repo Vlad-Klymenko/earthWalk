@@ -1,7 +1,7 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=9d1288b15355';
-import { BUILDING_PARTS } from './building-parts.js?v=9d1288b15355';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=9d1288b15355';
-import { buildingBase } from './terrain.js?v=9d1288b15355';
+import { CAMPUS as SOURCE } from './campus-data.js?v=09d4c225c252';
+import { BUILDING_PARTS } from './building-parts.js?v=09d4c225c252';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=09d4c225c252';
+import { buildingBase } from './terrain.js?v=09d4c225c252';
 
 export const LIBRARY_ID='library';
 export const LIBRARY_ANNEX_IDS=['osm-way-926419120','osm-way-926419121'];
@@ -23,11 +23,49 @@ export function libraryGeometry(b){
   canopy.low=canopy.eaveRL-base;canopy.high=canopy.lipRL-base;
   const columns=[26.5,38.0].map(u=>{const point=framePoint(walkFrame,u,1.4),q=local(point);return {...point,u:q.u,v:q.v,points:frameRectangle(frame,1.05,1.65,q.u,q.v),top:59.35-base,reconstructed:true};});
   const portal={u:-19.1,v:-1.2,top:4.1,posts:[-4.4,2.05].map(v=>({u:-19.1,v,points:frameRectangle(frame,.5,.35,-19.1,v)})),reconstructed:true};
-  const northRows=Array.from({length:7},(_,i)=>({low:17.0+i*5.12,high:20.35+i*5.12}));
-  const slotRows=Array.from({length:12},(_,i)=>({low:3.4+i*4.16,high:5.45+i*4.16}));
+  // The wider Estate Management photograph reveals an eighth northern band
+  // behind the canopy. Narrow openings sit above broad concrete spandrels.
+  // Heights and pitch are fitted proportions, independent of recorded storeys.
+  const northRows=Array.from({length:8},(_,i)=>({low:19.4+i*4.6,high:20.3+i*4.6}));
+  const slotRows=Array.from({length:12},(_,i)=>({low:4.6+i*4.16,high:5.45+i*4.16}));
+  const illustrativeRearRows=Array.from({length:7},(_,i)=>({low:17.0+i*5.12,high:20.35+i*5.12}));
   const arrival=framePoint(frame,5,-83),target=framePoint(frame,5,-40),westArrival=framePoint(frame,-53,49),westTarget=framePoint(frame,-14,4),coveredArrival=framePoint(frame,5,-60),coveredTarget=framePoint(frame,5,-48.5);
   const heading=(a,c)=>Math.atan2(c.x-a.x,a.z-c.z);
-  return {frame,base,local,parts,annexes,tower,canopy,columns,portal,northRows,slotRows,fasciaBottom:53.4,arrival,target,heading:heading(arrival,target),westArrival,westTarget,westHeading:heading(westArrival,westTarget),coveredArrival,coveredTarget,coveredHeading:heading(coveredArrival,coveredTarget),reconstructed:true};
+  return {frame,base,local,parts,annexes,tower,canopy,columns,portal,northRows,slotRows,illustrativeRearRows,fasciaBottom:53.4,arrival,target,heading:heading(arrival,target),westArrival,westTarget,westHeading:heading(westArrival,westTarget),coveredArrival,coveredTarget,coveredHeading:heading(coveredArrival,coveredTarget),reconstructed:true};
+}
+
+// Only the photographed Lawn and Scientia faces receive this reconstruction.
+// Rectangles use metres along the source facade and heights above its base.
+export function libraryTowerFacade(a,c,g){
+  const la=g.local(a),lc=g.local(c),length=Math.hypot(c.x-a.x,c.z-a.z),mid={u:(la.u+lc.u)/2,v:(la.v+lc.v)/2};
+  const west=mid.u<-12&&Math.abs(lc.v-la.v)>5,north=!west&&length>25&&mid.v<-10;
+  if(!north&&!west)return null;
+  const windows=[],piers=[],panels=[],depth=.38;
+  if(north){
+    const start=1,end=length-7,pitch=(end-start)/4;
+    for(let k=0;k<4;k++)for(const row of g.northRows)windows.push({d0:start+k*pitch+.35,d1:start+(k+1)*pitch-.35,...row,depth});
+    for(let k=0;k<=4;k++)piers.push({d:start+k*pitch,low:16,high:g.fasciaBottom,width:.65,offset:.48});
+  }else if(Math.min(la.v,lc.v)<-1&&Math.max(la.v,lc.v)>-1){
+    const d=(-1-la.v)/(lc.v-la.v)*length;
+    for(const row of g.slotRows)windows.push({d0:Math.max(0,d-1.65),d1:Math.min(length,d+1.65),...row,depth});
+    for(const side of [-1,1])piers.push({d:d+side*1.95,low:.4,high:g.fasciaBottom,width:.35,offset:.3});
+  }
+  const levels=[...new Set([0,g.fasciaBottom,...windows.flatMap(w=>[w.low,w.high])])].sort((a,b)=>a-b);
+  const panel=(d0,d1,low,high)=>{if(d1>d0&&high>low)panels.push({d0,d1,low,high});};
+  for(let i=0;i<levels.length-1;i++){
+    const low=levels[i],high=levels[i+1],cut=windows.filter(w=>w.low<high&&w.high>low).sort((a,b)=>a.d0-b.d0);
+    let d=0;for(const w of cut){panel(d,w.d0,low,high);d=w.d1;}panel(d,length,low,high);
+  }
+  return {north,west,length,windows,piers,panels,reconstructed:true};
+}
+
+// Vertical concrete grain must use height, rather than the Batch X/Z fallback.
+// Horizontal sill / head faces keep a planar mapping at the same 2 m scale.
+export function libraryConcreteUV(face){
+  const a=face[0],vertical=Math.max(...face.map(p=>p[1]))-Math.min(...face.map(p=>p[1]))>1e-7;
+  if(!vertical)return face.map(p=>[p[0]/2,p[2]/2]);
+  const c=face.find(p=>Math.hypot(p[0]-a[0],p[2]-a[2])>1e-7),length=Math.hypot(c[0]-a[0],c[2]-a[2]);
+  return face.map(p=>[((p[0]-a[0])*(c[0]-a[0])+(p[2]-a[2])*(c[2]-a[2]))/length/2,p[1]/2]);
 }
 
 // Merge nearly collinear survey vertices for continuous façade bays only.

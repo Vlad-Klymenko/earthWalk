@@ -4,7 +4,8 @@ import clip from 'polygon-clipping';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
 import { CAMPUS } from '../dist/campus-enhancements.js';
 import { BUILDING_PARTS } from '../dist/building-parts.js';
-import { libraryGeometry, libraryFacadeRing } from '../dist/library-data.js';
+import { libraryGeometry, libraryFacadeRing, libraryTowerFacade, libraryConcreteUV } from '../dist/library-data.js';
+import { tubeFaces } from '../dist/structure-data.js';
 import { terrainHeight } from '../dist/terrain.js';
 import { buildingAppearance, VISUAL_REFERENCES } from '../dist/visual-data.js';
 
@@ -17,7 +18,7 @@ const distance=(p,a,c)=>{const dx=c.x-a.x,dz=c.z-a.z,t=Math.max(0,Math.min(1,((p
 test('Library retains source evidence and reported maximum independently of photo window rows',()=>{
   const b=CAMPUS.buildings.find(b=>b.id==='library');
   assert.deepEqual(b.points,raw.points);assert.deepEqual(b.tags,raw.tags);assert.deepEqual(b.holes,raw.holes);
-  assert.equal(b.height,57.74);assert.equal(b.mappedHeight,60);assert.equal(b.levels,14);assert.equal(b.heightSource,'reported');assert.equal(b.photoNorthRows,7);
+  assert.equal(b.height,57.74);assert.equal(b.mappedHeight,60);assert.equal(b.levels,14);assert.equal(b.heightSource,'reported');assert.equal(b.photoNorthRows,8);
   assert.match(b.heightNote,/unseen elevations remain approximate/i);assert.equal(buildingAppearance(b).source,'library-entry-exterior');
   for(const id of ['library-entry-exterior','library-entry-detail','library-scientia-entry','library-2024-exterior','library-lawn-panorama'])assert.ok(VISUAL_REFERENCES.some(r=>r.id===id));
 });
@@ -49,5 +50,61 @@ test('Flared Library canopy clears the sloping DEM and its supports avoid source
 
 test('Library viewpoints are outside occupied footprints and the upper glazing stays below the fascia',()=>{
   for(const p of [g.arrival,g.westArrival,g.coveredArrival])for(const b of SOURCE.buildings.filter(b=>!b.walkableUnder&&b.building!=='roof'))assert.ok(area(clip.intersection([disc(p,.6)],[poly(b.points)]))<1e-7,`viewpoint clears ${b.id}`);
-  assert.equal(g.northRows.length,7);assert.ok(g.northRows[0].low>16);assert.ok(g.northRows.at(-1).high<g.fasciaBottom);assert.ok(g.fasciaBottom<g.tower.height);
+  assert.equal(g.northRows.length,8);assert.ok(g.northRows[0].low>16);assert.ok(g.northRows.at(-1).high<g.fasciaBottom);assert.ok(g.fasciaBottom<g.tower.height);
+});
+
+const ring=libraryFacadeRing(g.tower.points);
+if(ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length];return s+p.x*q.z-q.x*p.z;},0)<0)ring.reverse();
+const observed=ring.map((a,i)=>libraryTowerFacade(a,ring[(i+1)%ring.length],g)).filter(Boolean);
+test('photographed Library faces have real openings without concrete behind their inset glass',()=>{
+  const rect=p=>[[p.d0,p.low],[p.d1,p.low],[p.d1,p.high],[p.d0,p.high],[p.d0,p.low]];
+  for(const face of observed){
+    const parts=[...face.panels,...face.windows].map(p=>[rect(p)]),whole=[[rect({d0:0,d1:face.length,low:0,high:g.fasciaBottom})]],joined=clip.union(...parts);
+    assert.ok(area(clip.xor(whole,joined))<1e-7,'panels and openings cover the original facade');
+    const sum=parts.reduce((s,p)=>s+area([p]),0);assert.ok(Math.abs(sum-face.length*g.fasciaBottom)<1e-7,'facade regions do not overlap');
+    for(const w of face.windows){
+      assert.ok(w.low>0&&w.high<g.fasciaBottom&&w.d0>0&&w.d1<face.length);
+      assert.ok(w.depth>.2&&w.depth<.6,'fitted glass is genuinely inset');
+      for(const panel of face.panels)assert.ok(area(clip.intersection([rect(w)],[rect(panel)]))<1e-8,'no wall occludes the glazing');
+    }
+  }
+});
+test('wide Lawn reference resolves eight narrow bands in four bays, independent of storeys and rear guesses',()=>{
+  const north=observed.filter(f=>f.north);assert.equal(north.length,1);
+  const face=north[0];assert.equal(face.windows.length,32);assert.equal(face.piers.length,5);
+  assert.equal(new Set(face.windows.map(w=>w.low)).size,8);
+  const bays=[...new Set(face.windows.map(w=>w.d0))];assert.equal(bays.length,4);
+  for(const d0 of bays){
+    const rows=face.windows.filter(w=>w.d0===d0).sort((a,b)=>a.low-b.low);
+    for(let i=1;i<rows.length;i++)assert.ok(rows[i].low-rows[i-1].high>3,'broad concrete spandrel dominates each floor band');
+    for(const w of rows)assert.ok(w.high-w.low<1,'narrow ribbon, not the previous 3.35 m glass field');
+  }
+  const glazed=face.windows.reduce((s,w)=>s+(w.d1-w.d0)*(w.high-w.low),0);
+  assert.ok(glazed/(face.length*(g.fasciaBottom-16))<.2,'concrete dominates the exposed tower');
+  assert.equal(g.illustrativeRearRows.length,7,'northern photograph is not silently applied to unseen rear');
+  assert.equal(SOURCE.buildings.find(b=>b.id==='library').levels,14);
+});
+
+test('tower piers meet their facade and vertical concrete grain has noncollapsed UVs',()=>{
+  for(let i=0;i<ring.length;i++){
+    const a=ring[i],c=ring[(i+1)%ring.length],face=libraryTowerFacade(a,c,g);if(!face)continue;
+    const dx=(c.x-a.x)/face.length,dz=(c.z-a.z)/face.length,nx=dz,nz=-dx;
+    for(const pier of face.piers){
+      const x=a.x+dx*pier.d+nx*pier.offset,z=a.z+dz*pier.d+nz*pier.offset;
+      const sides=tubeFaces([x,pier.low,z],[x,pier.high,z],pier.width,4,false);
+      const offsets=sides.flat().map(p=>(p[0]-a.x)*nx+(p[2]-a.z)*nz);
+      assert.ok(Math.min(...offsets)<0&&Math.max(...offsets)>0,'pier intersects the wall plane rather than floating in front');
+      for(const side of sides){
+        const uv=libraryConcreteUV(side),us=uv.map(p=>p[0]),vs=uv.map(p=>p[1]);
+        assert.ok(Math.max(...us)-Math.min(...us)>.1);
+        assert.ok(Math.abs(Math.max(...vs)-Math.min(...vs)-(pier.high-pier.low)/2)<1e-8);
+      }
+    }
+    for(const w of face.windows){
+      const x=a.x+dx*w.d0,z=a.z+dz*w.d0;
+      const uv=libraryConcreteUV([[x,w.low,z],[x,w.high,z],[x-nx*w.depth,w.high,z-nz*w.depth],[x-nx*w.depth,w.low,z-nz*w.depth]]);
+      assert.ok(Math.abs(uv[1][1]-uv[0][1]-(w.high-w.low)/2)<1e-8);
+      assert.ok(Math.abs(uv[2][0]-uv[1][0]-w.depth/2)<1e-8);
+    }
+  }
 });

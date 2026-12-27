@@ -1,6 +1,6 @@
-import { CAMPUS } from './campus-data.js?v=9d1288b15355';
-import { roundhouseGeometry } from './roundhouse-data.js?v=9d1288b15355';
-import { terrainHeight } from './terrain.js?v=9d1288b15355';
+import { CAMPUS } from './campus-data.js?v=09d4c225c252';
+import { roundhouseGeometry } from './roundhouse-data.js?v=09d4c225c252';
+import { terrainHeight } from './terrain.js?v=09d4c225c252';
 export const ROUNDHOUSE_LANDSCAPE_SOURCE='https://www.arc.unsw.edu.au/roundhouse/about/roundhouse-blog/roundhouse-exterior-renovations';
 const g=roundhouseGeometry(CAMPUS.buildings.find(b=>b.id==='roundhouse'));
 export const roundDisc=(p,r,n=64)=>Array.from({length:n},(_,i)=>({x:p.x+Math.cos(i*Math.PI*2/n)*r,z:p.z+Math.sin(i*Math.PI*2/n)*r}));

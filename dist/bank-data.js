@@ -1,7 +1,7 @@
-import {CAMPUS} from './campus-data.js?v=9d1288b15355';
-import {terrainHeight,buildingBase} from './terrain.js?v=9d1288b15355';
-import {orientedFrame,framePoint,frameRectangle,clipFrameStrip} from './geometry.js?v=9d1288b15355';
-import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=9d1288b15355';
+import {CAMPUS} from './campus-data.js?v=09d4c225c252';
+import {terrainHeight,buildingBase} from './terrain.js?v=09d4c225c252';
+import {orientedFrame,framePoint,frameRectangle,clipFrameStrip} from './geometry.js?v=09d4c225c252';
+import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=09d4c225c252';
 
 export const BANK_ID='osm-way-45230422';
 export const BANK_STEPS_ID='osm-way-606543940';
