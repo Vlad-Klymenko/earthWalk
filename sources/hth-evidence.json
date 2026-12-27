@@ -367,9 +367,9 @@
     "componentLevels": "2023 approved planned RLs, not current as-built verification. Later revised drawings unverified.",
     "geometry": "Fitted podium split, tower and ground shell clipped inside original perimeter; sloping white hood frames with faceted curved aperture corners; glass west bridge endpoints fitted to mapped buildings.",
     "bridge": "Planned span31.110 m and clear width2.800 m retained as independent evidence; reconstructed span between map endpoints differs. No interior route.",
-    "terrain": "NSW5m DEM remains unchanged. Bounds extend to x830 inside existing DEM coverage. No invented flattened external ground.",
-    "limitations": "Eastern hospital bridge, northern/eastern1:22 ramps, full eastern public plaza, fine signage, service cores and interiors remain incomplete. Detailed dimensions and later revised/as-built condition unverified. Browser runtime visualQA pending.",
-    "entrance": "Planned FFL56.240 terrace and eight fitted170mm tapered L treads, closed revolving/hinged doors, warm panelled soffit and planted edge. Count, rise/run, door dimensions, terrace perimeter, column positions and handrail are reconstructed. Public Mod3 northern/eastern1:22 ramps remain unmodelled.",
+    "terrain": "NSW5m DEM samples remain unchanged. Bounded reconstructed entrance and approach surfaces sit above the retained ground. Bounds extend to x830 inside existing DEM coverage.",
+    "limitations": "Eastern hospital bridge, full eastern public plaza, fine signage, service cores and interiors remain incomplete. Detailed dimensions and later revised/as-built condition unverified. Browser runtime visual QA pending.",
+    "entrance": "Planned FFL56.240 terrace and eight fitted170mm tapered L treads, closed revolving/hinged doors, warm panelled soffit and planted edge. Count, rise/run, door dimensions, terrace perimeter, column positions and handrail are reconstructed. Two fitted approach runs now reference Mod3 1:22 labels, joined by a level bend and terrain toe transition. Stepped corten beds and high-edge rails are reconstructed; see approachReconstruction.",
     "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200, with fine framing. Upper notch finish remains simplified. Northern short elevation has4podium and5towerhood bays fromDA2001 and completedphoto."
   },
   "entryAtriumEvidence": {
@@ -470,7 +470,7 @@
         "raised_green": 56.8
       },
       "critical_caution": "These are different point locations. Do not use55.67 as a uniform stair-foot elevation. Mod3 removes external RL labels while changing ramp to1:22; exact current stair foot/head levels remain unverified.",
-      "fitted_model_recommendation": "Door aligns current ground north edge atv11, inside shelter; terrace atindoorFFL56.24 is a reconstruction. Match NW wrapping tapered stairs to existing external ground using fitted risers rather than claiming surveyed tread count. Preserve nearby north/east ramp space. A notional terrace occupiesuabout\u22123..23,vabout0..11 in currentHTH_FRAME, clipped to building/source outdoor outline; those coordinates are fitting estimates."
+      "fitted_model_recommendation": "Door aligns current ground north edge atv11, inside shelter; terrace atindoorFFL56.24 is a reconstruction. Match NW wrapping tapered stairs to existing external ground using fitted risers rather than claiming surveyed tread count. Preserve nearby north/east ramp space. A notional terrace occupiesuabout−3..23,vabout0..11 in currentHTH_FRAME, clipped to building/source outdoor outline; those coordinates are fitting estimates."
     },
     "central_west_atrium": {
       "verified": "Mod3 sections A/B show multi-level internal atrium open from Ground00FFL56.24 to underside of Level4 slabFFL74.2, with internal circulation stair and surrounding floor edges. L2plan shows central west notch across grids6-8; grid6-8separation18m. West elevation depicts unhooded tall lower glass plane and plain vertical panel treatment above it.",
@@ -566,6 +566,276 @@
       "Photo-derived street-furniture positions are not mapped inventory and must not obstruct public routes.",
       "Architectus3 is the eastern plaza context; avoid transferring its palm/bench arrangement to the northern or western forecourt wholesale.",
       "No source photo supplies an unobstructed orthogonal full north elevation; final counts combine photo with named historical drawing."
+    ]
+  },
+  "approachPlanReview": {
+    "subject": "HTH north/east entrance ramp topology review",
+    "scope": "Read-only comparison of Mod2 DA1001 C and Mod3 DA1001 D. Later Mod4 ground/elevation revisions remain unverified.",
+    "sources": [
+      {
+        "key": "mod2-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod2-plans.pdf",
+        "sha256": "703ea62ec2979cd0b1653f4461b8da80b095ab7552e9771d440a36b6afab5299",
+        "download_status": 200
+      },
+      {
+        "key": "mod3-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2024/06/SSD-10822510-Mod-3-Approved-Plans.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod3-plans.pdf",
+        "sha256": "dc3442a85b534c300f39f7777413d44403af05e81aa064250949435a76b35a8a",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-consent",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510-MOD-4%2120250416T012359.395+GMT",
+        "local": "/tmp/earthwalk-hth-research/mod4-consent.pdf",
+        "sha256": "637012218d4468460553229e0fcf56ce8488507a30bf8e374efd34986a4e5a92",
+        "download_status": 200
+      }
+    ],
+    "pages": {
+      "mod2": {
+        "pdf_page_1_based": 4,
+        "drawing": "DA1001 C",
+        "approved": "19 September 2023"
+      },
+      "mod3": {
+        "pdf_page_1_based": 2,
+        "drawing": "DA1001 D",
+        "approved": "5 April 2024"
+      }
+    },
+    "inspected_renders": [
+      "/tmp/earthwalk-hth-research/mod2-north-ground-detail.png",
+      "/tmp/earthwalk-hth-research/mod3-north-ground-detail.png",
+      "/tmp/earthwalk-hth-research/mod2-ramp-context.png",
+      "/tmp/earthwalk-hth-research/mod3-ramp-context.png",
+      "/tmp/earthwalk-hth-research/mod2-ramp-arrows.png",
+      "/tmp/earthwalk-hth-research/mod3-ramp-arrows.png"
+    ],
+    "topology": [
+      "The northern paved strip links the western/NW corner approach alongside the wraparound entrance stair to the NE bend beside the landscaped area.",
+      "From the bend, the eastern leg runs southeast beside the sloping eastern building/terrace edge into the wider eastern plaza path.",
+      "The eastern plaza then provides approach to the ground-level entrances; the NW stair directly connects the northern/western approach with the sheltered entrance terrace.",
+      "The diagram is a connected L-shaped pedestrian corridor. A connection is not proof of a single uninterrupted grade or the exact limits of each graded segment."
+    ],
+    "arrow_review": {
+      "observed": "High-resolution arrows continue eastward along the northern leg and southeastward along the eastern leg. They do not converge at the bend.",
+      "correction": "An earlier low-resolution reading suggested converging arrows; that reading is explicitly withdrawn. New 12000-pixel-scale PDF crops resolve the eastern arrowhead.",
+      "limit": "The extracted plan has no explicit arrow-convention legend. Arrow direction alone should not determine the vertical slope sign."
+    },
+    "labelled_gradients": {
+      "mod2_north": "1:26",
+      "mod2_east": "1:26",
+      "mod3_north": "1:22",
+      "mod3_east": "1:22"
+    },
+    "plan_run_estimates_m": {
+      "basis": "Approximate graphic comparison to labelled grid A-B=11.700m, B-C=4.350m and vertical grid intervals4.000/9.000m. These are not figured ramp lengths and not a survey.",
+      "northern_corridor_corner_to_bend": [
+        25,
+        30
+      ],
+      "mod2_eastern_leg_bend_to_plaza": [
+        14,
+        16
+      ],
+      "mod3_eastern_leg_bend_to_plaza": [
+        10,
+        13
+      ],
+      "observed_change": "Mod3 eastern sloping strip meets the wider plaza sooner/northward compared with Mod2; do not reuse the old eastern run length blindly.",
+      "caution": "The visible full paved corridor is not necessarily identical to the entire graded run: landings and transitions are not separately dimensioned."
+    },
+    "mod2_spot_levels": [
+      {
+        "RL_AHD": 55.67,
+        "association": "At/near the NE ramp bend; visible beside the shared arrow/node area. Strongest direct level association for the bend in Mod2 only."
+      },
+      {
+        "RL_AHD": 56.237,
+        "association": "On the wider eastern path immediately beyond the southeast ramp end, approximately grid3. It is near the connection, not a labelled ramp-end survey point."
+      },
+      {
+        "RL_AHD": 54.17,
+        "association": "At the northern site boundary above the tree/landscape edge, not the western ramp endpoint."
+      },
+      {
+        "RL_AHD": 54.986,
+        "association": "In the northern landscape/retaining feature east of the bend; not either main ramp endpoint."
+      },
+      {
+        "RL_AHD": 55.3,
+        "association": "Further northeast landscaped area, not the main ramp bend."
+      },
+      {
+        "RL_AHD": 56.2,
+        "association": "Eastern landscape/seat area, not the labelled slope termination."
+      },
+      {
+        "RL_AHD": 56.8,
+        "association": "Raised lawn/landscape east of the path; not the ramp walking surface."
+      }
+    ],
+    "level_interpretation": {
+      "mod2_east": "56.237−55.670=0.567m. At1:26 this requires14.742m of horizontal run, consistent with the approximate drawn eastern-leg length. This supports an eastern ascent from bend toward plaza.",
+      "mod2_west_endpoint": "No unambiguous western ramp endpoint RL is supplied. Ground-floor FFL56.240 is the building datum, not automatically the western ramp start.",
+      "mod3_spot_survival": "The inspected Mod3 ground plan omits these Mod2 external spot RL labels and changes ramp gradients. Their numerical survival is not verified; no current design levels should be asserted from their absence.",
+      "low_bend_assessment": "A low bend relative to BOTH ends is not established. The old eastern end is higher than the bend, but no western end height proves descent toward it. The corrected arrows do not independently establish a low bend.",
+      "continuous_slope_assessment": "A continuous route is supported. Exact monotonic grading through both legs is not proven because the western endpoint, landing levels, and active gradient extents are unlabelled."
+    },
+    "safe_reconstruction_advice": [
+      "Represent two segments and a joining landing rather than assuming one constant linear height function around the corner.",
+      "Use Mod3 1:22 as a disclosed design-reference gradient, with fitted endpoint/landing heights clearly identified; do not claim both endpoint levels were verified.",
+      "Keep the plaza connection near the planned ground-level entrance datum56.240 as a modelling assumption only; avoid copying54.170 or54.986 onto ramp endpoints.",
+      "Validate connections against retained DEM, terrace/stair collision and street paths. If exact1:22 cannot join those surfaces, expose the fit rather than silently importing historical levels.",
+      "Retain the Mod4 revision caveat: this review does not establish the built2025 approach levels."
+    ]
+  },
+  "approachPhotoReview": {
+    "review_date": "2026-12-27",
+    "scope": "Read-only completed-photo review; no repository edits or source pixels published.",
+    "source_pages": [
+      {
+        "url": "https://architectus.com.au/projects/health-translation-hub/",
+        "kind": "Primary architect completed project photographs"
+      },
+      {
+        "url": "https://leathwood.com.au/projects/unsw-health-translation-hub",
+        "kind": "Primary landscape contractor completed project gallery",
+        "text_fact": "Contractor lists corten edging and walling, precast walling and seating, and granite and travertine finishes. This verifies the material palette, not the material of every photographed wall."
+      },
+      {
+        "url": "https://www.archdaily.com/1039612/unsw-health-translation-hub-architectus",
+        "kind": "Architect-provided project publication with credited completed photography",
+        "publication_date": "2026-03-14"
+      }
+    ],
+    "inspected_images": [
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-1600x1586.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/architectus-1.jpg",
+        "sha256": "0502f9194320c394fb65de30d5428fe1bb89d8da882282574d844840f0c8d762",
+        "viewed_pixels": true,
+        "observation": "Aerial shows a raised paved entrance under the northern overhang, broad steps at the street corner, planted edges, and a paved connection toward the eastern plaza. It does not resolve both ramp legs or establish slope.",
+        "observation_word_count": 36
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2026/02/UNSW-Health-Translation-Hub_Photographer-HuftonCrow_04-web-1600x2208.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/architectus-3.jpg",
+        "sha256": "1058b0a79dc3a379ac645b8feb5cdbc24f4bbaa493502b6f708caac9b51cafa2",
+        "viewed_pixels": true,
+        "observation": "Eastern entrance paving lies beside a raised lawn with a pale concrete seat edge. A short stair with slim dark handrails links adjoining paved areas. Perspective alone does not establish absolute levels.",
+        "observation_word_count": 32
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2026/02/04_11206-commercial_UNSWHTH_Architectus_HuftonCrow_web-1600x2442.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/architectus-4.jpg",
+        "sha256": "ba9b49154a1a6f9a2d068210da6f490580f3166654717d1092aa4d2214e777de",
+        "viewed_pixels": true,
+        "observation": "Three visibly stepped rust-red planter edges sit beside the shallow entrance stair. The photograph supports metal walling appearance, not the earlier stone interpretation. Trees and street furniture obscure parts of the approach.",
+        "observation_word_count": 32
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x576_crop_center-center_none_ns/251202_LeathwoodUNSW429.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-429.jpg",
+        "sha256": "e76d8f80574f0761b95f8167b74fac644d7bfbbfb2495c241f3c46e0016deda2",
+        "viewed_pixels": true,
+        "observation": "Eastern frontage has low rust-coloured angular planting islands, pale rectangular paving, timber-edged seating and slim black lights. The low planter edges are distinct from higher concrete lawn walls.",
+        "observation_word_count": 28
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x576_crop_center-center_none_ns/251202_LeathwoodUNSW614.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-614.jpg",
+        "sha256": "94c9cc1be4bd25dd14465849011966dbfbe239c8d083e2f61752765767bd90e4",
+        "viewed_pixels": true,
+        "observation": "Short stairs interrupt a pale concrete seat/retaining edge. Twin slim handrails and a dark grated drainage line are visible. This proves a local change in level, not its surveyed height.",
+        "observation_word_count": 30
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW594.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-594.jpg",
+        "sha256": "9dbe1e7ca91375c92bb8ea039bbc32d2908797b688fd7d11f97c5117f4a35f95",
+        "viewed_pixels": true,
+        "observation": "A raised lawn has angular pale concrete edges and seating steps. Further stairs and planting sit behind it. These terrace elements should not be flattened into the surrounding entrance paving.",
+        "observation_word_count": 30
+      },
+      {
+        "url": "https://images.adsttc.com/media/images/69b4/2f89/785c/2724/7893/1a48/medium_jpg/unsw-health-translation-hub-architectus_16.jpg?1773416382",
+        "local_path": "/tmp/earthwalk-hth-research/archdaily-15.jpg",
+        "sha256": "1ff7fe1f7ff458a81ad54b4bf5211ff32d19c944035028986af7f047a3dbc98e",
+        "viewed_pixels": true,
+        "observation": "Completed frontal view confirms the deeply recessed entrance beneath the overhang, but planting obscures most approach surfaces.",
+        "observation_word_count": 17
+      },
+      {
+        "url": "https://images.adsttc.com/media/images/69b4/2f8d/314f/664f/06ca/e9cf/medium_jpg/unsw-health-translation-hub-architectus_21.jpg?1773416370",
+        "local_path": "/tmp/earthwalk-hth-research/archdaily-31.jpg",
+        "sha256": "6757c0f19a174676d3a751ee2ac31a9ca42d1f4c2d8148fc92c49fa99371ea29",
+        "viewed_pixels": true,
+        "observation": "Completed intersection view shows the entrance and street context; pedestrians and trees obscure the ramp edge. It adds no reliable slope or landing dimensions.",
+        "observation_word_count": 24
+      }
+    ],
+    "interpretation": {
+      "north_ramp": "Photographs do not independently verify the complete two-leg ramp trace. Use the already researched Mod3 plan topology; photographic evidence supports an exterior paved approach beside planted edges.",
+      "east_plaza": "Preserve multiple local levels: low corten planting islands, taller pale concrete lawn/seat edges, and short stair links are visible. Paving material can continue across these differing levels.",
+      "material_correction": "North entrance stepped reddish borders are consistent with corten walling. The pale eastern lawn walls require a separate concrete material.",
+      "recommended_narrow_change": "Retain plan-derived north/east ramp route and fitted elevations. Add stepped corten planter edges by the entrance stair; use pale concrete for the eastern lawn/seat walls.",
+      "uncertainty": "No ramp gradient, absolute level, landing length, curb height or complete accessible route was measured from perspective photographs. Source filenames do not prove capture dates.",
+      "unsupported": "No inspected photo verifies fitted ramp levels, exact UV centerline, width or rail placement; see approachReconstruction for final fitted values."
+    },
+    "download_manifests": [
+      "/tmp/earthwalk-hth-research/leathwood-manifest.json",
+      "/tmp/earthwalk-hth-research/archdaily-manifest.json"
+    ],
+    "limitations": [
+      "Gallery contact sheets used for discovery; only listed individual photos were inspected at full downloaded size for detailed claims.",
+      "Additional ArchDaily architectural drawings were discovered and viewed as low-resolution leads; no dimensional claims derived from them.",
+      "No denied image was retried or fetched through an alternate host."
+    ]
+  },
+  "approachReconstruction": {
+    "basis": "Mod3 two-leg route and 1:22 labels, completed Architectus photos and Leathwood material record; fitted to retained DEM and historical building FFL56.240. Not an as-built survey or verified accessible route.",
+    "northRun": {
+      "uvStart": [
+        12,
+        -3
+      ],
+      "uvEnd": [
+        23.5,
+        -2.1
+      ],
+      "length_m": 11.535163631262456,
+      "low_RL_AHD_fitted": 55.10372383413188,
+      "high_RL_AHD_fitted": 55.62804945373472
+    },
+    "eastRun": {
+      "uvStart": [
+        26,
+        1
+      ],
+      "uvEnd": [
+        31,
+        13.5
+      ],
+      "length_m": 13.462912017836262,
+      "low_RL_AHD_fitted": 55.62804945373472,
+      "high_RL_AHD_planned_floor_fit": 56.24
+    },
+    "width_m_fitted": 2.6,
+    "joiningLanding": "Level polygon between the two independent runs at fitted RL55.628049; no historical landing RL is asserted.",
+    "toe": "2.5m reconstructed transition: terrain+.06 at western edge, constant north-run low level at eastern edge; exact two mesh triangles also define walking/collision height.",
+    "apron": "Terrain-following paving retains the mapped western footway .22m offset at their shared edge and blends to .06m over2.5m. Rendered apron is split at blend boundaries; no DEM samples or original route geometry changed.",
+    "planting": "Three fitted corten-edged beds in the strip between ramp and portico, soil tops55.72/56.02/56.37m AHD. Original generic grass shapes; species and precise placement not surveyed.",
+    "rails": "Slim dark rails on bend, east run and high landing are fitted protection for exposed model edges, informed by the eastern plaza photo palette. No claim of exact photographed placement; north stair approach remains open.",
+    "verification": "Actual Three.js mesh and production collider-top function checked with previous-frame player height along complete routes in both directions, including production pathGeometry offsets. Footway/apron continuity <5mm per2cm walking sample. Static depth-tested projections inspected; browser visual QA remains pending.",
+    "limitations": [
+      "Mod2 bend55.670 and plaza56.237 remain historical evidence, not adopted as current endpoints.",
+      "Drawing corridor lengths differ from fitted graded extents; western apron is not asserted to be a 1:22 run.",
+      "The full eastern plaza, raised lawn terraces, palms and seating are not yet reconstructed.",
+      "Mod4 detailed ground/elevation revisions and as-built levels remain unverified."
     ]
   }
 }

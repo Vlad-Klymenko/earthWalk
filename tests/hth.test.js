@@ -1,3 +1,5 @@
+import {pathGeometry} from '../dist/path-materials.js';
+import {HTH_APPROACH} from '../dist/hth-approach-data.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,9 +50,15 @@ const cut=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(
 const make=new Function('THREE','terrainHeight','tubeFaces',cut('class Batch {','function ribbon(')+cut('  function wallPanel(','  function ceramicScreen(')+'return {Batch,polygon,wallPanel,batchPipe,batchBeam};');
 const runtime=make(THREE,terrainHeight,tubeFaces),world=new THREE.Group(),colliders=[],groundPatches=[];
 buildHealthTranslationHub({THREE,...runtime,world,groundPatches,style:(c,o)=>new THREE.MeshStandardMaterial({color:c,...o}),addCollider:c=>colliders.push(c)});
-const collision=new Function('const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));'+cut('function inPolygon','function extent')+'return {inPolygon,circleTouchesPolygon};')();
-const walking=p=>walkingSurfaceHeight(terrainHeight(p.x,p.z),groundPatches,p.x,p.z,terrainHeight(p.x,p.z),collision.inPolygon);
-const blocked=p=>colliders.some(c=>{const y=walking(p);return y<c.top-(c.stepHeight??.1)&&y+1.65>c.bottom+.03&&(c.points?collision.circleTouchesPolygon(p.x,p.z,.34,c.points,c.holes):Math.hypot(p.x-c.x,p.z-c.z)<c.radius+.34);});
+const collision=new Function('const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));'+cut('function inPolygon','function extent')+'return {inPolygon,circleTouchesPolygon,nearestOnSegment};')();
+const routeSegments=CAMPUS.paths.flatMap(path=>path.points.slice(1).map((b,i)=>({a:path.points[i],b,...pathGeometry(path)}))).filter(s=>Math.max(s.a.x,s.b.x)>690&&Math.min(s.a.x,s.b.x)<835&&Math.max(s.a.z,s.b.z)>-170&&Math.min(s.a.z,s.b.z)<20);
+const walking=p=>{
+ let offset=0;
+ for(const s of routeSegments){const q=collision.nearestOnSegment(p.x,p.z,s.a,s.b);if(Math.hypot(p.x-q.x,p.z-q.z)<=s.width/2)offset=Math.max(offset,s.height);}
+ return walkingSurfaceHeight(terrainHeight(p.x,p.z)+offset,groundPatches,p.x,p.z,terrainHeight(p.x,p.z),collision.inPolygon);
+};
+const colliderTop=new Function('terrainHeight',cut('  function colliderTop(','  function colliderBottom(')+'return colliderTop;')(terrainHeight);
+const blocked=(p,y=walking(p))=>colliders.some(c=>{return y<colliderTop(c,p.x,p.z)-(c.stepHeight??.1)&&y+1.65>c.bottom+.03&&(c.points?collision.circleTouchesPolygon(p.x,p.z,.34,c.points,c.holes):Math.hypot(p.x-c.x,p.z-c.z)<c.radius+.34);});
 
 test('actual generated Three.js model is finite, bounded and has upward roof faces',()=>{
  let triangles=0,maximum=-Infinity,topFaces=0;
@@ -108,4 +116,79 @@ test('tapered corner treads share edges without overlaps and reach the planned t
  assert.equal(blocked(HTH_ENTRY_VIEW),false,'new destination on terrace is clear');
  assert.equal(walking(HTH_ENTRY_VIEW),HTH_ENTRY_VIEW.walkFloor);
  for(const v of [.2,1,1.8])assert.equal(blocked(hthPoint(11,v)),true,'sloping rail blocks passage between posts');
+});
+
+
+test('approach ramps have continuous shared levels, upward tops and clear paths through the raised landing',()=>{
+ const A=HTH_APPROACH;
+ assert.equal(A.north.high,A.bend.height);assert.equal(A.east.low,A.bend.height);assert.equal(A.east.high,A.landing.height);
+ for(const r of [A.north,A.east])assert.ok(Math.abs(r.length/(r.high-r.low)-22)<1e-8);
+ assert.notEqual(A.bend.height,55.67,'fitted bend is not silently assigned the superseded Mod2 RL');
+ for(const part of [A.north,A.bend,A.east,A.landing]){
+  assert.ok(area(clipping.intersection(poly(part),union(HTH_PARTS.ground)))<1e-6,'outside occupied lobby');
+  assert.ok(area(clipping.intersection(poly(part),union(HTH_ENTRY_STEPS)))<1e-6,'no covering the existing corner stairs');
+ }
+ // Simulate collision against the PREVIOUS frame height, as movePlayer does.
+ const routes=[
+  [hthPoint(-8,-4),hthPoint(0,-4),{x:(A.toe.points[0].x+A.toe.points[1].x)/2,z:(A.toe.points[0].z+A.toe.points[1].z)/2},A.north.from,A.north.to,A.east.from,A.east.to,hthPoint(31.4,14.5),hthPoint(28,14.5),hthPoint(23,8),hthPoint(18,8),HTH_ENTRY_VIEW],
+  [hthPoint(13,-4),hthPoint(13,8)]
+ ];
+ for(const route of routes)for(const path of [route,[...route].reverse()]){
+  let previous=walking(path[0]);
+  for(let i=1;i<path.length;i++){
+   const a=path[i-1],b=path[i],length=Math.hypot(b.x-a.x,b.z-a.z),steps=Math.ceil(length/.025);
+   for(let j=0;j<=steps;j++){
+    const t=j/steps,p={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},height=walking(p);
+    assert.equal(blocked(p,previous),false,'continuous route at '+JSON.stringify(hthLocal(p)));
+    assert.ok(Math.abs(height-previous)<.241,'no hidden vertical jump');previous=height;
+   }
+  }
+ }
+ const p=world.children[3].geometry.getAttribute('position'),n=world.children[3].geometry.getAttribute('normal');let rampTopFaces=0;
+ for(let i=0;i<p.count;i+=3){
+  const x=(p.getX(i)+p.getX(i+1)+p.getX(i+2))/3,z=(p.getZ(i)+p.getZ(i+1)+p.getZ(i+2))/3;
+  const r=[A.north,A.east].find(r=>collision.inPolygon(x,z,r.points));
+  if(r&&[0,1,2].every(j=>Math.abs(p.getY(i+j)-r.heightAt(p.getX(i+j),p.getZ(i+j)))<.0001)){
+   assert.ok(n.getY(i)>.99,'ramp top faces sky');rampTopFaces++;
+  }
+ }
+ assert.equal(rampTopFaces,4,'both real rendered ramp tops were inspected');
+ const side=hthPoint(32.6,16);assert.equal(blocked(side,terrainHeight(side.x,side.z)),true,'raised landing is solid from low outside ground');
+});
+
+
+test('fitted toe is flush at both joins and corten beds stay outside walking surfaces',()=>{
+ const A=HTH_APPROACH;
+ for(let i=0;i<=20;i++){
+  const t=i/20;
+  for(const [a,b,isTop] of [[A.toe.points[0],A.toe.points[1],false],[A.toe.points[3],A.toe.points[2],true]]){
+   const p={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},y=A.toe.heightAt(p.x,p.z);
+   assert.ok(Math.abs(y-(isTop?A.north.low:terrainHeight(p.x,p.z)+.06))<.006,'toe aligns with ramp or terrain apron');
+  }
+ }
+ for(const garden of A.gardens)for(const part of [A.toe,A.north,A.bend,A.east,A.landing,{points:HTH_ENTRY.terrace},...HTH_ENTRY_STEPS])
+  assert.ok(area(clipping.intersection(poly(garden),poly(part)))<1e-6,'planting does not occupy a walking route');
+ for(const r of [A.east])for(const t of [.2,.5,.8]){
+  const a=r.points[1],b=r.points[2],p={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t};
+  assert.equal(blocked(p,r.heightAt(p.x,p.z)),true,'outer handrail blocks walking through the high edge');
+ }
+ const geometry=world.children[3].geometry,positions=geometry.getAttribute('position');let checked=0;
+ for(let i=0;i<positions.count;i+=3){
+  const x=[0,1,2].reduce((s,j)=>s+positions.getX(i+j),0)/3,z=[0,1,2].reduce((s,j)=>s+positions.getZ(i+j),0)/3;
+  if(collision.inPolygon(x,z,A.toe.points)&&[0,1,2].every(j=>Math.abs(positions.getY(i+j)-A.toe.heightAt(positions.getX(i+j),positions.getZ(i+j)))<.0001)){
+   const y=[0,1,2].reduce((s,j)=>s+positions.getY(i+j),0)/3;
+   assert.ok(Math.abs(y-A.toe.heightAt(x,z))<.0001,'rendered triangle and walking interpolation agree');checked++;
+  }
+ }
+ assert.equal(checked,2);
+});
+
+
+test('western apron blends into the existing footpath height rather than adding a curb',()=>{
+ const a=hthPoint(-8,-4),b=hthPoint(5,-4);let last=walking(a);
+ for(let i=1;i<=650;i++){
+  const t=i/650,p={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},y=walking(p);
+  assert.ok(Math.abs(y-last)<.005,'continuous footway/apron grade');last=y;
+ }
+ const p=hthPoint(-7.5,0);assert.ok(Math.abs(HTH_APPROACH.apronHeightAt(p.x,p.z)-terrainHeight(p.x,p.z)-.22)<1e-8);
 });

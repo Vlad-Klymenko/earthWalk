@@ -1,7 +1,7 @@
-import {CAMPUS} from './campus-data.js?v=2bef74558025';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=2bef74558025';
-import {TREE_INVENTORY} from './tree-inventory-data.js?v=2bef74558025';
-import {terrainHeight} from './terrain.js?v=2bef74558025';
+import {CAMPUS} from './campus-data.js?v=81714c974384';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=81714c974384';
+import {TREE_INVENTORY} from './tree-inventory-data.js?v=81714c974384';
+import {terrainHeight} from './terrain.js?v=81714c974384';
 export const OLD_NORTH_FRAME=orientedFrame(CAMPUS.buildings.find(b=>b.id==='osm-way-45490050').points,{x:-.16,z:1});
 export const oldNorthPoint=(u,v)=>framePoint(OLD_NORTH_FRAME,u,v);
 export const oldNorthRectangle=(u0,u1,v0,v1)=>frameRectangle(OLD_NORTH_FRAME,u1-u0,v1-v0,(u0+u1)/2,(v0+v1)/2);

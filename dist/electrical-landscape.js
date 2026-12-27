@@ -1,8 +1,8 @@
-import { CAMPUS } from './campus-data.js?v=2bef74558025';
-import { terrainHeight as demHeight, buildingBase } from './terrain.js?v=2bef74558025';
-import { ELECTRICAL_ID, electricalGeometry } from './electrical-data.js?v=2bef74558025';
-import { REX_ID, REX_LINK_ID } from './small-buildings-data.js?v=2bef74558025';
-import { framePoint, frameRectangle, clipFrameStrip } from './geometry.js?v=2bef74558025';
+import { CAMPUS } from './campus-data.js?v=81714c974384';
+import { terrainHeight as demHeight, buildingBase } from './terrain.js?v=81714c974384';
+import { ELECTRICAL_ID, electricalGeometry } from './electrical-data.js?v=81714c974384';
+import { REX_ID, REX_LINK_ID } from './small-buildings-data.js?v=81714c974384';
+import { framePoint, frameRectangle, clipFrameStrip } from './geometry.js?v=81714c974384';
 
 export const ELECTRICAL_LANDSCAPE_REPORT={
   title:'Hassell landscape strategy and plan · February 2016, printed pp. 18–19',

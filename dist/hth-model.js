@@ -1,12 +1,13 @@
-import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=2bef74558025';
-import {HTH_PARTS} from './hth-parts.js?v=2bef74558025';
-import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthPoint} from './hth-data.js?v=2bef74558025';
-import {terrainHeight} from './terrain.js?v=2bef74558025';
+import {HTH_APPROACH} from './hth-approach-data.js?v=81714c974384';
+import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=81714c974384';
+import {HTH_PARTS} from './hth-parts.js?v=81714c974384';
+import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthPoint,hthLocal} from './hth-data.js?v=81714c974384';
+import {terrainHeight} from './terrain.js?v=81714c974384';
 
 // Dependency injection lets the real renderer be exercised without a DOM or
 // WebGL session. All Y coordinates here are absolute planned AHD levels.
 export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPipe,batchBeam,addCollider,world,style,groundPatches=[]}){
- const pale=new Batch(),glass=new Batch(),metal=new Batch(),roof=new Batch(),doorGlass=new Batch();
+ const pale=new Batch(),glass=new Batch(),metal=new Batch(),roof=new Batch(),doorGlass=new Batch(),approach=new Batch();
  for(const batch of [pale,glass,metal,roof,doorGlass])batch.base=0;
  const signed=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.z-b.x*a.z;},0);
  const ordered=p=>signed(p)<0?[...p].reverse():p;
@@ -103,6 +104,31 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  };
  slab(entry.terrace,Y,'#d2cbb6');
  for(const step of HTH_ENTRY_STEPS)slab(step.points,step.height,'#d1c8b0');
+ // The two planar runs meet a genuinely level joining landing. Each ramp
+ // collider uses exactly the same height function as its visible top.
+ const A=HTH_APPROACH;
+ slab(A.bend.points,A.bend.height,'#d1c8b0');
+ slab(A.landing.points,A.landing.height,'#d2cbb6');
+ for(const ramp of [A.toe,A.north,A.east]){
+  const {points,heightAt}=ramp,low=Math.min(...points.map(p=>terrainHeight(p.x,p.z)))-.16;
+  const p=points.map(p=>[p.x,heightAt(p.x,p.z),p.z]);
+  roof.triangle(p[0],p[2],p[1],'#d1c8b0');
+  // Diagonal 0–2 matches the toe's two plane height interpolation.
+  roof.triangle(p[0],p[3],p[2],'#d1c8b0');
+  edges(points,(a,b)=>{
+   pale.quad([a.x,low,a.z],[a.x,heightAt(a.x,a.z),a.z],[b.x,heightAt(b.x,b.z),b.z],[b.x,low,b.z],'#a6a692');
+  });
+  addCollider({points,base:0,bottom:low,top:ramp.high,topAt:heightAt,stepHeight:.24});
+  groundPatches.push({points,heightAt});
+  // Small joints break up the pale stone without copying a photo texture.
+  for(let d=.8;d<ramp.length;d+=.8){
+   const t=d/ramp.length,a={x:points[0].x+(points[3].x-points[0].x)*t,z:points[0].z+(points[3].z-points[0].z)*t},b={x:points[1].x+(points[2].x-points[1].x)*t,z:points[1].z+(points[2].z-points[1].z)*t};
+   batchPipe(metal,[a.x,heightAt(a.x,a.z)+.005,a.z],[b.x,heightAt(b.x,b.z)+.005,b.z],.007,'#aaa697');
+  }
+ }
+ for(const part of A.apronParts)polygon(approach,part,.06,'#c9c3b1');
+ for(let i=0;i<approach.positions.length;i+=3)approach.positions[i+1]+=A.apronOffset(approach.positions[i],approach.positions[i+2])-.06;
+ groundPatches.push({points:A.apron,heightAt:A.apronHeightAt});
  // Thin nosings and a handrail on the broad northern run. Rail positions
  // and dimensions are fitted, and leave the main walking line clear.
  for(let i=0;i<8;i++){
@@ -120,17 +146,43 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
   batchPipe(metal,a,b,.025,'#65716a');
   addCollider({points:[{x:a[0]+nx,z:a[2]+nz},{x:b[0]+nx,z:b[2]+nz},{x:b[0]-nx,z:b[2]-nz},{x:a[0]-nx,z:a[2]-nz}],base:0,bottom:Math.min(a[1],b[1])-.03,top:Math.max(a[1],b[1])+.03});
  }
- // Short planted terrace edge. No eastern plaza palms are transplanted here.
- const bedTop=Y+.13,bedLow=Math.min(...entry.planter.map(p=>terrainHeight(p.x,p.z)))-.16;
- polygon(roof,entry.planter,bedTop,'#68785a');edges(entry.planter,(a,b)=>wallPanel(pale,a,b,bedLow,bedTop,'#716f61'));
- addCollider({points:entry.planter,base:0,bottom:bedLow,top:bedTop});
- for(let i=0;i<12;i++){
-  const u=18.65+(i%4)*.83,v=.72+Math.floor(i/4)*.62;
-  for(let j=0;j<4;j++){const angle=j*Math.PI/2+i*.7,dx=Math.cos(angle)*.23,dz=Math.sin(angle)*.23;
-   pale.triangle(P(u-.035,v,bedTop),P(u+dx,v+dz,bedTop+.35+(i%3)*.08),P(u+.035,v,bedTop),'#7b8d60');
-   pale.triangle(P(u+.035,v,bedTop),P(u+dx,v+dz,bedTop+.35+(i%3)*.08),P(u-.035,v,bedTop),'#72845a');
+ // Completed photos and Leathwood support stepped corten planted edges.
+ // Bed levels, widths and the vegetation pattern remain reconstructed.
+ const inside=(p,points)=>{let hit=false;for(let i=0,j=points.length-1;i<points.length;j=i++){
+  const a=points[i],b=points[j];if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)hit=!hit;
+ }return hit;};
+ for(const garden of A.gardens){
+  const bedTop=garden.height,bedLow=Math.min(...garden.points.map(p=>terrainHeight(p.x,p.z)))-.16;
+  polygon(roof,garden.points,bedTop,'#68785a');edges(garden.points,(a,b)=>wallPanel(pale,a,b,bedLow,bedTop,'#995d42'));
+  addCollider({points:garden.points,base:0,bottom:bedLow,top:bedTop});
+  const uv=garden.points.map(hthLocal);
+  for(let u=Math.min(...uv.map(p=>p.u))+.3;u<Math.max(...uv.map(p=>p.u));u+=.65)for(let v=Math.min(...uv.map(p=>p.v))+.25;v<Math.max(...uv.map(p=>p.v));v+=.65){
+   const p=hthPoint(u,v);if(!inside(p,garden.points)||![[-.2,0],[.2,0],[0,-.2],[0,.2]].every(([du,dv])=>inside(hthPoint(u+du,v+dv),garden.points)))continue;
+   for(let j=0;j<4;j++){const angle=j*Math.PI/2+u*.7,dx=Math.cos(angle)*.23,dz=Math.sin(angle)*.23;
+    pale.triangle(P(u-.035,v,bedTop),P(u+dx,v+dz,bedTop+.28+.1*Math.sin(u*v)),P(u+.035,v,bedTop),'#7b8d60');
+    pale.triangle(P(u+.035,v,bedTop),P(u+dx,v+dz,bedTop+.28+.1*Math.sin(u*v)),P(u-.035,v,bedTop),'#72845a');
+   }
   }
  }
+ // Slim dark edge rails follow the photographed plaza material palette.
+ // Their placement is reconstructed protection for the exposed model edges,
+ // not a claim that every rail appears in the historical drawing or photos.
+ const guard=(a,b,heightAt)=>{
+  const length=Math.hypot(b.x-a.x,b.z-a.z),count=Math.ceil(length/1.6),nx=(b.z-a.z)/length*.03,nz=-(b.x-a.x)/length*.03;
+  let previous;
+  for(let i=0;i<=count;i++){
+   const t=i/count,p={x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},base=heightAt(p.x,p.z),top=base+.95;
+   batchPipe(metal,[p.x,base,p.z],[p.x,top,p.z],.022,'#4f5b54');
+   if(previous){
+    const q=previous;batchPipe(metal,[q.x,q.top,q.z],[p.x,top,p.z],.025,'#4f5b54');
+    addCollider({points:[{x:q.x+nx,z:q.z+nz},{x:p.x+nx,z:p.z+nz},{x:p.x-nx,z:p.z-nz},{x:q.x-nx,z:q.z-nz}],base:0,bottom:Math.min(q.base,base),top:Math.max(q.top,top)+.025});
+   }
+   previous={...p,base,top};
+  }
+ };
+ guard(A.bend.points[1],A.bend.points[2],()=>A.bend.height);
+ guard(A.east.points[1],A.east.points[2],A.east.heightAt);
+ for(let i=3;i<6;i++)guard(A.landing.points[i],A.landing.points[i+1],()=>Y);
  // Fitted glazed revolving drum with three internal leaves, beside a closed
  // hinged door. The occupied lobby remains closed in this exterior map.
  const door=entry.door,top=Y+door.height,centre=hthPoint(door.u,door.v),circle=[];
@@ -169,5 +221,5 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  }
  const bridgePoints=[B(0,0,-w),B(1,0,-w),B(1,0,w),B(0,0,w)].map(p=>({x:p[0],z:p[2]}));
  addCollider({points:bridgePoints,base:0,bottom:br.soffit,top:br.roof});
- world.add(pale.mesh(style('#ffffff',{vertexColors:true})),glass.mesh(style('#ffffff',{vertexColors:true,metalness:.35,roughness:.25})),metal.mesh(style('#ffffff',{vertexColors:true,metalness:.55,roughness:.4})),roof.mesh(style('#ffffff',{vertexColors:true})),doorGlass.mesh(style('#ffffff',{vertexColors:true,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide,roughness:.2,metalness:.15})));
+ world.add(pale.mesh(style('#ffffff',{vertexColors:true})),glass.mesh(style('#ffffff',{vertexColors:true,metalness:.35,roughness:.25})),metal.mesh(style('#ffffff',{vertexColors:true,metalness:.55,roughness:.4})),roof.mesh(style('#ffffff',{vertexColors:true})),doorGlass.mesh(style('#ffffff',{vertexColors:true,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide,roughness:.2,metalness:.15})),approach.mesh(style('#ffffff',{vertexColors:true})));
 }
