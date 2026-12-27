@@ -1,8 +1,9 @@
-import {HTH_APPROACH} from './hth-approach-data.js?v=81714c974384';
-import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=81714c974384';
-import {HTH_PARTS} from './hth-parts.js?v=81714c974384';
-import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthPoint,hthLocal} from './hth-data.js?v=81714c974384';
-import {terrainHeight} from './terrain.js?v=81714c974384';
+import {buildHTHPlaza} from './hth-plaza-model.js?v=7c84a2cce50c';
+import {HTH_APPROACH} from './hth-approach-data.js?v=7c84a2cce50c';
+import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=7c84a2cce50c';
+import {HTH_PARTS} from './hth-parts.js?v=7c84a2cce50c';
+import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthPoint,hthLocal} from './hth-data.js?v=7c84a2cce50c';
+import {terrainHeight} from './terrain.js?v=7c84a2cce50c';
 
 // Dependency injection lets the real renderer be exercised without a DOM or
 // WebGL session. All Y coordinates here are absolute planned AHD levels.
@@ -182,7 +183,8 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  };
  guard(A.bend.points[1],A.bend.points[2],()=>A.bend.height);
  guard(A.east.points[1],A.east.points[2],A.east.heightAt);
- for(let i=3;i<6;i++)guard(A.landing.points[i],A.landing.points[i+1],()=>Y);
+ // Edge 4–5 now joins the eastern plaza at the same level.
+ for(const i of [3,5])guard(A.landing.points[i],A.landing.points[i+1],()=>Y);
  // Fitted glazed revolving drum with three internal leaves, beside a closed
  // hinged door. The occupied lobby remains closed in this exterior map.
  const door=entry.door,top=Y+door.height,centre=hthPoint(door.u,door.v),circle=[];
@@ -222,4 +224,5 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  const bridgePoints=[B(0,0,-w),B(1,0,-w),B(1,0,w),B(0,0,w)].map(p=>({x:p[0],z:p[2]}));
  addCollider({points:bridgePoints,base:0,bottom:br.soffit,top:br.roof});
  world.add(pale.mesh(style('#ffffff',{vertexColors:true})),glass.mesh(style('#ffffff',{vertexColors:true,metalness:.35,roughness:.25})),metal.mesh(style('#ffffff',{vertexColors:true,metalness:.55,roughness:.4})),roof.mesh(style('#ffffff',{vertexColors:true})),doorGlass.mesh(style('#ffffff',{vertexColors:true,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide,roughness:.2,metalness:.15})),approach.mesh(style('#ffffff',{vertexColors:true})));
+ buildHTHPlaza({THREE,Batch,polygon,wallPanel,batchPipe,batchBeam,addCollider,world,style,groundPatches});
 }

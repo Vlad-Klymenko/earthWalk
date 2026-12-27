@@ -1,3 +1,4 @@
+import {HTH_PLAZA,HTH_PLAZA_VIEW} from '../dist/hth-plaza-data.js';
 import {pathGeometry} from '../dist/path-materials.js';
 import {HTH_APPROACH} from '../dist/hth-approach-data.js';
 import test from 'node:test';
@@ -67,7 +68,7 @@ test('actual generated Three.js model is finite, bounded and has upward roof fac
   for(let i=0;i<p.count;i++)maximum=Math.max(maximum,p.getY(i));
   for(let i=0;i<p.count;i+=3)if([i,i+1,i+2].every(j=>Math.abs(p.getY(j)-HTH_PLAN.roofFFL)<.0001)){assert.ok(n.getY(i)>.99);topFaces++;}
  }
- assert.ok(topFaces>0);assert.ok(Math.abs(maximum-125.07)<.0001);assert.ok(triangles<60000,'bounded low-poly mesh');
+ assert.ok(topFaces>0);assert.ok(Math.abs(maximum-125.07)<.0001);assert.ok(triangles<75000,'building plus landscaped plaza stay within a bounded low-poly mesh');
  assert.ok(colliders.every(c=>Number.isFinite(c.top)&&Number.isFinite(c.bottom)&&c.top>c.bottom));
  for(const c of colliders.filter(c=>c.radius&&c.top===64.8))for(let i=0;i<16;i++)assert.ok(c.bottom<terrainHeight(c.x+Math.cos(i*Math.PI/8)*c.radius,c.z+Math.sin(i*Math.PI/8)*c.radius)-.1,'column embedded on downhill side');
  console.log('HTH actual meshes:',world.children.length,'triangles:',triangles,'colliders:',colliders.length);
@@ -191,4 +192,55 @@ test('western apron blends into the existing footpath height rather than adding 
   assert.ok(Math.abs(y-last)<.005,'continuous footway/apron grade');last=y;
  }
  const p=hthPoint(-7.5,0);assert.ok(Math.abs(HTH_APPROACH.apronHeightAt(p.x,p.z)-terrainHeight(p.x,p.z)-.22)<1e-8);
+});
+
+test('eastern plaza fits the site, excludes the occupied shell and meets the entrance landing',()=>{
+ const A=HTH_PLAZA;
+ assert.ok(area(clipping.intersection(poly(A),union(HTH_PARTS.ground)))<1e-6,'no paving through occupied ground rooms');
+ assert.ok(area(clipping.xor(union(A.parts.map(points=>({points}))),poly(A)))<1e-6,'grade parts exactly partition the court');
+ for(const p of [...A.points,...A.lawn.points,...A.beds.flatMap(b=>b.points)]){
+  assert.ok(hthLocal(p).u<=63.00001,'bounded within historical eastern site edge fit');
+  assert.ok(p.x<CAMPUS.bounds.maxX&&p.x<TERRAIN_GRID.x0+(TERRAIN_GRID.cols-1)*TERRAIN_GRID.dx);
+ }
+ for(const [u,v] of [[30,16.36],[25,16.89]]){const p=hthPoint(u,v);assert.equal(A.heightAt(p.x,p.z),HTH_ENTRY.floor);}
+ const a=hthPoint(48,45),b=hthPoint(58,45);assert.ok(Math.abs((A.heightAt(b.x,b.z)-A.heightAt(a.x,a.z))/.25-1)<1e-9,'east rising / west draining 1:40 fitted plane');
+ assert.equal(A.lawn.height,56.8);assert.equal(A.steps.at(-1).height,A.lawn.height);
+ for(const bed of A.beds){assert.ok(area(clipping.difference(poly(bed),poly(A)))<1e-6);assert.ok(area(clipping.intersection(poly(bed),poly(A.lawn)))<1e-6);}
+});
+
+test('walk from north entrance through the court and up the lawn stair in both directions',()=>{
+ const routes=[
+  [[28,14.5],[30,16.5],[35,20],[40,28],[44,35],[46,43],[45,60],[48,70],[55,72]],
+  [[40,23],[44,23],[46,23],[50,23]],
+  [[46,43],[58,43],[58,47]]
+ ];
+ for(const coords of routes)for(const route of [coords,[...coords].reverse()]){
+  let previous=walking(hthPoint(...route[0]));
+  for(let i=1;i<route.length;i++){
+   const a=hthPoint(...route[i-1]),b=hthPoint(...route[i]),n=Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/.02);
+   for(let j=0;j<=n;j++){
+    const p={x:a.x+(b.x-a.x)*j/n,z:a.z+(b.z-a.z)*j/n},height=walking(p);
+    assert.equal(blocked(p,previous),false,'clear route '+JSON.stringify(hthLocal(p)));
+    assert.ok(Math.abs(height-previous)<.241,'walkable step / slope');previous=height;
+   }
+  }
+ }
+ assert.equal(blocked(HTH_PLAZA_VIEW),false);assert.equal(walking(HTH_PLAZA_VIEW),HTH_PLAZA_VIEW.walkFloor);
+ assert.ok(CAMPUS.landmarks.some(p=>p.id===HTH_PLAZA_VIEW.id));
+ for(const [u,v] of [[50,17],[39,51],[43.9,21.05],[45,18]])assert.equal(blocked(hthPoint(u,v)),true,'tree, bed, rail and bench are solid');
+});
+
+test('rendered plaza tops follow their walking planes and cover the eastern court without inversion',()=>{
+ const A=HTH_PLAZA,p=world.children[6].geometry.getAttribute('position'),n=world.children[6].geometry.getAttribute('normal');let checked=0;
+ for(let i=0;i<p.count;i+=3){
+  const vs=[0,1,2].map(j=>({x:p.getX(i+j),y:p.getY(i+j),z:p.getZ(i+j)}));
+  const x=vs.reduce((s,p)=>s+p.x,0)/3,z=vs.reduce((s,p)=>s+p.z,0)/3;
+  if(!collision.inPolygon(x,z,A.points))continue;
+  if(vs.every(v=>Math.abs(v.y-A.heightAt(v.x,v.z))<.005)){
+   assert.ok(n.getY(i)>.99,'paving faces upward');
+   assert.ok(Math.abs(vs.reduce((s,p)=>s+p.y,0)/3-A.heightAt(x,z))<.005,'no triangle spans an unsplit grade break');checked++;
+  }
+ }
+ assert.ok(checked>1000,'inspect actual clipped paving mesh, not only source coordinates');
+ for(const p of A.points)assert.equal(blocked(p,terrainHeight(p.x,p.z)),true,'raised court has solid retaining sides');
 });

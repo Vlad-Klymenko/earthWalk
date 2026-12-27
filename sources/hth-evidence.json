@@ -367,10 +367,19 @@
     "componentLevels": "2023 approved planned RLs, not current as-built verification. Later revised drawings unverified.",
     "geometry": "Fitted podium split, tower and ground shell clipped inside original perimeter; sloping white hood frames with faceted curved aperture corners; glass west bridge endpoints fitted to mapped buildings.",
     "bridge": "Planned span31.110 m and clear width2.800 m retained as independent evidence; reconstructed span between map endpoints differs. No interior route.",
-    "terrain": "NSW5m DEM samples remain unchanged. Bounded reconstructed entrance and approach surfaces sit above the retained ground. Bounds extend to x830 inside existing DEM coverage.",
-    "limitations": "Eastern hospital bridge, full eastern public plaza, fine signage, service cores and interiors remain incomplete. Detailed dimensions and later revised/as-built condition unverified. Browser runtime visual QA pending.",
+    "terrain": "NSW5m DEM remains unchanged. Bounded reconstructed entrance, ramps and eastern plaza sit above it with solid retaining sides. Bounds stay inside existing DEM coverage.",
+    "limitations": "Eastern hospital bridge/buildings, northern lower lawn terraces, water feature, fine signage, service cores and interiors remain incomplete. Detailed dimensions and later revised/as-built condition unverified. Browser runtime visual QA pending.",
     "entrance": "Planned FFL56.240 terrace and eight fitted170mm tapered L treads, closed revolving/hinged doors, warm panelled soffit and planted edge. Count, rise/run, door dimensions, terrace perimeter, column positions and handrail are reconstructed. Two fitted approach runs now reference Mod3 1:22 labels, joined by a level bend and terrain toe transition. Stepped corten beds and high-edge rails are reconstructed; see approachReconstruction.",
-    "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200, with fine framing. Upper notch finish remains simplified. Northern short elevation has4podium and5towerhood bays fromDA2001 and completedphoto."
+    "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200, with fine framing. Upper notch finish remains simplified. Northern short elevation has4podium and5towerhood bays fromDA2001 and completedphoto.",
+    "plaza": {
+      "status": "Bounded original low-poly reconstruction, not as-built survey",
+      "extent": "Fitted polygon follows entrance landing, east frontage and southern projection, maximum local u63; source plan eastern boundary approximatelyu62\u201364. Occupied ground footprint excluded.",
+      "levels": "Western paving56.240; fitted grade break u45, east-rising1:40 plane reaches56.690 at u63. Historical lawnRL56.800. This does not claim one plane matching all source spot heights: Mod2 eastern56.635 and Mod3 sectionboundary56.790 are separate markers.",
+      "stairs": "Three reconstructed186.7mm rises,450mm treads,4m clear nominal run width; fitted west edge location. Shared walking/render planes and continuous collision coverage.",
+      "landscape": "Angular raised lawn with pale coping, three lawn palms and five southern palms, five corten beds, four timber bench runs and four dark lamps. Dimensions, plants/species/counts and fixture positions are photo-fitted. Original procedural geometry only; source pixels not copied.",
+      "terrain": "Retained DEM lies approximately2\u20134.3m below the planned plaza. Bounded solid retaining sides extend into it; entrance is reached through the existing fitted ramps. These exposed model boundaries are not photo-verified built walls; adjacent hospital context and northern lower terraces remain incomplete.",
+      "remaining": "Northern lower lawn terraces, eastern hospital bridge/buildings, water feature, detailed service entries and exact paving patterns remain incomplete. Later Mod4 landscape revisions unverified; browser runtime QA pending."
+    }
   },
   "entryAtriumEvidence": {
     "subject": "C29 northern entrance and central west atrium",
@@ -470,7 +479,7 @@
         "raised_green": 56.8
       },
       "critical_caution": "These are different point locations. Do not use55.67 as a uniform stair-foot elevation. Mod3 removes external RL labels while changing ramp to1:22; exact current stair foot/head levels remain unverified.",
-      "fitted_model_recommendation": "Door aligns current ground north edge atv11, inside shelter; terrace atindoorFFL56.24 is a reconstruction. Match NW wrapping tapered stairs to existing external ground using fitted risers rather than claiming surveyed tread count. Preserve nearby north/east ramp space. A notional terrace occupiesuabout−3..23,vabout0..11 in currentHTH_FRAME, clipped to building/source outdoor outline; those coordinates are fitting estimates."
+      "fitted_model_recommendation": "Door aligns current ground north edge atv11, inside shelter; terrace atindoorFFL56.24 is a reconstruction. Match NW wrapping tapered stairs to existing external ground using fitted risers rather than claiming surveyed tread count. Preserve nearby north/east ramp space. A notional terrace occupiesuabout\u22123..23,vabout0..11 in currentHTH_FRAME, clipped to building/source outdoor outline; those coordinates are fitting estimates."
     },
     "central_west_atrium": {
       "verified": "Mod3 sections A/B show multi-level internal atrium open from Ground00FFL56.24 to underside of Level4 slabFFL74.2, with internal circulation stair and surrounding floor edges. L2plan shows central west notch across grids6-8; grid6-8separation18m. West elevation depicts unhooded tall lower glass plane and plain vertical panel treatment above it.",
@@ -679,7 +688,7 @@
       }
     ],
     "level_interpretation": {
-      "mod2_east": "56.237−55.670=0.567m. At1:26 this requires14.742m of horizontal run, consistent with the approximate drawn eastern-leg length. This supports an eastern ascent from bend toward plaza.",
+      "mod2_east": "56.237\u221255.670=0.567m. At1:26 this requires14.742m of horizontal run, consistent with the approximate drawn eastern-leg length. This supports an eastern ascent from bend toward plaza.",
       "mod2_west_endpoint": "No unambiguous western ramp endpoint RL is supplied. Ground-floor FFL56.240 is the building datum, not automatically the western ramp start.",
       "mod3_spot_survival": "The inspected Mod3 ground plan omits these Mod2 external spot RL labels and changes ramp gradients. Their numerical survival is not verified; no current design levels should be asserted from their absence.",
       "low_bend_assessment": "A low bend relative to BOTH ends is not established. The old eastern end is higher than the bend, but no western end height proves descent toward it. The corrected arrows do not independently establish a low bend.",
@@ -837,5 +846,319 @@
       "The full eastern plaza, raised lawn terraces, palms and seating are not yet reconstructed.",
       "Mod4 detailed ground/elevation revisions and as-built levels remain unverified."
     ]
+  },
+  "eastPlazaPlanReview": {
+    "subject": "HTH eastern plaza, lawn and landscape topology review",
+    "scope": "Read-only review of historical approved Mod2 and Mod3 plans. Coordinates below are a bounded reconstruction fit in the current HTH model frame, not a survey or as-built claim. Later Mod4 ground and landscape revisions were not inspected.",
+    "sources": [
+      {
+        "key": "mod2-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod2-plans.pdf",
+        "sha256": "703ea62ec2979cd0b1653f4461b8da80b095ab7552e9771d440a36b6afab5299",
+        "download_status": 200
+      },
+      {
+        "key": "mod3-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2024/06/SSD-10822510-Mod-3-Approved-Plans.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod3-plans.pdf",
+        "sha256": "dc3442a85b534c300f39f7777413d44403af05e81aa064250949435a76b35a8a",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-consent",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510-MOD-4%2120250416T012359.395+GMT",
+        "local": "/tmp/earthwalk-hth-research/mod4-consent.pdf",
+        "sha256": "637012218d4468460553229e0fcf56ce8488507a30bf8e374efd34986a4e5a92",
+        "download_status": 200
+      }
+    ],
+    "inspected_sheets": [
+      {
+        "source": "mod2-plans",
+        "pdf_page_1_based": 4,
+        "drawing": "DA1001 C",
+        "approved": "19 September 2023",
+        "image": "/tmp/earthwalk-hth-research/mod2-east-plaza.png"
+      },
+      {
+        "source": "mod3-plans",
+        "pdf_page_1_based": 2,
+        "drawing": "DA1001 D",
+        "approved": "5 April 2024",
+        "image": "/tmp/earthwalk-hth-research/mod3-east-plaza.png"
+      },
+      {
+        "source": "mod3-plans",
+        "pdf_page_1_based": 10,
+        "drawing": "DA2102 C, Section B",
+        "image": "/tmp/earthwalk-hth-research/mod3-section-10.png"
+      }
+    ],
+    "render_provenance": {
+      "east_plaza_crop": "/usr/bin/pdftoppm: scale-to 6000, x2250 y400 W1350 H2450, Mod2 page4 / Mod3 page2; inspected actual pixels. Crops preserve source orientations."
+    },
+    "observed_plan_topology": [
+      "A paved north-south plaza runs along the eastern HTH frontage, connecting the existing northern ramp/entrance route to a second entrance near grids9-10.",
+      "One large angular lawn occupies approximately grids E-G / 3-5. Its western edge is indented/faceted; its east edge approaches the site boundary at grid G.",
+      "A short parallel-strip step or seat assembly interrupts the southwest/west lawn edge around grid4.5. No tread/riser dimensions or count are labelled in the inspected architectural plan.",
+      "North of the lawn, faceted landscape/retaining/seating forms and trees occupy the area between the ramp and site boundary, with a small additional stair-like group near the northeast edge.",
+      "South of the lawn, the main paved plaza remains open centrally. Faceted tree/planting islands occur beside the facade and toward the southern middle; linear seat-like edges follow eastern trees. Cafe tables/chairs appear near the facade and eastern edge.",
+      "Toward the south entrance, paving wraps and narrows around the east-projecting podium wing. It is not one uninterrupted rectangle through that wing.",
+      "SCH context is east of the HTH site boundary. These sheets do not support extending the HTH plaza arbitrarily farther east."
+    ],
+    "explicit_levels": [
+      {
+        "source": "Mod2 DA1001 C",
+        "RL_AHD": 56.8,
+        "association": "Inside large northern lawn"
+      },
+      {
+        "source": "Mod2 DA1001 C",
+        "RL_AHD": 56.24,
+        "association": "Paved strip southwest of lawn, near short parallel step/seat assembly"
+      },
+      {
+        "source": "Mod2 DA1001 C",
+        "RL_AHD": 56.635,
+        "association": "Eastern paved edge between grids5 and6"
+      },
+      {
+        "source": "Mod2 DA1001 C",
+        "RL_AHD": 56.24,
+        "association": "Closer to facade, near grid7"
+      },
+      {
+        "source": "Mod2 and Mod3 DA1001",
+        "gradient": "FALL 1:40",
+        "association": "Two broad plaza arrows point westward toward building"
+      },
+      {
+        "source": "Mod3 DA2102 C Section B",
+        "RL_AHD": 56.79,
+        "association": "Eastern plaza/interface boundary at section near grid7"
+      },
+      {
+        "source": "Mod3 DA2102 C Section B",
+        "FFL_AHD": 56.24,
+        "association": "HTH ground floor"
+      }
+    ],
+    "level_interpretation": [
+      "Westward FALL arrows and the labelled higher eastern levels support east-rising / west-draining paving.",
+      "A single exact plane is not established: historical east markers56.635 and56.790 belong to different positions/sheets; west56.240 spots are not a continuous perimeter level survey.",
+      "The historical lawn56.800 minus nearby paving56.240 gives0.560m difference. A small stepped connection is plausible, but a four-riser reconstruction would be fitted rather than a labelled schedule.",
+      "Mod3 ground plan omits Mod2 external spot levels; it retains FALL1:40. Old spots must not be presented as verified current or built levels.",
+      "Mod3 SectionB remains listed in Mod4 consent, but approved documentation still does not establish as-built surveyed levels."
+    ],
+    "model_frame_fit": {
+      "basis": "Current northern model columns (u2,v3.4) and (u20,v3.4) visually correspond to source A2 and C2. Approximate u=2+(18/16.05)*gridX and v=gridY-0.6. This is a two-point visual fit, not georeferencing; source and model components are themselves fitted.",
+      "source_horizontal_grid_m": {
+        "A": 0,
+        "B": 11.7,
+        "C": 16.05,
+        "D": 27.75,
+        "E": 35.13,
+        "F": 45.13,
+        "G": 54.13
+      },
+      "source_vertical_grid_m": {
+        "1": 0,
+        "2": 4,
+        "3": 13,
+        "4": 22,
+        "5": 31,
+        "6": 40,
+        "7": 49,
+        "8": 58,
+        "9": 67,
+        "10": 76
+      },
+      "fitted_east_boundary_u": [
+        62,
+        64
+      ],
+      "fitted_lawn_bounds": {
+        "u": [
+          45,
+          63
+        ],
+        "v": [
+          12,
+          31
+        ]
+      },
+      "fitted_lawn_step_or_seat_bounds": {
+        "u": [
+          45.5,
+          48.2
+        ],
+        "v": [
+          22.5,
+          26.5
+        ]
+      },
+      "fitted_open_main_plaza_bounds": {
+        "u": [
+          38,
+          63
+        ],
+        "v": [
+          33,
+          69
+        ]
+      },
+      "fitted_south_continuation": "Continue only outside occupied footprint toward v76 and beyond; clip against HTH_GROUND_FIT east-projecting wing starting around v73.",
+      "unsupported_east_extent": "u73 falls beyond fitted gridG / site boundary into SCH context; avoid without independent evidence."
+    },
+    "bounded_reconstruction_proposal": {
+      "priority": "Connect the existing north landing to the long sloping east plaza, then add the raised angular lawn and its short fitted stepped edge.",
+      "north_connection": "Join the existing landing outer edge (u24,v17)-(u33.3,v16) to a tapered frontage corridor outside the angled ground-floor facade. Verify edge levels continuously.",
+      "lawn_example_fit_uv": [
+        [
+          46,
+          13
+        ],
+        [
+          60,
+          13
+        ],
+        [
+          60,
+          31
+        ],
+        [
+          48,
+          30
+        ],
+        [
+          44.5,
+          22
+        ],
+        [
+          45,
+          16
+        ]
+      ],
+      "lawn_example_note": "Deliberately bounded estimate, not a tracing. Adjust to keep an unobstructed corridor between ramp/entrance and main plaza. Parent proposed u42..60,v14..32 is plausible but shifted west of this grid fit.",
+      "plaza_surface": "Use a gentle east-rising fitted surface pinned to ground entrance56.24 and disclosed historical east level references, rather than claiming every point is governed by an exact surveyed1:40 plane.",
+      "south_islands": "Keep the central walking corridor free; place faceted landscape islands beside frontage and southern centre only after clipping against occupied footprints and entrance access. Plan alone does not identify corten material.",
+      "level_transition_warning": "Retained DEM samples under the proposed plaza are about52.5-54.1m, whereas planned paving is56.24-56.79m. This creates roughly2-4m height mismatch. Use explicit bounded retaining/transition geometry and collision edges; do not silently make a floating unrestricted slab or invent an as-built retaining wall.",
+      "verification": "Test landing-to-plaza continuity, no occupied footprint overlap, accessible walking corridor around lawn/islands, and perimeter behavior against retained DEM."
+    },
+    "evidence_limits": [
+      "Ground plan DA1001 E and revised landscape sheets in Mod4 were not inspected.",
+      "Architectural plan symbols establish topology but do not supply detailed landscape construction or exact seat/stair dimensions.",
+      "Material choices such as corten require independent inspected photographs.",
+      "Current local-frame fit has no survey-grade transform.",
+      "No repository files were edited for this review."
+    ]
+  },
+  "eastPlazaPhotoReview": {
+    "review_date": "2026-12-27",
+    "scope": "Read-only coherent eastern-plaza photo study; no repository changes.",
+    "primary_pages": [
+      "https://leathwood.com.au/projects/unsw-health-translation-hub",
+      "https://architectus.com.au/projects/health-translation-hub/"
+    ],
+    "inspected_images": [
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW505.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-505.jpg",
+        "sha256": "b5fb756fc306e540dd3d27c31f30cc02467e8129a913f4c5d09e9cc5e2e5e442",
+        "viewed_pixels": true,
+        "observation": "Looking toward the glazed hospital link: foreground lawn lies across the paving from HTH; a short stair interrupts its HTH-facing edge."
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW649.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-649.jpg",
+        "sha256": "68a050bf7fa935df2b790d80026471e21aa21cfb0cd4f00814a9dbc1cf07a645",
+        "viewed_pixels": true,
+        "observation": "Timber slatted seating with angled backs follows the lawn edge and ends beside that stair. The paved court continues toward the glazed link."
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x576_crop_center-center_none_ns/251202_LeathwoodUNSW614.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-614.jpg",
+        "sha256": "94c9cc1be4bd25dd14465849011966dbfbe239c8d083e2f61752765767bd90e4",
+        "viewed_pixels": true,
+        "observation": "The stair has two handrails, pale treads and adjacent concrete seat edges. A dark drainage grate follows its foot."
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x576_crop_center-center_none_ns/251202_LeathwoodUNSW845.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-845.jpg",
+        "sha256": "cb1030c9a70ff202d60b504ddfaefd36c8fd3b78577a1c45e64778b4828e2b72",
+        "viewed_pixels": true,
+        "observation": "Reverse view toward High Street: HTH is left, hospital right, lawn and tall palms ahead. Hospital-side planted edging incorporates timber seating."
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x576_crop_center-center_none_ns/251202_LeathwoodUNSW429.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-429.jpg",
+        "sha256": "e76d8f80574f0761b95f8167b74fac644d7bfbbfb2495c241f3c46e0016deda2",
+        "viewed_pixels": true,
+        "observation": "Corten planting islands and timber seating stand along the HTH frontage; open paving separates them."
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW594.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-594.jpg",
+        "sha256": "9dbe1e7ca91375c92bb8ea039bbc32d2908797b688fd7d11f97c5117f4a35f95",
+        "viewed_pixels": true,
+        "observation": "Angular concrete edges contain lawn terraces nearer the hospital; planting and another stair sit behind."
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW796.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-796.jpg",
+        "sha256": "b8f08a753abbe46fb0df8ec19073acb34c11f9b44dd411960ae67199ce4a4d80",
+        "viewed_pixels": true,
+        "observation": "Hospital-side dense planting has corten walling beside stairs; a timber planter seat occupies the foreground."
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-1600x1586.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/architectus-1.jpg",
+        "sha256": "0502f9194320c394fb65de30d5428fe1bb89d8da882282574d844840f0c8d762",
+        "viewed_pixels": true,
+        "observation": "Aerial places the lawn northeast of HTH, near High Street. The paved route passes between this lawn and HTH, then continues south toward the hospital link. Concrete terracing faces the street; planted islands punctuate the southern court."
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2026/02/UNSW-Health-Translation-Hub_Photographer-HuftonCrow_04-web-1600x2208.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/architectus-3.jpg",
+        "sha256": "1058b0a79dc3a379ac645b8feb5cdbc24f4bbaa493502b6f708caac9b51cafa2",
+        "viewed_pixels": true,
+        "observation": "Looking north along the eastern entrance: HTH glazing and palms are left, raised lawn and pale seating edge right. Short stairs sit between these paved levels."
+      }
+    ],
+    "supplementary_architect_plan": {
+      "url": "https://images.adsttc.com/media/images/69b4/2fc2/785c/2724/7893/1a4d/large_jpg/unsw-hth-drawings-page-2-2.jpg?1773416426",
+      "local_path": "/tmp/earthwalk-hth-research/archdaily-ground-large.jpg",
+      "sha256": "e939e38d2afe3036f452399d241a929b131463f7a9227adedd25256f0d213e9c",
+      "http_status": 200,
+      "viewed_pixels": true,
+      "source_page": "https://www.archdaily.com/1039612/unsw-health-translation-hub-architectus/69b42fc2785c272478931a4d-unsw-health-translation-hub-architectus-ground-floor-plan",
+      "observation": "Architectus ground-floor plan labels High Street north, Botany Street west and Sydney Children\u2019s Hospital east. It places an angular landscaped enclosure in the northeastern plaza, open paving along HTH, smaller planted islands farther south and the hospital link near the southern end.",
+      "status": "Published with 2026 project article; image has no visible issue date or revision. Not established as an as-built survey."
+    },
+    "layout_recommendation": {
+      "approach": "Use the plan to fit a connected layout; validate appearance with the completed photographs.",
+      "north_zone": "One coherent northeastern lawn/terrace group; keep the HTH-side paved route open.",
+      "lawn_edge": "Put the timber backed seating and adjacent stair together on the edge facing HTH, before the southern hospital link.",
+      "south_zone": "Use separated planted islands and hospital-side planted edging around the continuous court.",
+      "materials": "Keep pale concrete lawn/seat edges, corten planters and timber seating distinct.",
+      "confidence": "High for relative sequence, neighbours and materials; moderate for matching every photograph to one exact stair or terrace edge.",
+      "limits": "No photo-derived absolute RL, slope, stair height, footprint dimension or exact palm coordinates. Fit geometry explicitly. The plan may preserve design elements changed before completion."
+    },
+    "word_budget_note": "Photo observations are bounded to under 200 words per source page. Image copies remain local research material."
+  },
+  "eastPlazaReconstruction": {
+    "status": "Bounded original low-poly reconstruction, not as-built survey",
+    "extent": "Fitted polygon follows entrance landing, east frontage and southern projection, maximum local u63; source plan eastern boundary approximatelyu62\u201364. Occupied ground footprint excluded.",
+    "levels": "Western paving56.240; fitted grade break u45, east-rising1:40 plane reaches56.690 at u63. Historical lawnRL56.800. This does not claim one plane matching all source spot heights: Mod2 eastern56.635 and Mod3 sectionboundary56.790 are separate markers.",
+    "stairs": "Three reconstructed186.7mm rises,450mm treads,4m clear nominal run width; fitted west edge location. Shared walking/render planes and continuous collision coverage.",
+    "landscape": "Angular raised lawn with pale coping, three lawn palms and five southern palms, five corten beds, four timber bench runs and four dark lamps. Dimensions, plants/species/counts and fixture positions are photo-fitted. Original procedural geometry only; source pixels not copied.",
+    "terrain": "Retained DEM lies approximately2\u20134.3m below the planned plaza. Bounded solid retaining sides extend into it; entrance is reached through the existing fitted ramps. These exposed model boundaries are not photo-verified built walls; adjacent hospital context and northern lower terraces remain incomplete.",
+    "remaining": "Northern lower lawn terraces, eastern hospital bridge/buildings, water feature, detailed service entries and exact paving patterns remain incomplete. Later Mod4 landscape revisions unverified; browser runtime QA pending."
+  },
+  "eastPlazaIndependentReview": {
+    "outcome": "Passed after raising bench supports to meet the revised seat height",
+    "checks": "13 HTH tests; no overlap with other retained buildings or mapped trees; component walking/render planes, stairs and arrival point checked.",
+    "limitation": "Outer east/south edges approximately3.1\u20134.3m above retained DEM are reconstructed model retaining boundaries; unfinished surrounding hospital/terrace context."
   }
 }
