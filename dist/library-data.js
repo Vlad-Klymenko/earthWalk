@@ -1,7 +1,7 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=09d4c225c252';
-import { BUILDING_PARTS } from './building-parts.js?v=09d4c225c252';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=09d4c225c252';
-import { buildingBase } from './terrain.js?v=09d4c225c252';
+import { CAMPUS as SOURCE } from './campus-data.js?v=1ccd9d7ad9ab';
+import { BUILDING_PARTS } from './building-parts.js?v=1ccd9d7ad9ab';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1ccd9d7ad9ab';
+import { buildingBase } from './terrain.js?v=1ccd9d7ad9ab';
 
 export const LIBRARY_ID='library';
 export const LIBRARY_ANNEX_IDS=['osm-way-926419120','osm-way-926419121'];

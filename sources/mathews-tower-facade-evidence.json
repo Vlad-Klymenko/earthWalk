@@ -1,0 +1,45 @@
+{
+  "title": "Mathews tower recessed glazing and rectangular piers",
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {
+      "id": "mathews",
+      "photo": "https://images.squarespace-cdn.com/content/v1/53c62e33e4b0b5f8dc88ebe8/1408358912728-WCO519PQRMNXIA2E97X2/Mathews%2BBuilding%2BUNSW%2B%2B.JPG",
+      "file": "mathews-2014.jpg",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "743387a548289bd6d27f2d9e7c81709fdc6ce47f56a065130548cbea9c21d9fe",
+      "observation": "Dated 20 June 2014 photograph shows narrow dark glazing set behind beige concrete heads, sills and flat rectangular piers; two groups of three bays and a taller lower opening band."
+    },
+    {
+      "id": "mathews-entry",
+      "photo": "https://www.learningenvironments.unsw.edu.au/sites/default/files/styles/teaser_mobile/public/images/matthews.jpg?itok=37YmCdzA",
+      "file": "mathews-entry.jpg",
+      "visuallyInspectedOn": "2026-12-27",
+      "sha256": "07795efe357fe4d66f6f1ef77a17bc629b30b953f3a50d0d7cd7b7bb13a47156",
+      "observation": "Official exterior shows grey teaching podium and a separate beige tower above; visible tower openings sit behind pale concrete edges. Podium geometry is outside this correction."
+    }
+  ],
+  "independentReview": "A second reviewer inspected both original public photographs and identified glass placed in front of the wall and diamond-section piers in the previous renderer.",
+  "reconstruction": {
+    "recessDepthMetres": 0.28,
+    "facadeOffsetMetres": 0.035,
+    "pierWidthMetres": 0.68,
+    "pierDepthMetres": 0.6,
+    "pierCentreOffsetMetres": 0.15,
+    "dimensionStatus": "All detailed dimensions are fitted estimates. Existing six grouped bays, fourteen bands, tower and podium geometry remain."
+  },
+  "preservedEvidence": [
+    "Original source perimeter and mapped 60 m / twenty-level tags remain separate from reported 54 m maximum.",
+    "Existing 51.4 m tower top, 54 m plant top, podium, end-face treatment, DEM, entrances and collision geometry are unchanged."
+  ],
+  "limits": [
+    "Historical photographs do not establish current condition.",
+    "Both long elevations retain the prior mirrored window layout; these photographs do not independently survey each elevation.",
+    "No source image pixels are redistributed in scene textures.",
+    "Supported browser inventory remains empty. Runtime visual review is pending."
+  ],
+  "reviewCorrections": [
+    "Explicit local height/depth UVs prevent texture collapse on vertical reveals.",
+    "Head trim moved from 0.45 m to 0.036 m offset, immediately over the 0.035 m wall face."
+  ]
+}

@@ -2,6 +2,14 @@
 
 The goal remains a detailed, recognizable recreation of the entire main Kensington campus. This pass does not establish photorealistic accuracy for the whole campus.
 
+## Mathews tower: recessed glazing and rectangular piers — December 2026
+
+The complete dated 20 June 2014 facade photograph and official UNSW teaching-spaces exterior were retrieved and visually inspected again by two reviewers. The former renderer put glass 0.105 m in front of a continuous beige wall at 0.035 m. The photographs show narrow dark glazing behind concrete edges. The long tower faces now partition concrete around the existing window rectangles, with a fitted 0.28 m recess, four reveals, dark inset frames and taller lower-band transoms. Rectangular piers replace the pointed four-sided tube sections, with duplicate shared bay boundaries removed. Pier width 0.68 m, depth 0.60 m and centre offset 0.15 m are reconstructed; they intersect the wall plane.
+
+The existing six grouped bays and fourteen bands remain. The original mapped perimeter, 60 m / twenty-level source tags, separate reported 54 m maximum, 51.4 m reconstructed tower top, 54 m plant top, podium, DEM and walking geometry remain unchanged. End-face detail retains its previous illustrative treatment. Both long faces retain the prior mirrored layout; the photographs do not independently survey every elevation. Source hashes and limits are recorded in `sources/mathews-tower-facade-evidence.json`. No source pixels are copied into the game; the reference library remains at 509 records.
+
+All 527 automated tests, site preparation, syntax and whitespace checks pass. Prepared asset revision: `1ccd9d7ad9ab`. Two new tests verify facade area coverage in both windings, absence of concrete across glazing, retained band / bay counts, and pier contact. Independent review corrected reveal UV stretching and moved a detached head trim onto the facade plane. Supported browser inventory remains empty; runtime visual review is pending under the user-authorized automated publication workaround.
+
 ## Main Library tower: narrow glazing and concrete spandrels — December 2026
 
 Fresh Google image research found a [wide official Estate Management Lawn photograph](https://www.unsw.edu.au/estate/campus-development). Its complete 1280 × 708 pixels were inspected alongside the labelled StudentVIP northern view, the current official Chemical Engineering photograph and Sardaka's 2024 Scientia-side image. The broad green rectangles in the model contradicted their narrow dark openings above large pale concrete fields. The wider Lawn view exposes eight northern opening bands across four bays; its lowest band is partly hidden by the canopy. The earlier seven-band interpretation came from the closer, more occluded view. A second reviewer independently confirmed eight. These are visible facade bands, not a new storey count.

@@ -2,7 +2,11 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Main Library tower
+## Latest visual update: Mathews tower
+
+Mathews now has actual recessed tower windows, shaded reveals, dark frames and rectangular concrete piers, guided by the dated 2014 photograph and official UNSW exterior. Existing window bands, heights, terrain and walking routes remain. Fine facade dimensions are reconstructed; browser visual review remains pending.
+
+## Previous visual update: Main Library tower
 
 The Library now has narrow recessed windows above broad textured concrete panels, correcting its oversized green glazing. A wider official photo reveals eight northern bands in four bays, including one partly concealed by the entrance canopy. Fine frames, reveals and sills use reconstructed dimensions; recorded heights, fourteen storeys, mapped parts and walking routes are retained. The reference library now has 509 records. Browser visual review remains pending because the supported browser is unavailable.
 

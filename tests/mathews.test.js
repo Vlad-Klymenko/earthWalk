@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import clip from 'polygon-clipping';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
 import { CAMPUS } from '../dist/campus-enhancements.js';
-import { mathewsGeometry, MATHEWS_SHARED_LANE } from '../dist/mathews-data.js';
+import { mathewsGeometry, mathewsTowerFacade, MATHEWS_SHARED_LANE } from '../dist/mathews-data.js';
 import { MATHEWS_ROOFS, MATHEWS_LOWER, MATHEWS_TOWER, MATHEWS_ENTRY_FLOOR, MATHEWS_PODIUM_FACES, MATHEWS_SIRF_PAVING } from '../dist/mathews-parts.js';
 import { framePoint } from '../dist/geometry.js';
 import { terrainHeight } from '../dist/terrain.js';
@@ -84,4 +84,40 @@ test('Mathews viewpoints clear occupied footprints and all photo-led rows fit th
   assert.equal(g.towerRows.length,14);assert.equal(g.podiumRows.length,4);assert.equal(g.towerBays.length,6);
   assert.ok(g.towerRows.at(-1).high<g.tower.top);assert.ok(g.podiumRows.at(-1).high<g.podiumHeight);assert.ok(g.tower.top<g.plant.top);
   for(const row of [...g.towerRows,...g.podiumRows])assert.ok(row.low<row.high);
+});
+
+test('Mathews tower concrete partitions around visible recessed windows on either winding',()=>{
+  let count=0;
+  for(const part of MATHEWS_TOWER)for(let i=0;i<part.points.length;i++)for(const reverse of [false,true]){
+    const ends=[part.points[i],part.points[(i+1)%part.points.length]],f=mathewsTowerFacade(...(reverse?ends.reverse():ends),g);
+    if(!f)continue;
+    const rect=r=>[[r.d0,r.low],[r.d1,r.low],[r.d1,r.high],[r.d0,r.high],[r.d0,r.low]];
+    const panels=f.panels.map(r=>[rect(r)]),windows=f.windows.map(r=>[rect(r)]);
+    const full=[[[0,0],[f.length,0],[f.length,g.tower.top],[0,g.tower.top],[0,0]]];
+    assert.ok(area(clip.difference(full,clip.union(...panels,...windows)))<1e-6);
+    assert.ok(area(clip.difference(clip.union(...panels,...windows),full))<1e-6);
+    const sum=[...f.panels,...f.windows].reduce((sum,r)=>sum+(r.d1-r.d0)*(r.high-r.low),0);
+    assert.ok(Math.abs(sum-f.length*g.tower.top)<1e-6,'no overlapping facade rectangles');
+    for(const w of f.windows){
+      assert.ok(w.front-w.depth<f.front,'glass is behind wall face');
+      assert.ok(area(clip.intersection([rect(w)],clip.union(...panels)))<1e-6,'no concrete behind glazing');
+      count++;
+    }
+  }
+  assert.ok(count>=168,'both long elevations contain the retained window groups');
+});
+
+test('Mathews long facade retains six bays, fourteen bands and attached rectangular piers',()=>{
+  for(const reverse of [false,true]){
+    const ends=[framePoint(g.frame,-18.2,.2),framePoint(g.frame,38.5,.2)];
+    const f=mathewsTowerFacade(...(reverse?ends.reverse():ends),g);
+    assert.equal(f.windows.length,84);assert.equal(f.piers.length,8);
+    for(const row of g.towerRows)assert.equal(f.windows.filter(w=>w.low===row.low&&w.high===row.high).length,6);
+    for(const p of f.piers){
+      assert.ok(p.offset-p.depth/2<f.front&&p.offset+p.depth/2>f.front,'pier intersects wall');
+      assert.ok(p.low>=0&&p.high<=g.tower.top);
+      assert.ok(p.width>0&&p.depth>0);
+    }
+  }
+  assert.equal(mathewsTowerFacade(framePoint(g.frame,-18.2,.2),framePoint(g.frame,-18.2,15.3),g),null,'end-face pattern is unchanged');
 });

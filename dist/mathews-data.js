@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=09d4c225c252';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=09d4c225c252';
-import { buildingBase, terrainHeight } from './terrain.js?v=09d4c225c252';
+import { CAMPUS as SOURCE } from './campus-data.js?v=1ccd9d7ad9ab';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1ccd9d7ad9ab';
+import { buildingBase, terrainHeight } from './terrain.js?v=1ccd9d7ad9ab';
 
 export const MATHEWS_ID='mathews';
 export const MATHEWS_SHARED_LANE={id:'osm-way-1384227356',renderWidth:5.8,url:'https://www.google.com/maps/@?api=1&map_action=pano&pano=Xg7JfVHtHLbiVeBYlHBtkg&heading=350&pitch=20'};
@@ -25,3 +25,30 @@ export function mathewsGeometry(b){
   return {frame,base,local,tower,plant,entry,entryApron,towerRows,podiumRows,towerBays,planters,palms,podiumHeight:18.3,arrival,target,heading:heading(arrival,target),courtArrival,courtTarget,courtHeading:heading(courtArrival,courtTarget),entryArrival,entryTarget,entryHeading:heading(entryArrival,entryTarget),entryFloor:p=>terrainHeight(p.x,p.z)+.22,reconstructed:true};
 }
 export function inMathewsForecourt(x,z){const f=MATHEWS_FRAME,u=(x-f.x)*f.u.x+(z-f.z)*f.u.z,v=(x-f.x)*f.v.x+(z-f.z)*f.v.z;return u>-41&&u<43&&v>26.5&&v<42;}
+
+// Preserve the existing photo-fitted bays and rows. Only the long tower faces
+// have this treatment; end-face detail remains illustrative. Fine depths and
+// rectangular pier sections are reconstruction choices, not measured data.
+export function mathewsTowerFacade(a,c,g){
+  const la=g.local(a),lc=g.local(c),length=Math.hypot(c.x-a.x,c.z-a.z);
+  if(Math.abs(lc.u-la.u)<=4)return null;
+  const windows=[],panels=[],piers=[],front=.035,depth=.28;
+  const minU=Math.min(la.u,lc.u),maxU=Math.max(la.u,lc.u),along=u=>(u-la.u)/(lc.u-la.u)*length;
+  for(const bay of g.towerBays){
+    const left=Math.max(minU,bay.left),right=Math.min(maxU,bay.right);
+    if(right-left<.1)continue;
+    const d0=Math.min(along(left),along(right)),d1=Math.max(along(left),along(right));
+    for(const [rowIndex,row] of g.towerRows.entries())windows.push({d0,d1,...row,rowIndex,front,depth});
+    for(const u of [bay.left-.3,bay.right+.3])if(u>=minU-.01&&u<=maxU+.01){
+      const d=along(u);
+      if(!piers.some(p=>Math.abs(p.d-d)<1e-6))piers.push({d,low:3.4,high:g.tower.top,width:.68,depth:.6,offset:.15});
+    }
+  }
+  const levels=[...new Set([0,g.tower.top,...windows.flatMap(w=>[w.low,w.high])])].sort((a,b)=>a-b);
+  const panel=(d0,d1,low,high)=>{if(d1-d0>1e-8&&high>low)panels.push({d0,d1,low,high});};
+  for(let i=0;i<levels.length-1;i++){
+    const low=levels[i],high=levels[i+1],cuts=windows.filter(w=>w.low<high&&w.high>low).sort((a,b)=>a.d0-b.d0);
+    let d=0;for(const w of cuts){panel(d,w.d0,low,high);d=w.d1;}panel(d,length,low,high);
+  }
+  return {length,front,windows,panels,piers,reconstructed:true};
+}
