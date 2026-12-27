@@ -2,7 +2,11 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Business School glass canopy
+## Latest visual update: Quadrangle sundial tower
+
+The tower now has stepped brick shoulders, a projecting sundial bay, a full circular gallery opening, recessed glazing and four pale upper louvre panels. Broad steel crown beams and thicker brick piers follow the official archival photograph. Component dimensions remain estimates within the retained 27 m tower; the ground passage stays open. The reference library retains 511 records. Browser visual review remains pending.
+
+## Previous visual update: Business School glass canopy
 
 The southern canopy now has separate green-edged glass panels, white rectangular beams above the glass, paired clamps and a dark panelled soffit with round lights. Two new official close-ups guide this correction. Existing canopy extent, western stairs and walking routes remain; fine dimensions are reconstructed. The reference library has 511 records. Browser visual review remains pending.
 

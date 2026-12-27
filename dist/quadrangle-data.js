@@ -1,8 +1,54 @@
-import { CAMPUS } from './campus-data.js?v=411063f16051';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=411063f16051';
-import { terrainHeight, buildingBase } from './terrain.js?v=411063f16051';
+import { CAMPUS } from './campus-data.js?v=95490fedafac';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=95490fedafac';
+import { terrainHeight, buildingBase } from './terrain.js?v=95490fedafac';
 export const QUADRANGLE_ID='osm-way-45229649';
 export const QUADRANGLE_PHOTO={title:'Sardaka · Quadrangle sundial and courtyard, March 2019',url:'https://commons.wikimedia.org/wiki/File:(1)UNSW_Quadrangle_002.jpg',linkLabel:'Height · photograph-led tower estimate'};
+
+// Relative tower coordinates: u across the frontage, v behind its mapped nose,
+// y above the retained courtyard ground. Dimensions are archival-photo fits.
+export function quadrangleTowerDetail(){
+  const solids=[],panels=[],beams=[];
+  const solid=(u,width,front,back,low,high,kind='brick')=>({u,width,front,back,low,high,kind});
+  solids.push(solid(0,6.6,.85,7.2,8.3,15.9),solid(0,6.0,.85,7.2,15.9,17.7),solid(0,5.1,.85,7.2,17.7,22.8));
+  for(const side of [-1,1])solids.push(solid(side*2.82,.36,.40,.85,8.3,17.7));
+  const openings=[
+    {id:'lower-window',width:1.1,low:9.1,high:11.3,front:0,back:.30,columns:1,rows:1},
+    {id:'middle-louvre',width:1.3,low:16.7,high:17.85,front:0,back:.30,columns:1,rows:1},
+    {id:'upper-louvres',width:2.8,low:19.25,high:22.0,front:.50,back:.75,columns:2,rows:2}
+  ];
+  const shell=(width,front,low,high,cuts)=>{
+    const levels=[...new Set([low,high,...cuts.flatMap(w=>[w.low,w.high])])].sort((a,b)=>a-b);
+    for(let i=0;i<levels.length-1;i++){
+      const lo=levels[i],hi=levels[i+1],w=cuts.find(w=>w.low<hi&&w.high>lo);
+      const strips=w?[[-width/2,-w.width/2],[w.width/2,width/2]]:[[-width/2,width/2]];
+      for(const [a,c] of strips)panels.push(solid((a+c)/2,c-a,front,.85,lo,hi));
+    }
+  };
+  shell(3.4,0,8.3,18.4,openings.slice(0,2));shell(5.1,.50,17.7,22.8,openings.slice(2));
+  const ledges=[solid(0,6.6,.79,7.2,15.85,16.02,'stone'),solid(0,6.0,.34,7.2,17.64,17.82,'stone'),solid(0,5.1,.44,7.2,22.72,22.9,'stone'),
+    ...[8.3,11.6,15.65,18.35].map(y=>solid(0,3.55,-.06,.88,y,y+.14,'stone'))];
+  const crown=[];for(const u of [-1.95,1.95])for(const v of [1.10,6.60])crown.push(solid(u,1.2,v-.6,v+.6,22.8,26.95));
+  // Broad I-section cross-members: one front head, rear head and lower rear tie.
+  for(const [v,low] of [[.52,26.65],[6.6,26.65],[6.6,24.6]]){
+    beams.push(solid(0,5.2,v-.125,v+.125,low,low+.045,'steel-flange'),solid(0,5.2,v-.035,v+.035,low+.045,low+.285,'steel-web'),solid(0,5.2,v-.125,v+.125,low+.285,low+.33,'steel-flange'));
+  }
+  for(const u of [-2.4,2.4])beams.push(solid(u,.18,.50,7.2,26.72,26.94,'steel-web'));
+  const circle={centreY:6.425,radius:1.55,halfWidth:2.1,low:4.55,high:8.3,front:-.02,back:.28,segments:64};
+  const circlePanels=[],circleReveals=[];
+  for(let i=0;i<circle.segments;i++){
+    const a=-Math.PI/2+Math.PI*i/circle.segments,c=-Math.PI/2+Math.PI*(i+1)/circle.segments;
+    const x0=Math.sin(a)*circle.radius,x1=Math.sin(c)*circle.radius,h0=Math.cos(a)*circle.radius,h1=Math.cos(c)*circle.radius;
+    circlePanels.push([[x0,circle.low],[x1,circle.low],[x1,circle.centreY-h1],[x0,circle.centreY-h0]],[[x0,circle.centreY+h0],[x1,circle.centreY+h1],[x1,circle.high],[x0,circle.high]]);
+  }
+  for(const [a,c] of [[-circle.halfWidth,-circle.radius],[circle.radius,circle.halfWidth]])circlePanels.push([[a,circle.low],[c,circle.low],[c,circle.high],[a,circle.high]]);
+  // Match both semicircle face boundaries exactly; otherwise the coarser
+  // reveal chords leave small gaps along the opening.
+  for(let i=0;i<circle.segments*2;i++){
+    const a=i*Math.PI/circle.segments,c=(i+1)*Math.PI/circle.segments;
+    circleReveals.push([[Math.cos(a)*circle.radius,circle.centreY+Math.sin(a)*circle.radius],[Math.cos(c)*circle.radius,circle.centreY+Math.sin(c)*circle.radius]]);
+  }
+  return {solids,panels,openings,ledges,crown,beams,circle,circlePanels,circleReveals,dial:{width:3.1,centreY:14.0,front:-.025},reconstructed:true};
+}
 export function quadrangleGeometry(b){
   const frame=orientedFrame(b.points,{x:-.16,z:1}),base=buildingBase(b.points);
   const local=p=>({u:(p.x-frame.x)*frame.u.x+(p.z-frame.z)*frame.u.z,v:(p.x-frame.x)*frame.v.x+(p.z-frame.z)*frame.v.z});

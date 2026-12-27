@@ -1,6 +1,6 @@
-import {CAMPUS as RAW} from './campus-data.js?v=411063f16051';
-import {bioscienceGeometry} from './bioscience-data.js?v=411063f16051';
-import {framePoint} from './geometry.js?v=411063f16051';
+import {CAMPUS as RAW} from './campus-data.js?v=95490fedafac';
+import {bioscienceGeometry} from './bioscience-data.js?v=95490fedafac';
+import {framePoint} from './geometry.js?v=95490fedafac';
 // Original procedural interpretations of built exterior photographs, not
 // sampled photo colours / pixels or surveyed manufacturing schedules.
 export const BIOSCIENCE_FACADE_SOURCE='https://www.woodsbagot.com/projects/university-of-new-south-wales-biological-sciences/';

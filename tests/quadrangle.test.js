@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import clipping from 'polygon-clipping';
 import { CAMPUS } from '../dist/campus-enhancements.js';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
-import { QUADRANGLE_ID, quadrangleGeometry } from '../dist/quadrangle-data.js';
+import { QUADRANGLE_ID, quadrangleGeometry, quadrangleTowerDetail } from '../dist/quadrangle-data.js';
 import { QUADRANGLE_PARTS } from '../dist/quadrangle-parts.js';
 import { buildingAppearance } from '../dist/visual-data.js';
 import { framePoint } from '../dist/geometry.js';
@@ -13,6 +13,41 @@ const poly=(points,holes=[])=>[points,...holes].map(r=>r.map(p=>[p.x,p.z]));
 const ringArea=r=>Math.abs(r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2;
 const area=m=>m.reduce((s,p)=>s+ringArea(p[0])-p.slice(1).reduce((s,h)=>s+ringArea(h),0),0);
 const circle=(p,r=.35)=>poly(Array.from({length:32},(_,i)=>({x:p.x+Math.cos(i*Math.PI/16)*r,z:p.z+Math.sin(i*Math.PI/16)*r})));
+
+test('tower circular opening has matching face/reveal edges and a complete non-overlapping surround',()=>{
+  const d=quadrangleTowerDetail(),c=d.circle,near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-9;
+  const aperture=d.circleReveals.map(([a])=>a);
+  const surround=clipping.union(...d.circlePanels.map(p=>[p]));
+  const envelope=[[[ -c.halfWidth,c.low],[c.halfWidth,c.low],[c.halfWidth,c.high],[-c.halfWidth,c.high]]];
+  assert.ok(area(clipping.intersection(surround,[aperture]))<1e-9);
+  assert.ok(area(clipping.difference(envelope,clipping.union(surround,[aperture])))<1e-9);
+  assert.ok(Math.abs(d.circlePanels.reduce((sum,p)=>sum+ringArea(p),0)-area(surround))<1e-9);
+  for(let i=0;i<d.circleReveals.length;i++){
+    const [a,b]=d.circleReveals[i];
+    assert.ok(near(b,d.circleReveals[(i+1)%d.circleReveals.length][0]),'reveal ring closes');
+    assert.ok(d.circlePanels.some(p=>p.some((v,j)=>near(v,a)&&near(p[(j+1)%p.length],b)||near(v,b)&&near(p[(j+1)%p.length],a))),'each reveal matches a face edge');
+  }
+});
+
+test('tower recesses stay open, upper detail fits the retained height, and crown beams meet their piers',()=>{
+  const d=quadrangleTowerDetail(),parts=[...d.solids,...d.panels,...d.ledges,...d.crown,...d.beams];
+  for(const p of parts){
+    assert.ok(p.low>=4.25&&p.high<=g.tower.height,'detail preserves ground passage and height');
+    assert.ok(p.width>0&&p.back>p.front&&p.high>p.low);
+    assert.ok(Math.abs(p.u)+p.width/2<=g.tower.width/2+.001,'inside retained lateral envelope');
+  }
+  const overlap=(a,b,c,d)=>Math.min(b,d)-Math.max(a,c)>1e-9;
+  for(const w of d.openings)for(const p of parts){
+    assert.ok(!(overlap(-w.width/2,w.width/2,p.u-p.width/2,p.u+p.width/2)&&overlap(w.low,w.high,p.low,p.high)&&overlap(w.front,w.back,p.front,p.back)),`${w.id} has no opaque obstruction`);
+  }
+  const contact=(a,b)=>overlap(a.u-a.width/2,a.u+a.width/2,b.u-b.width/2,b.u+b.width/2)&&overlap(a.front,a.back,b.front,b.back)&&Math.min(a.high,b.high)>=Math.max(a.low,b.low)-1e-9;
+  for(const p of d.crown){
+    assert.ok(d.solids.some(s=>contact(p,s)),'crown pier meets tower');
+    assert.ok(d.beams.some(s=>contact(p,s)),'crown pier meets beam');
+  }
+  assert.equal(d.openings.find(w=>w.id==='upper-louvres').columns*d.openings.find(w=>w.id==='upper-louvres').rows,4);
+  assert.ok(d.dial.width<3.4&&d.dial.centreY-d.dial.width/2>11.74&&d.dial.centreY+d.dial.width/2<15.65,'dial fits the projecting centre between ledges');
+});
 
 test('Quadrangle tower estimate keeps its conflicting map height, levels and outline as evidence',()=>{
   assert.deepEqual(b.points,raw.points);assert.deepEqual(b.tags,raw.tags);assert.equal(b.mappedHeight,15);assert.equal(b.levels,5);assert.equal(b.heightSource,'estimated');

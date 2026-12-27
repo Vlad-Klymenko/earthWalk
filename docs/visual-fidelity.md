@@ -2,6 +2,14 @@
 
 The goal remains a detailed, recognizable recreation of the entire main Kensington campus. This pass does not establish photorealistic accuracy for the whole campus.
 
+## Quadrangle sundial tower: stepped frontage and circular opening — December 2026
+
+The complete official UNSW archival photograph was inspected by two reviewers. The former constant-width upper tower and top-only elliptical arch differed visibly from its stepped shoulders, projecting centre bay and circular gallery opening. The rebuilt frontage has a 3.4 m centre within the retained 6.6 m lower envelope, a 5.1 m upper crown, a 3.1 m circular opening, lower recessed glazing with guardrail, a small single louvre field and four pale upper louvre panels. Broad pale I-section beams meet thick crown piers, with the low circular silver enclosure visible in the source. Its function is not inferred.
+
+All these fine dimensions are estimates. The procedural Roman-hour dial is fitted at 3.1 m wide and 14 m above the retained courtyard ground. Original mapped footprint, 15 m / five-level tags, separate 27 m tower estimate, terrain, ground portal and walking routes remain. Source pixels are not redistributed. The archive record metadata could not be read, so capture date and current condition remain unverified; three other image requests returned HTTP403 and were stopped. Evidence and limits are in `sources/quadrangle-tower-review.json`; the reference library remains at 511 records.
+
+Independent review confirmed unobstructed recesses, component bounds and crown contact, and caught a small circle seam: the two 64-segment face semicircles initially met only 64 full-circle reveal segments. Matching 128 reveal segments closes those seams. Added regression checks verify exact surround coverage, face/reveal edge agreement, open recesses, crown contact, dial fit and retained height/portal clearance. All 533 automated tests, site preparation, syntax and whitespace checks pass. Prepared asset revision: `95490fedafac`. Runtime browser visual and lighting review remains pending under the user-authorized automated publication workaround.
+
 ## Business School southern canopy: suspended glazing — December 2026
 
 New official Research Centres and Social Media page photographs were retrieved and visually inspected alongside the existing north, southwest and southeast exterior references. Their close views show green-edged glass panels hanging beneath stout white rectangular cantilever beams, paired upright clamps, dark panelled soffits and round recessed lights. The former model had continuous translucent sheets with thin tubes below the glass. The two new linked references bring the library to 511 records; hashes and limits are in `sources/business-canopy-evidence.json`.

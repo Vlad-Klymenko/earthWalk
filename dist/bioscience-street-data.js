@@ -1,8 +1,8 @@
-import {CAMPUS as RAW} from './campus-data.js?v=411063f16051';
-import {bioscienceGeometry} from './bioscience-data.js?v=411063f16051';
-import {framePoint} from './geometry.js?v=411063f16051';
-import {terrainHeight} from './terrain.js?v=411063f16051';
-import {TREE_INVENTORY} from './tree-inventory-data.js?v=411063f16051';
+import {CAMPUS as RAW} from './campus-data.js?v=95490fedafac';
+import {bioscienceGeometry} from './bioscience-data.js?v=95490fedafac';
+import {framePoint} from './geometry.js?v=95490fedafac';
+import {terrainHeight} from './terrain.js?v=95490fedafac';
+import {TREE_INVENTORY} from './tree-inventory-data.js?v=95490fedafac';
 export const BIO_STREET_FRAME=bioscienceGeometry(RAW.buildings.find(b=>b.id==='biological-south')).frame;
 export const bioStreetPoint=(u,v)=>framePoint(BIO_STREET_FRAME,u,v);
 export const bioStreetLocal=p=>({u:(p.x-BIO_STREET_FRAME.x)*BIO_STREET_FRAME.u.x+(p.z-BIO_STREET_FRAME.z)*BIO_STREET_FRAME.u.z,v:(p.x-BIO_STREET_FRAME.x)*BIO_STREET_FRAME.v.x+(p.z-BIO_STREET_FRAME.z)*BIO_STREET_FRAME.v.z});
