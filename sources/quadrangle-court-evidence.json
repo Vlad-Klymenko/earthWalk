@@ -1,0 +1,68 @@
+{
+  "reviewed_on": "2026-12-27",
+  "scope": "Fitted Quadrangle lower food-court courtyard furniture and paving; source pixels inspected but not redistributed.",
+  "sources": [
+    {
+      "url": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "photo": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-2-1.jpg",
+      "sha256": "bea7c7dd67321d0945d747ed73b24ff12b7c23e65a87cbc2ea24f91079850897",
+      "observed": [
+        "Asymmetric rounded triangular timber tree seats with silver perimeter fascia, recessed feet and trunk aperture near one end.",
+        "Tan timber picnic-table tops, green attached benches and dark rectangular frames.",
+        "Broad pale-grey paved forecourt alongside darker path paving."
+      ],
+      "date_limit": "Contractor reports 2023 completion; image capture date not verified."
+    },
+    {
+      "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+      "archive": "sources/quadrangle-roof-evidence.json",
+      "role": "Curved food-court position and surrounding courtyard context; canopy obscures furniture. Capture date unknown, may predate refurbishment."
+    },
+    {
+      "url": "https://services6.arcgis.com/jQzlZ3XrG3Oih4Ya/arcgis/rest/services/Trees/FeatureServer/0",
+      "archive": "sources/unsw-tree-inventory-evidence.json",
+      "record": "unsw-tree-101164",
+      "species": "Ginkgo biloba",
+      "height_band": "<5",
+      "dbh_mm": 100,
+      "world": {
+        "x": 162.5041488160429,
+        "z": -48.33430700286968
+      },
+      "role": "Retained tree coordinate, species, size band and trunk diameter. Inventory edited July 2023; not a current census."
+    }
+  ],
+  "reconstruction": {
+    "seat": "One photo-fit rounded triangular seat around the retained inventory tree. No claim this is the same individual tree/seat pictured. Orientation, dimensions, trunk opening and supports estimated.",
+    "seat_dimensions": "Rounded control triangle spans 4.55 by 2.17 m before corner rounding; timber surface 0.46 m above the highest support ground. Trunk aperture 0.64 m square. Support caps corrected to fit under tray.",
+    "picnic_tables": "Two fitted 2.6 by 1.8 m overall footprints at Quadrangle local(-39.7,37.9),(-34.6,37.8). Timber tops 0.79 m and green benches 0.47 m above a level datum derived from their highest foot point. Legs extend to individual DEM/paving elevations.",
+    "paving": "A conservative fitted courtyard polygon follows NSW terrain+.22m, with buildings, terrace, stair, mapped paths and unrelated greens clipped out. No broad terrain flattening.",
+    "map_conflict": "The imported OSM Quadrangle Rest Area polygon osm-way-45488504 is rendered as green. The contractor exterior shows paved forecourt. Only its overlap with the new fitted court is removed from rendered grass and minimap; original source points remain untouched.",
+    "limits": [
+      "Furniture positions/count and paving limits are estimates, not surveyed geometry.",
+      "Only one tree is retained from public inventory; no additional photo trees are invented.",
+      "No claim of a current 2026 furniture inventory.",
+      "The source 5 m DEM cannot resolve kerbs, paving joints or individual tree pits."
+    ]
+  },
+  "validation": {
+    "automated": "Six courtyard tests cover route/arrival/building/bike-rack clearance, exact tree retention and hole, paving clipping, slopes, slat partition, support contact and green partition.",
+    "actual_mesh_execution": {
+      "meshes": 5,
+      "triangles": 3002,
+      "upwardFloorTriangles": 2263,
+      "colliders": 7,
+      "walkingPatches": 10,
+      "routeSamples": 2157,
+      "inventoryTreePreserved": true,
+      "runtimeVisualQA": "Pending: geometry execution uses Three.js without WebGL/browser rendering."
+    },
+    "independent_review": "Reviewer checked footprints, canopy-post clearance, face winding, collision heights and inventory-tree exclusion. Two protruding seat supports were moved and tested.",
+    "runtime_visual_QA": "Pending: supported browser unavailable; user authorized source inspection and geometry checks as workaround.",
+    "full_suite": {
+      "passed": 554,
+      "failed": 0
+    },
+    "asset_revision": "5b3aba6df9c9"
+  }
+}

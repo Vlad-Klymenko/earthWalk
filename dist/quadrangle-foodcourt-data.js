@@ -1,5 +1,5 @@
-import { framePoint, frameRectangle } from './geometry.js?v=65b1482a2c1b';
-import { terrainHeight } from './terrain.js?v=65b1482a2c1b';
+import { framePoint, frameRectangle } from './geometry.js?v=5b3aba6df9c9';
+import { terrainHeight } from './terrain.js?v=5b3aba6df9c9';
 
 // Source outline retained; levels, offset terrace and small parts are photo fits.
 export function quadrangleFoodcourtGeometry(b,g){

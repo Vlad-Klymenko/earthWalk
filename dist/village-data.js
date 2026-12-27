@@ -1,5 +1,5 @@
-import { CAMPUS } from './campus-data.js?v=65b1482a2c1b';
-import { frameRectangle } from './geometry.js?v=65b1482a2c1b';
+import { CAMPUS } from './campus-data.js?v=5b3aba6df9c9';
+import { frameRectangle } from './geometry.js?v=5b3aba6df9c9';
 export const VILLAGE_ID='osm-relation-2637829-0';
 export const VILLAGE_ARCHITECT={title:'Clare / Architectus · UNSW Village',url:'https://claredesign.com.au/portfolio/residential/unsw-village/'};
 export const VILLAGE_AXIS={x:.9867962476101311,z:.16196655735850177};

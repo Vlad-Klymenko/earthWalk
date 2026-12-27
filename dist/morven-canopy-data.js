@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=65b1482a2c1b';
-import {MORVEN_ID,morvenGeometry} from './morven-brown-data.js?v=65b1482a2c1b';
-import {framePoint,frameRectangle} from './geometry.js?v=65b1482a2c1b';
-import {terrainHeight} from './terrain.js?v=65b1482a2c1b';
+import {CAMPUS as RAW} from './campus-data.js?v=5b3aba6df9c9';
+import {MORVEN_ID,morvenGeometry} from './morven-brown-data.js?v=5b3aba6df9c9';
+import {framePoint,frameRectangle} from './geometry.js?v=5b3aba6df9c9';
+import {terrainHeight} from './terrain.js?v=5b3aba6df9c9';
 const b=RAW.buildings.find(b=>b.id===MORVEN_ID),g=morvenGeometry(b);
 export const MORVEN_CANOPY_FRAME=g.frame;
 export const morvenCanopyLocal=p=>g.local(p);
