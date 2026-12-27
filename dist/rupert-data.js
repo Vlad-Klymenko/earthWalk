@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=00f351f3a006';
-import { buildingBase } from './terrain.js?v=00f351f3a006';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=c21f94edc6ac';
+import { buildingBase } from './terrain.js?v=c21f94edc6ac';
 export const RUPERT_ID='osm-relation-1131247-0';
 // Original OSM outline / courtyard retained. These internal splits, floor
 // dimensions and steel positions are photograph-led estimates, not a survey.

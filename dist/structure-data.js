@@ -1,4 +1,4 @@
-import { Vector3 } from './vendor/three.module.js?v=00f351f3a006';
+import { Vector3 } from './vendor/three.module.js?v=c21f94edc6ac';
 
 // Outward-facing low-poly tubes, also used for square rails / beams. The
 // vertex order matters: inward side faces disappear when viewed from outside.

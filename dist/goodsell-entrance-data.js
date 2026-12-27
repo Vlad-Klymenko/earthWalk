@@ -1,6 +1,6 @@
-import {CAMPUS as RAW} from './campus-data.js?v=00f351f3a006';
-import {goodsellGeometry} from './eastern-faculty-data.js?v=00f351f3a006';
-import {framePoint,frameRectangle} from './geometry.js?v=00f351f3a006';
+import {CAMPUS as RAW} from './campus-data.js?v=c21f94edc6ac';
+import {goodsellGeometry} from './eastern-faculty-data.js?v=c21f94edc6ac';
+import {framePoint,frameRectangle} from './geometry.js?v=c21f94edc6ac';
 export const GOODSELL_ID='osm-way-45604203';
 export const GOODSELL_BUILDING=RAW.buildings.find(b=>b.id===GOODSELL_ID);
 export const GOODSELL=goodsellGeometry(GOODSELL_BUILDING);

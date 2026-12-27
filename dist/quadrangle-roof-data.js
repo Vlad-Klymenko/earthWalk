@@ -1,4 +1,4 @@
-import { framePoint } from './geometry.js?v=00f351f3a006';
+import { framePoint } from './geometry.js?v=c21f94edc6ac';
 
 // Aerial-fitted roof details, separate from mapped building and height evidence.
 // NSW imagery gives plan context, not surveyed component positions or levels.

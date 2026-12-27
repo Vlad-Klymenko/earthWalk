@@ -368,6 +368,204 @@
     "geometry": "Fitted podium split, tower and ground shell clipped inside original perimeter; sloping white hood frames with faceted curved aperture corners; glass west bridge endpoints fitted to mapped buildings.",
     "bridge": "Planned span31.110 m and clear width2.800 m retained as independent evidence; reconstructed span between map endpoints differs. No interior route.",
     "terrain": "NSW5m DEM remains unchanged. Bounds extend to x830 inside existing DEM coverage. No invented flattened external ground.",
-    "limitations": "Eastern hospital bridge, precise public plaza levels, entrance stairs and doors, fine signage and service cores remain incomplete. Browser runtime visual QA pending."
+    "limitations": "Eastern hospital bridge, northern/eastern1:22 ramps, full eastern public plaza, fine signage, service cores and interiors remain incomplete. Detailed dimensions and later revised/as-built condition unverified. Browser runtime visualQA pending.",
+    "entrance": "Planned FFL56.240 terrace and eight fitted170mm tapered L treads, closed revolving/hinged doors, warm panelled soffit and planted edge. Count, rise/run, door dimensions, terrace perimeter, column positions and handrail are reconstructed. Public Mod3 northern/eastern1:22 ramps remain unmodelled.",
+    "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200, with fine framing. Upper notch finish remains simplified. Northern short elevation has4podium and5towerhood bays fromDA2001 and completedphoto."
+  },
+  "entryAtriumEvidence": {
+    "subject": "C29 northern entrance and central west atrium",
+    "status": "Approved Mod2/Mod3 design geometry, not as-built; Mod4 later ground/elevation revisions remain unverified.",
+    "sources": [
+      {
+        "key": "mod2-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod2-plans.pdf",
+        "sha256": "703ea62ec2979cd0b1653f4461b8da80b095ab7552e9771d440a36b6afab5299",
+        "download_status": 200
+      },
+      {
+        "key": "mod3-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2024/06/SSD-10822510-Mod-3-Approved-Plans.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod3-plans.pdf",
+        "sha256": "dc3442a85b534c300f39f7777413d44403af05e81aa064250949435a76b35a8a",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-consent",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510-MOD-4%2120250416T012359.395+GMT",
+        "local": "/tmp/earthwalk-hth-research/mod4-consent.pdf",
+        "sha256": "637012218d4468460553229e0fcf56ce8488507a30bf8e374efd34986a4e5a92",
+        "download_status": 200
+      }
+    ],
+    "inspected_pages": [
+      {
+        "pdf": "mod2-plans",
+        "page": 4,
+        "drawing": "DA1001C",
+        "png": "/tmp/earthwalk-hth-research/mod2-ground.png",
+        "detail": "/tmp/earthwalk-hth-research/mod2-north-ground-detail.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 2,
+        "drawing": "DA1001D",
+        "png": "/tmp/earthwalk-hth-research/mod3-entrance-02.png",
+        "detail": "/tmp/earthwalk-hth-research/mod3-north-ground-detail.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 3,
+        "drawing": "DA1002C",
+        "png": "/tmp/earthwalk-hth-research/mod3-entrance-03.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 4,
+        "drawing": "DA1003C",
+        "png": "/tmp/earthwalk-hth-research/mod3-entrance-04.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 8,
+        "drawing": "DA2004D",
+        "png": "/tmp/earthwalk-hth-research/mod3-section-08.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 9,
+        "drawing": "DA2101D",
+        "png": "/tmp/earthwalk-hth-research/mod3-section-09.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 10,
+        "drawing": "DA2102C",
+        "png": "/tmp/earthwalk-hth-research/mod3-section-10.png"
+      },
+      {
+        "pdf": "mod3-plans",
+        "page": 12,
+        "drawing": "DA9300B",
+        "png": "/tmp/earthwalk-hth-research/mod3-materials.png"
+      }
+    ],
+    "north_entry": {
+      "verified": "Mod3 ground plan replaces sliding entry with three-sector revolving door plus adjacent hinged door to west. Recessed entry approximately between gridsA-B, near grid3. A wide sheltered terrace lies north, with two columns near grid2. Stairs wrap northwest corner with tapering run lengths, and two ramp legs wrap northern/eastern edge.",
+      "labelled_dimensions": {
+        "ramp_gradient_mod3": "1:22 both legs",
+        "ramp_gradient_superseded_mod2": "1:26 both legs",
+        "A_to_B_grid_m": 11.7,
+        "grid1_to2_m": 4,
+        "grid2_to3_m": 9,
+        "ground_FFL_AHD": 56.24
+      },
+      "older_mod2_external_spot_RLs_AHD": {
+        "northern_site_boundary": 54.17,
+        "northeastern_low_landscape": 54.986,
+        "north_ramp_bend": 55.67,
+        "northeast_landscape_seat_area": 55.3,
+        "east_upper_landscape": 56.2,
+        "east_path_at_grid3": 56.237,
+        "raised_green": 56.8
+      },
+      "critical_caution": "These are different point locations. Do not use55.67 as a uniform stair-foot elevation. Mod3 removes external RL labels while changing ramp to1:22; exact current stair foot/head levels remain unverified.",
+      "fitted_model_recommendation": "Door aligns current ground north edge atv11, inside shelter; terrace atindoorFFL56.24 is a reconstruction. Match NW wrapping tapered stairs to existing external ground using fitted risers rather than claiming surveyed tread count. Preserve nearby north/east ramp space. A notional terrace occupiesuabout\u22123..23,vabout0..11 in currentHTH_FRAME, clipped to building/source outdoor outline; those coordinates are fitting estimates."
+    },
+    "central_west_atrium": {
+      "verified": "Mod3 sections A/B show multi-level internal atrium open from Ground00FFL56.24 to underside of Level4 slabFFL74.2, with internal circulation stair and surrounding floor edges. L2plan shows central west notch across grids6-8; grid6-8separation18m. West elevation depicts unhooded tall lower glass plane and plain vertical panel treatment above it.",
+      "labelled_RLs_AHD": {
+        "ground": 56.24,
+        "L1": 60.7,
+        "L2": 65.2,
+        "L3": 69.7,
+        "L4": 74.2
+      },
+      "derived_height_m": 17.96,
+      "height_note": "17.96m is floor-to-floor difference, not measured clear void height; subtract a fitted slab thickness for underside.",
+      "mapped_current_HTH_FRAME_notch_vertices_uv": [
+        [
+          -2.49,
+          40.24
+        ],
+        [
+          0.72,
+          41.73
+        ],
+        [
+          1.7,
+          54.89
+        ],
+        [
+          -2.98,
+          54.58
+        ]
+      ],
+      "fitted_model_recommendation": "Use existing mapped notch rather than enlarge outward. Recessed inner plane from(.72,41.73) to(1.70,54.89) is suitable for tall atrium glazing belowRL74.2. Omit generic projecting hood grid on this lower face; use vertical mullions and understated floor/door cues. Keep any reconstructed internal stair behind facade; no invented exterior passage/interior route. Upper face aboveRL74.2 is not part of a four-level void."
+    },
+    "awning_material": {
+      "verified": "Mod3 materials sheetDA9300B page12 changes AWN tosolid composite material; SOF iswarm/tactile panelling. Ground/atrium glazingGL03 isclear vision glass. L2plan shows awning following perimeter with angled/rounded corners, including north front and west frontage.",
+      "level_context": "Sections place main awning nearL2FFL65.2, below slab edge. No explicit separate top/soffit RL or thickness recovered.",
+      "fitted_dimensions_only": "Projection roughly2-3m in plan graphics; do not describe this as a labelled dimension. Keep model roof/soffit thickness and precise offset explicitly reconstructed."
+    },
+    "limitations": [
+      "No exact stair riser/tread count or dimension labels recovered.",
+      "No terrace as-built survey.",
+      "Ground/elevations superseded inMod4; earlier approved geometry remains provisional.",
+      "Street footways should remain terrain-following; restrict reconstructed terrace to source-supported entrance area."
+    ]
+  },
+  "groundPhotoReview": {
+    "reviewed_on": "2026-12-27",
+    "scope": "Read-only ground-level visual research; no repository edits.",
+    "inspected_photos": [
+      {
+        "file": "/tmp/earthwalk-hth-research/architectus-1.jpg",
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-1600x1586.jpg",
+        "viewed": true,
+        "observation": "Aerial shows recessed ground glass, two round northern columns, raised pale corner terrace, dark stone-faced planting edge and broad stair approach at the High/Botany corner."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/architectus-3.jpg",
+        "url": "https://architectus.com.au/wp-content/uploads/2026/02/UNSW-Health-Translation-Hub_Photographer-HuftonCrow_04-web-1600x2208.jpg",
+        "viewed": true,
+        "observation": "Eastern plaza has palms, pale paving, low pale seating walls, timber bench sections, black handrails and slim dark light poles. This is not evidence to duplicate palms along Botany Street."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/architectus-4.jpg",
+        "url": "https://architectus.com.au/wp-content/uploads/2026/02/04_11206-commercial_UNSWHTH_Architectus_HuftonCrow_web-1600x2442.jpg",
+        "viewed": true,
+        "observation": "North short face supports four broad podium hood bays and five narrower tower bays; rightmost edges are partially obscured. Corner ground has tall recessed glazing, round columns, shallow steps, planting and silver bicycle hoops."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/architectus-5.jpg",
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_06-1600x1422.jpg",
+        "viewed": true,
+        "observation": "West-facing atrium glass, identified by visible Wallace Wurth and bridge, spans multiple interior gallery levels. Thin mullions, spider fittings and round columns contrast with hooded exterior bays. Upper notch louvres are not visible."
+      }
+    ],
+    "additional_source": {
+      "url": "https://www.unsw.edu.au/content/dam/images/unsw-wide/general/news/2025/2025-07-hth-construction/2025-07-HTH-Construction-2.cropimg.width=700.crop=landscape.jpg",
+      "file": "/tmp/earthwalk-hth-research/unsw-july2025.jpg",
+      "status": 200,
+      "sha256": "c06e1265a34cc1f18f49f8c72d010a02b7162b7519e33fa8f835e93cfaef1bcb",
+      "viewed": true,
+      "page": "https://www.unsw.edu.au/newsroom/news/2025/07/unsws-health-translation-hub-reaches-major-milestone",
+      "observation": "Completed tower photograph; no additional ground-entry or central-west-notch detail."
+    },
+    "drawing_crosscheck": {
+      "file": "/tmp/earthwalk-hth-research/mod2-ground.png",
+      "source": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+      "status": "Historical2023 approved plan, not as-built survey.",
+      "finding": "Plan places principal north entry behind the northern column line, an east plaza, and the central atrium on the west. North elevation DA2001 supplies complete four-podium/five-tower hood counts where photograph edges are obscured."
+    },
+    "recommended_scope": "Use four broad north podium bays and five north tower bays; keep perspective side faces independent. Introduce distinct tall west atrium glazing at the plan-supported strip. Fit a raised north terrace, wide corner stair and round-column portico; ground dimensions and exact furniture placements remain reconstructed.",
+    "uncertainties": [
+      "No exact as-built terrace RL, stair count, tread dimensions or column diameters measured from photos.",
+      "The photographs do not verify the complete vertical extent or upper mechanical/louvre treatment of the central west notch. Retain historical drawing attribution if using that detail.",
+      "Photo-derived street-furniture positions are not mapped inventory and must not obstruct public routes.",
+      "Architectus3 is the eastern plaza context; avoid transferring its palm/bench arrangement to the northern or western forecourt wholesale.",
+      "No source photo supplies an unobstructed orthogonal full north elevation; final counts combine photo with named historical drawing."
+    ]
   }
 }
