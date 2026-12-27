@@ -1,0 +1,18 @@
+// C29: source-supported identity of the retained OSM outline. Component
+// boundaries and facade details are fitted; the 2023 approved RLs are NOT an
+// as-built survey. December 2024 elevations supersede these drawings.
+export const HTH_ID='osm-way-1464300709';
+export const HTH_PHOTO='https://architectus.com.au/projects/health-translation-hub/';
+export const HTH_PLAN={name:'HTH approved Mod 2 north elevation DA2001 C, 19 September 2023',url:'https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf',groundRL:56.24,roofFFL:123.82,topRL:125.07,quantity:'Planned parapet / top of wall, AHD',status:'Provisional historical approved levels; later Mod 4 elevations not verified'};
+export const HTH_LEVELS=[56.24,60.7,65.2,69.7,74.2,78.7,83.2,87.4,92.9,97.12,101.34,105.56,109.78,114,118.42,123.82];
+const norm=Math.hypot(.985,.17);
+export const HTH_FRAME={x:755.54,z:-118.779,u:{x:.985/norm,z:.17/norm},v:{x:-.17/norm,z:.985/norm}};
+export function hthPoint(u,v){const f=HTH_FRAME;return{x:f.x+u*f.u.x+v*f.v.x,z:f.z+u*f.u.z+v*f.v.z};}
+export const HTH_TOWER_FIT=[[2,10],[21,10],[34.5,44],[34.5,88],[2,92]].map(([u,v])=>hthPoint(u,v));
+export const HTH_GROUND_FIT=[[1,11],[20,11],[34,43],[34,73],[46,73],[46,93],[20,96],[1,98]].map(([u,v])=>hthPoint(u,v));
+export const HTH_COLUMNS=[[2,2],[20,2]].map(([u,v])=>hthPoint(u,v));
+// Endpoints fitted to the two independently mapped shells, not georeferenced
+// drawing coordinates. The source's 31.110 m dimension remains separate.
+export const HTH_BRIDGE={a:{x:711.1,z:-65.7},b:hthPoint(1.1,60),width:3.2,clearWidth:2.8,plannedSpan:31.11,westFloor:65.53,eastFloor:65.2,roof:68.773,soffit:64.702};
+const view=hthPoint(32,-17),target=hthPoint(15,35);
+export const HTH_VIEW={id:'health-translation-hub',name:'Health Translation Hub',code:'C29',kind:'building',...view,heading:Math.atan2(target.x-view.x,view.z-target.z),pitch:.55,showSign:false,description:'C29 · Completed 2025. Stepped research tower and sculpted white window hoods. Public 2023 planned parapet RL125.07 m AHD; later revised elevations and as-built levels unverified. Detailed geometry reconstructed from Architectus photographs.'};

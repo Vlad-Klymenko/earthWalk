@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle, clipFrameStrip } from './geometry.js?v=a69f7a2ddbe4';
-import { buildingBase } from './terrain.js?v=a69f7a2ddbe4';
+import { orientedFrame, framePoint, frameRectangle, clipFrameStrip } from './geometry.js?v=00f351f3a006';
+import { buildingBase } from './terrain.js?v=00f351f3a006';
 
 export const ELECTRICAL_ID='osm-way-45230019';
 export const ELECTRICAL_LEVELS={

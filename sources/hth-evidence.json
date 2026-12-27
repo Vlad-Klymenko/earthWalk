@@ -1,0 +1,373 @@
+{
+  "reviewed": "2026-12-27",
+  "heightEvidence": {
+    "subject": "UNSW C29 Health Translation Hub",
+    "status": "Public approved design evidence; no as-built survey verified. Mod2/3 levels accepted provisionally for disclosed reconstructed model. Mod4 2025 revisions to roof/elevations not inspected.",
+    "sources": [
+      {
+        "key": "assessment-report",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510%2120211215T072019.234+GMT",
+        "local": "/tmp/earthwalk-hth-research/assessment-report.pdf",
+        "sha256": "ccf1f2861ff86fa385bc866e9fd665a3b2f8b24786beff50b280ef31c8bf652b",
+        "download_status": 200
+      },
+      {
+        "key": "mod2-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod2-plans.pdf",
+        "sha256": "703ea62ec2979cd0b1653f4461b8da80b095ab7552e9771d440a36b6afab5299",
+        "download_status": 200
+      },
+      {
+        "key": "mod3-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2024/06/SSD-10822510-Mod-3-Approved-Plans.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod3-plans.pdf",
+        "sha256": "dc3442a85b534c300f39f7777413d44403af05e81aa064250949435a76b35a8a",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-instrument",
+        "url": "https://cms.plenary.com/wp-content/uploads/2025/05/SSD-10822510-Mod-4-Modifying-Instrument.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod4-instrument.pdf",
+        "sha256": "c22a6ead185e3bbcebce1ca1253b3f702a94336546c723d8a15125f3e8b51272",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-consent",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510-MOD-4%2120250416T012359.395+GMT",
+        "local": "/tmp/earthwalk-hth-research/mod4-consent.pdf",
+        "sha256": "637012218d4468460553229e0fcf56ce8488507a30bf8e374efd34986a4e5a92",
+        "download_status": 200
+      },
+      {
+        "key": "completion-certificate",
+        "url": "https://cms.plenary.com/wp-content/uploads/2025/08/A2-Crown-Staged-Completion-Certificate-230001366-issued-23-Jul-25.pdf",
+        "local": "/tmp/earthwalk-hth-research/completion-certificate.pdf",
+        "sha256": "5b939e58fc3058df4fa83a4f4422bad2943d2cea26d2262545059a18d97ab56f",
+        "download_status": 200
+      },
+      {
+        "key": "original-plans-2",
+        "url": "https://cms.plenary.com/wp-content/uploads/2022/11/HTH-Architectural-Drawings-2-of-2.pdf",
+        "local": "/tmp/earthwalk-hth-research/original-plans-2.pdf",
+        "sha256": "4fb7fd85902af31ba1da29f725cc79c5837e8c426ee2378c80df2bcf96ea8d3b",
+        "download_status": 200
+      }
+    ],
+    "inspected_pixels": [
+      {
+        "file": "/tmp/earthwalk-hth-research/mod2-site.png",
+        "pdf": "mod2-plans",
+        "page_1_based": 1,
+        "drawing": "DA0020 C",
+        "observation": "Site plan locates slender north-south tower east of Botany Street; campus bridge runs west to Wallace Wurth; southern podium extends east; eastern plaza separates HTH from SCH."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/mod2-setbacks.png",
+        "pdf": "mod2-plans",
+        "page_1_based": 2,
+        "drawing": "DA0030 C",
+        "observation": "Separate ground/podium/tower envelope outlines and figured setbacks; tower northern east face tapers; western atrium recess; podium has broader eastward southern wing. Figure dimensions can anchor reconstructed geometry; not surveyed coordinates."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/mod2-north.png",
+        "pdf": "mod2-plans",
+        "page_1_based": 20,
+        "drawing": "DA2001 C",
+        "observation": "New TOW RL125.070; previous RL126.220 dashed and explicitly labelled previous building height. All RLs Australian Height Datum. Mod2 stamp 19 September2023."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/mod2-section-23.png",
+        "pdf": "mod2-plans",
+        "page_1_based": 23,
+        "drawing": "DA2004 C",
+        "observation": "West elevation shows tall north podium, lower south podium and recessed glazed central atrium."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/mod2-section-24.png",
+        "pdf": "mod2-plans",
+        "page_1_based": 24,
+        "drawing": "DA2101 C",
+        "observation": "Long section ties floor RLs to podium terraces and main plant/roof. Top of wall125.070, upper podium93.800, lower podium84.200."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/mod3-north.png",
+        "pdf": "mod3-plans",
+        "page_1_based": 5,
+        "drawing": "DA2001 D dated11.08.2023, stamped5April2024",
+        "observation": "Same main RLs retained; red clouds identify changed awning and entry. Does not establish post-Mod4 as-built heights."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/bridge-plan.png",
+        "pdf": "original-plans-2",
+        "page_1_based": 1,
+        "drawing": "DA5700 B,09.07.2021",
+        "observation": "Campus bridge L2 plan shows 31.110m C.O.S. total, 2.800m clear corridor, four segments4.250/10.920/10.920/5.020m; WW endpointRL65.530, HTH65.200, central slope1:65. End airlocks glazed, central side mesh. Single west landscaped strip column."
+      },
+      {
+        "file": "/tmp/earthwalk-hth-research/bridge-elevation.png",
+        "pdf": "original-plans-2",
+        "page_1_based": 3,
+        "drawing": "DA5750 A,18.02.2021",
+        "observation": "Campus bridge mesh-sided diagonal frame; topRL68.773, soffitRL64.702, approximately9.870m varying road clearance; western concrete-filled steel Y-column and1.2m crash barrier."
+      }
+    ],
+    "accepted_provisional_levels_AHD_m": {
+      "ground00_FFL": 56.24,
+      "level01_FFL": 60.7,
+      "level02_FFL": 65.2,
+      "level03_FFL": 69.7,
+      "level04_FFL": 74.2,
+      "level05_FFL": 78.7,
+      "level06_FFL_lower_podium_terrace": 83.2,
+      "lower_podium_top_of_wall": 84.2,
+      "level07_FFL": 87.4,
+      "level08_FFL_upper_podium_terrace": 92.9,
+      "upper_podium_top_of_wall": 93.8,
+      "level09_FFL": 97.12,
+      "level10_FFL": 101.34,
+      "level11_FFL": 105.56,
+      "level12_FFL": 109.78,
+      "level13_FFL": 114.0,
+      "level14_plant_FFL": 118.42,
+      "level15_roof_FFL": 123.82,
+      "tower_top_of_wall": 125.07
+    },
+    "derived_not_independent_measurement": {
+      "tower_top_above_ground00_m": 68.83,
+      "roof_FFL_above_ground00_m": 67.58,
+      "upper_podium_top_above_ground00_m": 37.56,
+      "lower_podium_top_above_ground00_m": 27.96
+    },
+    "bridge_current_approved_reference": {
+      "drawing_status": "DA5700B/5701B/5750A/5751A/5755A remain listed unchanged in Mod4 consent pages7-8. Therefore original drawing geometry remains current approved reference, not a construction survey.",
+      "floor_endpoints": {
+        "west_Wallace_Wurth_AHD": 65.53,
+        "east_HTH_Level2_AHD": 65.2
+      },
+      "total_length_COS_m": 31.11,
+      "segments_WW_to_HTH_m": [
+        4.25,
+        10.92,
+        10.92,
+        5.02
+      ],
+      "clear_width_m": 2.8,
+      "central_slope": "1:65 towards HTH",
+      "top_RL_AHD": 68.773,
+      "soffit_RL_AHD": 64.702,
+      "georeferenced_endpoint_coordinates": null,
+      "location": "Across Botany Street from HTH west face between grids8 and9 to Wallace Wurth east facade; graphic plans retained for fitting. No precise endpoint latitude/longitude was discovered."
+    },
+    "footprint_plan_data": {
+      "source": "mod2-plans pages1-2 and4; mod4 retains DA0030C13.03.2023 unchanged",
+      "coordinate_datum_note": "Drawing notes say coordinates MGA, but no absolute coordinate pairs were recovered from available drawings.",
+      "primary_street_setbacks_m": 6,
+      "grid_A_to_G_intervals_m": [
+        11.7,
+        4.35,
+        11.7,
+        7.38,
+        10,
+        9
+      ],
+      "grid1_to14_intervals_m": [
+        4,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        5.55,
+        6,
+        6.56
+      ],
+      "warning": "Grid extents are not the building envelope. Use actual ground/podium/tower outlines independently; do not extrude one perimeter through all levels."
+    },
+    "revision_history": [
+      {
+        "date": "2021-12-15",
+        "document": "original assessment",
+        "status": "Historical proposal prose69m/RL125.5 conflicts with labelled drawing top126.220; superseded by2023 height reduction. Do not use as current top."
+      },
+      {
+        "date": "2023-09-19",
+        "document": "Mod2 approved plans",
+        "status": "Reduced upper levels8-15 and envelope; top125.070, roof123.820; altered facade modules and SCH bridge geometry."
+      },
+      {
+        "date": "2024-04-05",
+        "document": "Mod3 approved plans",
+        "status": "Awning,entry,planter changes; inspected north elevation retains125.070 tower top."
+      },
+      {
+        "date": "2025-04-15",
+        "document": "Mod4 instrument and consolidated consent",
+        "status": "Lists DA1016C roof and DA2001E/2002E/2003D/2004E elevations dated09.12.24; these newer sheets not inspected. Lists sections unchanged at2023 revisions. Accept older RLs provisionally only."
+      },
+      {
+        "date": "2025-07-23",
+        "document": "completion certificate23000136/6",
+        "status": "Certifies completed building suitable for occupation with Mods2,3,4 and completion staging plans21July2025; does not give surveyed RLs."
+      }
+    ],
+    "limitations": [
+      "Plenary labels original2022-upload architecture PDFs as Mod4 links; revision date must take precedence over website label.",
+      "Planning Portal document-list endpoints returned403 and were stopped; no alternative variants attempted.",
+      "Approved plans are design documents, not as-built surveyed elevations.",
+      "Mod4 later roof/elevation changes remain unverified.",
+      "Floor numbering differs between marketing14levels and approval15storeys/plant; use explicit level/RL schedule."
+    ]
+  },
+  "photoReview": {
+    "reviewed_on": "2026-12-27",
+    "scope": "Research only; no repository edits, no source pixels copied into game.",
+    "manifest": "/tmp/earthwalk-hth-research/manifest.json",
+    "sources": [
+      {
+        "url": "https://architectus.com.au/projects/health-translation-hub/",
+        "summary": "Architectus marks completed2025 and credits Hufton+Crow/Nicole England. Two bridges connect west to Wallace Wurth and east to the hospital precinct."
+      },
+      {
+        "url": "https://plenary.com/apac/project/health-translation-hub",
+        "summary": "Developer lists completion July2025, Architectus as architect and Hansen Yuncken as builder."
+      },
+      {
+        "url": "https://www.hansenyuncken.com.au/project/unsw-health-translation-hub/",
+        "summary": "Contractor marks complete and describes15storeys."
+      },
+      {
+        "url": "https://www.unsw.edu.au/newsroom/news/2025/07/unsws-health-translation-hub-reaches-major-milestone",
+        "summary": "UNSW announced construction complete on31July2025, ahead of operations inNovember."
+      },
+      {
+        "url": "https://www.unsw.edu.au/newsroom/news/2026/10/unsw-health-translation-hub-achieves-highest-sustainability-rating",
+        "summary": "UNSW confirms official opening inNovember2025."
+      }
+    ],
+    "visual_priorities": [
+      "Broad podium below a narrower upper tower, leaving an outdoor setback terrace with glass railing.",
+      "Deep pale asymmetric hood modules: projecting head, one sloping cheek, narrow opposite edge, rounded corners and recessed glass.",
+      "Tall recessed ground glazing beneath a broad canopy, with substantial round columns at the street corner.",
+      "West bridge is a glazed enclosure with grey diagonal steel web; exact floor/RL and attachment dimensions remain unverified."
+    ],
+    "footprint_identity": {
+      "candidate": "osm-way-1464300709",
+      "confidence": "Strong spatial match, not an authoritative boundary survey.",
+      "basis": "North end on High Street east of Wallace Wurth; elongated mass with stepped wider southern portions matches completed aerial and official C29 map location.",
+      "limitation": "Candidate could include attached southern portions; roof terrace and tower outlines require separate fitted components."
+    },
+    "render_vs_photo": "All eight inspected Architectus images show completed building photography. Several are served under uploads/2021/08 despite showing the completed2025 project. Do not classify them as2021 renders based on URL directory. Old render links in UNSW related-article sections were not used.",
+    "uncertainties": [
+      "No exact roof RL, total measured height, setbacks or hood depth established here.",
+      "Visible facade row groups are not a reliable substitute for the official15storey count; tall ground and top groups differ.",
+      "No independently measured bridge height, width, attachment coordinates or east-bridge exterior shape.",
+      "Photo capture dates and present-day access conditions unverified."
+    ],
+    "denied_images": "Four exact Plenary images returnedHTTP403; stopped without variants. Architectus images succeededHTTP200.",
+    "recommended_next_step": "Bind mapped candidate to a public site/roof plan or current imagery, then retain its source outline while fitting separate podium/tower and deep hood geometry. Obtain height from a public planning elevation rather than floor-count multiplication."
+  },
+  "photographs": [
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-1600x1586.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-1.jpg",
+      "status": 200,
+      "sha256": "0502f9194320c394fb65de30d5428fe1bb89d8da882282574d844840f0c8d762",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Completed aerial: broad podium, setback terrace, narrower tower, tall glazed ground, street-corner columns and projecting hoods.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_05-1600x2140.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-2.jpg",
+      "status": 200,
+      "sha256": "e878d1346479f1e1466044241b17d7ec68781ca65e56c6bd2582a0a28339e518",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Completed street view: upper tower steps back; pale hoods wrap glazed corners.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2026/02/UNSW-Health-Translation-Hub_Photographer-HuftonCrow_04-web-1600x2208.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-3.jpg",
+      "status": 200,
+      "sha256": "1058b0a79dc3a379ac645b8feb5cdbc24f4bbaa493502b6f708caac9b51cafa2",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Close exterior: asymmetric sloping hood cheeks, deep rounded heads, ribbed undersides, pale panels and recessed glazing.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2026/02/04_11206-commercial_UNSWHTH_Architectus_HuftonCrow_web-1600x2442.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-4.jpg",
+      "status": 200,
+      "sha256": "ba9b49154a1a6f9a2d068210da6f490580f3166654717d1092aa4d2214e777de",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Corner view: six regular podium rows above tall ground glazing; projecting canopy supported by round columns.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_06-1600x1422.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-5.jpg",
+      "status": 200,
+      "sha256": "b6b6b81d3da98d276db8c57514a01c30e1493ffbfed3a7377d05dc2e3adbc477",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Interior view includes western bridge beside gold-panelled Wallace Wurth: enclosed glazed span with grey diagonal steel web.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_03-1600x2332.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-6.jpg",
+      "status": 200,
+      "sha256": "1e74f09266503783bff5ce6d73a4034158f6de0b9d7ff4a005c98b6479a74a63",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Interior stair photograph; no additional exterior geometry evidence.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_04-1600x2140.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-7.jpg",
+      "status": 200,
+      "sha256": "2c32477d2591c02ebde4f3057c5bfd6851d7d3b0149331cd8036ec4f6fe24c6e",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Interior photograph confirms tall ground glazing and round columns.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    },
+    {
+      "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_07-1600x2399.jpg",
+      "file": "/tmp/earthwalk-hth-research/architectus-8.jpg",
+      "status": 200,
+      "sha256": "f77bea5076a24ba8d8859cb408e7fc21992a7c7f276cf50ada458d2b9a67f7a7",
+      "viewed": true,
+      "page": "https://architectus.com.au/projects/health-translation-hub/",
+      "media_type": "completed-building-photograph",
+      "observation": "Interior stair photograph; no exterior geometry evidence.",
+      "capture_date": "Exact capture date unverified; upload directory does not establish capture year."
+    }
+  ],
+  "model": {
+    "identity": "Source-supported spatial match of OSM1464300709 to official C29 map and architect site context, not a surveyed footprint identity.",
+    "sourceOutline": "Retained unchanged, including notch and southern projection.",
+    "componentLevels": "2023 approved planned RLs, not current as-built verification. Later revised drawings unverified.",
+    "geometry": "Fitted podium split, tower and ground shell clipped inside original perimeter; sloping white hood frames with faceted curved aperture corners; glass west bridge endpoints fitted to mapped buildings.",
+    "bridge": "Planned span31.110 m and clear width2.800 m retained as independent evidence; reconstructed span between map endpoints differs. No interior route.",
+    "terrain": "NSW5m DEM remains unchanged. Bounds extend to x830 inside existing DEM coverage. No invented flattened external ground.",
+    "limitations": "Eastern hospital bridge, precise public plaza levels, entrance stairs and doors, fine signage and service cores remain incomplete. Browser runtime visual QA pending."
+  }
+}

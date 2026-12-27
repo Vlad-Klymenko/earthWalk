@@ -1,6 +1,6 @@
-import {CAMPUS as RAW} from './campus-data.js?v=a69f7a2ddbe4';
-import {redCentreGeometry,RED_CENTRE_FRAME} from './red-centre-data.js?v=a69f7a2ddbe4';
-import {framePoint} from './geometry.js?v=a69f7a2ddbe4';
+import {CAMPUS as RAW} from './campus-data.js?v=00f351f3a006';
+import {redCentreGeometry,RED_CENTRE_FRAME} from './red-centre-data.js?v=00f351f3a006';
+import {framePoint} from './geometry.js?v=00f351f3a006';
 export const LAWRENCE_SCREEN_SOURCE='https://fjcstudio.com/projects/red-centre/';
 export const LAWRENCE_WEST_SCREEN={pitch:.58,rootOffset:.20,depth:.68,lower:6.2,upper:34.5,bands:[[6.35,15.45],[15.70,24.75],[25.00,34.35]],reconstructed:true};
 const raw=RAW.buildings.find(b=>b.id==='red-centre-west');

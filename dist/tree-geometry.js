@@ -1,4 +1,4 @@
-import {columnarPoplar} from './foliage-data.js?v=a69f7a2ddbe4';
+import {columnarPoplar} from './foliage-data.js?v=00f351f3a006';
 // Source ranges remain strings. These representative sizes and tree shapes are reconstructions.
 export function treeBand(value){
  const range=String(value).match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);

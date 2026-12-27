@@ -1,5 +1,5 @@
-import {terrainHeight} from './terrain.js?v=a69f7a2ddbe4';
-import {scientiaPoint,scientiaLocal,SCIENTIA_FRAME} from './scientia-data.js?v=a69f7a2ddbe4';
+import {terrainHeight} from './terrain.js?v=00f351f3a006';
+import {scientiaPoint,scientiaLocal,SCIENTIA_FRAME} from './scientia-data.js?v=00f351f3a006';
 export const SCIENTIA_STEP_IDS=['osm-way-45558687','osm-way-260845786'];
 export const SCIENTIA_STEP_SCOPE={u0:-56,u1:-8.317631880155464,v0:-1.8,v1:22.3};
 export const SCIENTIA_STEP_AXIS=4.7;

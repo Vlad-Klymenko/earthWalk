@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=a69f7a2ddbe4';
-import { orientedFrame, framePoint, frameRectangle, clipFrameStrip } from './geometry.js?v=a69f7a2ddbe4';
-import { buildingBase, terrainHeight } from './terrain.js?v=a69f7a2ddbe4';
+import { CAMPUS as SOURCE } from './campus-data.js?v=00f351f3a006';
+import { orientedFrame, framePoint, frameRectangle, clipFrameStrip } from './geometry.js?v=00f351f3a006';
+import { buildingBase, terrainHeight } from './terrain.js?v=00f351f3a006';
 export const WILLIS_ID='osm-way-45229601';
 export const K17_VISUAL_HEIGHT=26;
 export const K17_FRONT_PHOTO={title:'Aaron.Quigley · K17 glass foyer, 31 May 2020',url:'https://commons.wikimedia.org/wiki/File:CSE-K17-UNSW-Front.jpg'};

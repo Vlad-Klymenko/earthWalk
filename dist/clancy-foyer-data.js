@@ -1,6 +1,6 @@
-import {CAMPUS as RAW} from './campus-data.js?v=a69f7a2ddbe4';
-import {clancyGeometry} from './upper-campus-data.js?v=a69f7a2ddbe4';
-import {framePoint} from './geometry.js?v=a69f7a2ddbe4';
+import {CAMPUS as RAW} from './campus-data.js?v=00f351f3a006';
+import {clancyGeometry} from './upper-campus-data.js?v=00f351f3a006';
+import {framePoint} from './geometry.js?v=00f351f3a006';
 export const CLANCY_ID='osm-way-45230512';
 export const CLANCY_FOYER=clancyGeometry(RAW.buildings.find(b=>b.id===CLANCY_ID));
 const g=CLANCY_FOYER,h=g.hood;

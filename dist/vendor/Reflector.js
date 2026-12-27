@@ -11,7 +11,7 @@ import {
 	Vector4,
 	WebGLRenderTarget,
 	HalfFloatType
-} from './three.module.js?v=a69f7a2ddbe4';
+} from './three.module.js?v=00f351f3a006';
 
 /**
  * Can be used to create a flat, reflective surface like a mirror.
