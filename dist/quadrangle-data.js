@@ -1,6 +1,6 @@
-import { CAMPUS } from './campus-data.js?v=5bda68ff3594';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=5bda68ff3594';
-import { terrainHeight, buildingBase } from './terrain.js?v=5bda68ff3594';
+import { CAMPUS } from './campus-data.js?v=d7492630d838';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=d7492630d838';
+import { terrainHeight, buildingBase } from './terrain.js?v=d7492630d838';
 export const QUADRANGLE_ID='osm-way-45229649';
 export const QUADRANGLE_PHOTO={title:'Sardaka · Quadrangle sundial and courtyard, March 2019',url:'https://commons.wikimedia.org/wiki/File:(1)UNSW_Quadrangle_002.jpg',linkLabel:'Height · photograph-led tower estimate'};
 
@@ -89,7 +89,9 @@ export function quadrangleGeometry(b){
   const towerPoint=framePoint(frame,u,northV),courtRL=terrainHeight(towerPoint.x,towerPoint.z);
   const tower={u,v:northV+3.6,northV,width:6.6,depth:7.2,ground:courtRL,height:27,reconstructed:true};
   const roofRL=courtRL+15,ceilingRL=courtRL+4.25,galleryTopRL=courtRL+7.7,clerestoryRL=courtRL+11.55;
-  const roofAt=p=>{const q=local(p);return roofRL-(q.v>2?Math.max(0,23-q.v)*.045:q.u<0?Math.max(0,q.u+48)*.045:Math.max(0,72-q.u)*.045);};
+  // Continuous meeting of the three shallow roof planes. The old v=2 switch
+  // left a height jump at courtyard corners and split roof-mounted details.
+  const roofAt=p=>{const q=local(p);return roofRL-Math.min(Math.max(0,23-q.v),Math.max(0,q.u+48),Math.max(0,69.7-q.u))*.045;};
   const central=frameRectangle(frame,4.2,25.5,u,12),westRoute=['osm-way-45488658','osm-way-45488661'].map(id=>CAMPUS.paths.find(p=>p.id===id));
   const wa=westRoute[0].points[0],wc=westRoute.at(-1).points.at(-1),wl=Math.hypot(wc.x-wa.x,wc.z-wa.z),wx=(wc.x-wa.x)/wl,wz=(wc.z-wa.z)/wl;
   const westArrival={x:wa.x-wx*6,z:wa.z-wz*6},westTarget={x:wc.x+wx*4,z:wc.z+wz*4};

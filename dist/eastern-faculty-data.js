@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=5bda68ff3594';
-import { buildingBase, terrainHeight } from './terrain.js?v=5bda68ff3594';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=d7492630d838';
+import { buildingBase, terrainHeight } from './terrain.js?v=d7492630d838';
 
 // Photo-led details in metres. These are reconstruction dimensions, not a
 // surveyed replacement for the retained parent outlines or height tags.

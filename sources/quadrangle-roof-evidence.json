@@ -1,0 +1,103 @@
+{
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {
+      "id": "nsw-aerial",
+      "page": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+      "request": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/export?bbox=151.2300%2C-33.91765%2C151.2318%2C-33.9163&bboxSR=4326&imageSR=3857&size=1600%2C1440&format=jpg&f=image",
+      "file": "nsw-quadrangle-aerial.jpg",
+      "viewed": true,
+      "observations": [
+        "Georeferenced overhead image shows E15 three-sided lawn, sundial tower, arrays on all three courtyard-facing roof slopes, and western projecting raised roof.",
+        "Southern slope has three narrow panel rows interrupted at tower; western slope has two segmented rows. Eastern upper slope has two strips and eastern lower slope has three strips with stepped ends.",
+        "West raised rectangular roof projects away from lawn; aerial defines plan location, while DIAP45 supplies curved end profile."
+      ],
+      "limits": [
+        "Capture date unavailable in this API; source identifies mixed imagery dates.",
+        "Manual pixel tracing is approximate: building roof parallax and registration prevent survey-precision claims.",
+        "No image pixels redistributed as app assets."
+      ],
+      "sha256": "8463b7e4054eb1f6afa5c7deff27d60ba093f90a56e7aa01857feb12f24d0475"
+    },
+    {
+      "id": "solar-gis",
+      "page": "https://www.unsw.edu.au/estate/getting-here/maps",
+      "app": "https://unswmaps.maps.arcgis.com/apps/instant/portfolio/index.html?appid=92c5347e838f4ac8bea53126560a83e3",
+      "webmap": "https://unswmaps.maps.arcgis.com/sharing/rest/content/items/954636da14644ba987fcff30386765ad/data?f=json",
+      "service": "https://services6.arcgis.com/jQzlZ3XrG3Oih4Ya/arcgis/rest/services/Solar_PV_Systems/FeatureServer/0",
+      "file": "solar-features.json",
+      "summary": "Public university GIS identifies E15 Quadrangle Building with a 100.0 kWp solar installation. Geometry is a point, not array boundaries.",
+      "limits": [
+        "Feature geometry and attribute lat/long differ; neither establishes array extent.",
+        "Capacity does not establish panel count, size, efficiency or current output."
+      ],
+      "sha256": "69fe93698bbf239a9b6e477d703e658b0cc13adb92d0e3a029a8ef85fae4e525"
+    },
+    {
+      "id": "historical2009",
+      "page": "https://www.unsw.edu.au/newsroom/news/2009/06/setting-the-green-standard",
+      "summary": "Official June 2009 article describes a photovoltaic array on the main Quadrangle roof using UNSW buried-contact cells.",
+      "limits": [
+        "Historical installation description; does not establish current arrangement."
+      ]
+    },
+    {
+      "id": "council2017",
+      "page": "https://cdn.shellharbour.nsw.gov.au/sites/default/files/Meetings/2017-07-25-ordinary-council-meeting-business-paper-web.pdf",
+      "file": "shellharbour-2017.pdf",
+      "render": "shellharbour-page-107.png",
+      "viewed": true,
+      "observations": [
+        "Page107 TodaeSolar232kW case-study photograph shows Library-side panels and Commerce courtyard/Morven Brown/Goodsell context.",
+        "Not Quadrangle E15; excluded from array placement."
+      ],
+      "sha256": "2452b3b00ca0e49fc77d3431df763c31fcf884776733f7d45fe385f5424d134b"
+    },
+    {
+      "id": "guide2011",
+      "page": "https://www.estate.unsw.edu.au/sites/default/files/documents/Campus-Planning-and-Design-Guide.pdf",
+      "viewed": false,
+      "status": "HTTP403; retrieval stopped",
+      "note": "Indexed Fig27 identifies Quadrangle rooftop solar photograph, but pixels not inspected and no image claims made."
+    }
+  ],
+  "imageFit": {
+    "raisedWesternRoof": {
+      "localUBounds": [
+        -70,
+        -36.5
+      ],
+      "localVBounds": [
+        -26.3,
+        -12.5
+      ],
+      "axis": "local u",
+      "approximatePlanSizeMetres": [
+        33.5,
+        13.8
+      ],
+      "basis": "Four manually read aerial outer-corner pixels; coordinates saved aerial-pixel-reference.json.",
+      "status": "Approximate image-fit; not surveyed geometry."
+    },
+    "height": "No measured curved-roof base/crown height obtained. Current renderer roof levels remain estimates. Whole-building E15 metadata30.5m/7floors is not a curved-roof measurement."
+  },
+  "recommendation": "Use aerial to bound and orient curved western roof; use DIAP45 only to fit its shallow curved end profile. Place solar bands on three observed slopes with tower gaps; panel dimensions/count and vertical offsets remain fitted.",
+  "runtimeVisualQA": "Pending: supported browser inventory has no available browser. User authorized geometry/source review and publication workaround.",
+  "title": "Quadrangle rooftop arrays and western curved roof",
+  "implementation": {
+    "geometry": "dist/quadrangle-roof-data.js",
+    "solar": "15 image-fitted fields, split at southwest service gap; framed modules and cell texture are illustrative subdivisions, not an electrical inventory. Rails contact host roof and module undersides.",
+    "barrel": "40-segment circular profile; eave 0.35 m above retained roof maximum, rise 1.65 m; side and end walls descend to host roof. Dimensions and levels are estimates.",
+    "equipment": "Shallow conforming rectangular zone with one pale unit and two dark circular forms; function and deep recess unverified.",
+    "roof": "Continuous shallow three-plane hip replaces v=2 height switch; eastern outer plane parameter fitted from 72 to 69.7 m, raising that plane by at most 0.1035 m. No new measured height claim.",
+    "preserved": "Raw footprint, map height/level tags, tower maximum, terrain and ground passages.",
+    "textures": "Procedural; no source image pixels redistributed."
+  },
+  "validation": {
+    "automatedTests": 540,
+    "result": "All pass",
+    "assetRevision": "d7492630d838",
+    "independentReview": "No blocking issue: outward face winding, closed barrel ends, roof/panel rail contact, mapped containment and source-visible layout checked. Four added meshes; performance unbenchmarked.",
+    "runtimeVisualQA": "Pending"
+  }
+}

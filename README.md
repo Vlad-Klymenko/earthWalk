@@ -2,7 +2,11 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Quadrangle courtyard galleries
+## Latest visual update: Quadrangle roof
+
+Public NSW aerial imagery now guides framed solar rows on all three courtyard wings, including stepped eastern strips and service gaps. The western curved metal roof has closed ends, seams and a shallow equipment area. Roof slopes meet continuously. Component dimensions and heights remain fitted estimates; mapped evidence and ground routes are retained. Two new public sources bring the reference library to 517 records. Browser visual review remains pending.
+
+## Previous visual update: Quadrangle courtyard galleries
 
 The southern and western lawn frontages now have narrow recessed classroom windows, dark louvres, V-shaped upper glazing supports and paired gallery posts beneath a silver canopy. Small balconies have recessed doors and visible undersides. Official wide photos and a dated 2004 archive view guide the reconstruction; detailed dimensions remain estimates. Four new references bring the library to 515 records, including food-court research for a later pass. Browser visual review remains pending.
 

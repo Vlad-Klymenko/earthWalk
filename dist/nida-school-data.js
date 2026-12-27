@@ -1,6 +1,6 @@
-import {CAMPUS} from './campus-data.js?v=5bda68ff3594';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=5bda68ff3594';
-import {buildingBase,terrainHeight} from './terrain.js?v=5bda68ff3594';
+import {CAMPUS} from './campus-data.js?v=d7492630d838';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=d7492630d838';
+import {buildingBase,terrainHeight} from './terrain.js?v=d7492630d838';
 
 export const NIDA_SCHOOL_ID='osm-way-164558661';
 export const NIDA_WEST_ID='osm-way-609912643';

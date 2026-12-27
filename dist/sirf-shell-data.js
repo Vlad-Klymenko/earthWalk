@@ -1,5 +1,5 @@
-import {CAMPUS as RAW} from './campus-data.js?v=5bda68ff3594';
-import {sirfGeometry} from './eastern-landmarks-data.js?v=5bda68ff3594';
+import {CAMPUS as RAW} from './campus-data.js?v=d7492630d838';
+import {sirfGeometry} from './eastern-landmarks-data.js?v=d7492630d838';
 export const SIRF_ID='osm-way-45604880';
 export const SIRF_BUILDING=RAW.buildings.find(b=>b.id===SIRF_ID);
 export const SIRF=sirfGeometry(SIRF_BUILDING);

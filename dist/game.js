@@ -1,180 +1,181 @@
-import {hilmerFacadeGeometry,HILMER_FIN_PROFILE,HILMER_FIN_CAPS} from './hilmer-facade-data.js?v=5bda68ff3594';
-import {HILMER_COLONNADE,HILMER_LOWER,HILMER_FLOOR_TRIANGLES,HILMER_REMNANTS} from './hilmer-colonnade-parts.js?v=5bda68ff3594';
-import {hilmerColonnadeHeight} from './hilmer-colonnade-ground.js?v=5bda68ff3594';
-import {lawrenceWestEndGeometry,isLawrenceWestScreenFace,LAWRENCE_WEST_SCREEN} from './lawrence-west-screen-data.js?v=5bda68ff3594';
-import {newtonFacadeGeometry,NEWTON_FACADE} from './newton-facade-data.js?v=5bda68ff3594';
-import {HELIUM_FRAME,HELIUM_BODIES,HELIUM_FLOOR,HELIUM_OLD_ANNEX,HELIUM_ANNEX_ROOF,HELIUM_CHILLER,HELIUM_SHRUBS,heliumPoint,heliumAnnexFace,inHeliumWork} from './newton-helium-data.js?v=5bda68ff3594';
-import {HELIUM_GROUND,HELIUM_MESH,HELIUM_OLD_MAIN_ROOFS} from './newton-helium-parts.js?v=5bda68ff3594';
-import {heliumWalkingHeight} from './newton-helium-ground.js?v=5bda68ff3594';
-import {physicsServiceGeometry} from './physics-service-data.js?v=5bda68ff3594';
-import {createCampusLighting} from './campus-lighting.js?v=5bda68ff3594';
-import {keithEntranceGeometry,keithEntrancePaving} from './keith-entrance-data.js?v=5bda68ff3594';
-import {mathewsTheatreFacades,mathewsTheatreAprons} from './mathews-theatres-facade.js?v=5bda68ff3594';
-import {CATHERINE_PATTERN,CATHERINE_VIEW,catherineUV} from './catherine-court-data.js?v=5bda68ff3594';
-import {CATHERINE_MESH,CATHERINE_PITS,CATHERINE_BENCHES,CATHERINE_REMNANTS} from './catherine-court-parts.js?v=5bda68ff3594';
-import {catherineCourtHeight,inCatherineCourt} from './catherine-court-landscape.js?v=5bda68ff3594';
-import {GOODSELL,GOODSELL_ENTRY_FACE,GOODSELL_DOOR,GOODSELL_WINDOWS,GOODSELL_BRICK_PANELS,GOODSELL_CANOPY,GOODSELL_RAFTERS,GOODSELL_GLASS_PANES,GOODSELL_CANOPY_COLLISION,goodsellFacePoint,goodsellCanopyPoint,goodsellCanopyGlassHeight} from './goodsell-entrance-data.js?v=5bda68ff3594';
-import {SAMUELS_LIBRARY_FACE,SAMUELS_SCREEN,SAMUELS_UPPER_WINDOWS,SAMUELS_UPPER_PANELS,SAMUELS_SCREEN_PANELS,SAMUELS_SCREEN_BLADES,SAMUELS_SCREEN_SUPPORTS,samuelsFacadePoint} from './samuels-facade-data.js?v=5bda68ff3594';
-import {SIRF,SIRF_PORTALS,sirfPoint,sirfGlassTop,sirfGlassSpan} from './sirf-shell-data.js?v=5bda68ff3594';
-import {SIRF_FACETS,SIRF_PANEL_SEAMS,SIRF_HOOD,SIRF_LOWER_BODY,SIRF_RECESS,SIRF_HOOD_COLLIDERS} from './sirf-shell-parts.js?v=5bda68ff3594';
-import {AGSM_MASSING,AGSM_COURT_BANDS,agsmFacadeFace,agsmFaceCells,agsmScreen,agsmOffsetPoint} from './agsm-facade-data.js?v=5bda68ff3594';
-import {AGSM_FACADE_PARTS,AGSM_FACADE_WALLS} from './agsm-facade-parts.js?v=5bda68ff3594';
-import {AGSM_COURT,AGSM_TABLES,AGSM_TRELLISES,AGSM_PERGOLA,agsmCourtPoint,agsmVineForm} from './agsm-court-data.js?v=5bda68ff3594';
-import {AGSM_COURT_TRIANGLES,AGSM_COURT_RISERS,AGSM_COURT_REMOVED_TRIANGLES,AGSM_COURT_GROUND_EDGES,AGSM_COURT_REMNANTS} from './agsm-court-parts.js?v=5bda68ff3594';
-import {agsmCourtHeight} from './agsm-court-landscape.js?v=5bda68ff3594';
-import {CLANCY_CANOPY,CLANCY_GLAZING,CLANCY_COPPER,CLANCY_CANOPY_POINTS,CLANCY_HANGERS,CLANCY_GLASS_FINS,clancySurfaceUV} from './clancy-foyer-data.js?v=5bda68ff3594';
-import {WALLACE_SCREEN,WALLACE_FLOORS,WALLACE_BANDS,WALLACE_EAST_FACES,WALLACE_PIERS,wallaceFaceKind,wallaceWestSurface,wallaceCells,wallaceFacePoint,wallaceBandProfile,wallaceBayAppearance,wallaceFins,wallaceFinPoints,wallaceEave} from './wallace-facade-data.js?v=5bda68ff3594';
-import {lowyStreetPavingHeight} from './lowy-street-landscape.js?v=5bda68ff3594';
-import {LOWY_STREET,LOWY_STREET_WINDOW,LOWY_NORTH_BOX,lowyStreetBottom,lowyStreetFeature,lowyStreetLocal,LOWY_WEST_POST} from './lowy-street-data.js?v=5bda68ff3594';
-import {LOWY_STREET_LOWER_PARTS,LOWY_STREET_RECESS,LOWY_STREET_LOWER_WALLS,LOWY_STREET_COLLIDERS,LOWY_STREET_PAVING_TRIANGLES} from './lowy-street-parts.js?v=5bda68ff3594';
-import {LOWY_SCREEN,LOWY_LINK,LOWY_GREEN,lowyScreenPanels,lowyFacadeFaces} from './lowy-facade-data.js?v=5bda68ff3594';
-import {BIO_STREET_GARDEN,BIO_STREET_FRAME} from './bioscience-street-data.js?v=5bda68ff3594';
-import {BIO_STREET_BEDS,BIO_STREET_WALLS,BIO_STREET_SOIL_TRIANGLES,BIO_STREET_PLANTS} from './bioscience-street-parts.js?v=5bda68ff3594';
-import {bioStreetWalkingHeight,bioStreetTreeRoot} from './bioscience-street-landscape.js?v=5bda68ff3594';
-import {BIOSCIENCE_SCREEN,BIOSCIENCE_GLASS,BIOSCIENCE_PIER,bioscienceFin,bioscienceGreyPanel,biosciencePanelGrid,baguetteProfile} from './bioscience-facade-data.js?v=5bda68ff3594';
-import {MORVEN_CANOPY as MC,MORVEN_CANOPY_RING,MORVEN_CANOPY_WALL_RL,MORVEN_CANOPY_POSTS,MORVEN_CANOPY_RIBS,MORVEN_COUNTER_ANGLES,MORVEN_COUNTER_RL,MORVEN_COUNTER_FOOTPRINT,MORVEN_CANOPY_STOOLS,MORVEN_FRONTAGE,MORVEN_FRONTAGE_BAYS,morvenCanopyPoint,morvenCanopyUnderRL,morvenFrontagePoint} from './morven-canopy-data.js?v=5bda68ff3594';
-import {MORVEN_GARDEN_FRAME,MORVEN_BENCHES,MORVEN_SHRUBS,morvenBenchPoint,morvenShrubForm} from './morven-garden-data.js?v=5bda68ff3594';
-import {MORVEN_GARDEN_BEDS,MORVEN_BENCH_PADS,MORVEN_PAVING_BANDS} from './morven-garden-parts.js?v=5bda68ff3594';
-import {BOURKE_FRAME,BOURKE_POOL,BOURKE_STONES,BOURKE_DISH,BOURKE_PLAQUE,bourkePoint} from './morven-fountain-data.js?v=5bda68ff3594';
-import {bourkeStoneGeometry} from './morven-fountain-geometry.js?v=5bda68ff3594';
-import {WEBSTER_REPLACED_STEP_ID,WEBSTER_FRAME,WEBSTER_ENTRY,WEBSTER_PIERS,WEBSTER_ISLANDS,WEBSTER_LOWER_FLIGHTS,websterPoint,websterLocal,websterSurfaceRL,websterFacadeSpans,websterEntrySurface} from './webster-entry-data.js?v=5bda68ff3594';
-import {DALTON_COMMONS,DALTON_FRAME,DALTON_PANELS,DALTON_SCREEN,DALTON_MEETING_TABLES,DALTON_LOUNGE_CHAIRS,daltonPoint,daltonLocal,daltonFacadeSpans} from './dalton-commons-data.js?v=5bda68ff3594';
-import {daltonMosaicComposition} from './dalton-mosaic-data.js?v=5bda68ff3594';
-import {WEBSTER_SOLIDS,WEBSTER_RECESS_PARTS,WEBSTER_FLOORS,WEBSTER_REMOVED_TRIANGLES,WEBSTER_GROUND_EDGES,WEBSTER_REMNANTS,WEBSTER_MALL_REMNANTS} from './webster-entry-parts.js?v=5bda68ff3594';
-import {foliageKind,foliageSprites} from './foliage-data.js?v=5bda68ff3594';
-import {scienceTheatreFacades,scienceTheatreCanopy} from './science-theatre-facade.js?v=5bda68ff3594';
-import {civilWestFacade} from './civil-west-data.js?v=5bda68ff3594';
-import {SCIENTIA_STEP_IDS,SCIENTIA_STEP_SECTIONS,SCIENTIA_FLIGHTS,scientiaStepHeight,scientiaSectionHeight,scientiaOutsideStepSegments} from './scientia-steps-data.js?v=5bda68ff3594';
-import {SCIENTIA_STEP_GROUND,SCIENTIA_STEP_FLOORS,SCIENTIA_STEP_TIERS,SCIENTIA_STEP_REMNANTS,SCIENTIA_STEP_REMOVED_TRIANGLES,SCIENTIA_STEP_GROUND_EDGES} from './scientia-steps-parts.js?v=5bda68ff3594';
-import {SCIENTIA_HEDGES,SCIENTIA_STEP_PARAPET} from './scientia-steps-geometry.js?v=5bda68ff3594';
-import {SCIENTIA_LINKS,SCIENTIA_SOLAR,SCIENTIA_PASSAGE} from './scientia-geometry.js?v=5bda68ff3594';
-import {SCIENTIA_ID,SCIENTIA_NORTH_ID,SCIENTIA,SCIENTIA_FRAME,SCIENTIA_TREES,scientiaPoint,scientiaLocal,scientiaRoofPoint} from './scientia-data.js?v=5bda68ff3594';
-import {SCIENTIA_NORTH,SCIENTIA_SOUTH} from './scientia-parts.js?v=5bda68ff3594';
-import {GLOBE,GLOBE_LIGHTS,globeGround} from './globe-data.js?v=5bda68ff3594';
-import {globeLatticeGeometry,globeCupGeometry} from './globe-geometry.js?v=5bda68ff3594';
-import {OLD_MAIN_MAIN_ENTRY as MAIN_ENTRY,OLD_MAIN_FIN,OLD_MAIN_WEST_PROFILE,FALCONER} from './old-main-front-data.js?v=5bda68ff3594';
-import {OLD_MAIN_FRONT_APRON,OLD_MAIN_FRONT_REMNANTS} from './old-main-front-parts.js?v=5bda68ff3594';
-import {falconerGeometry} from './falconer-geometry.js?v=5bda68ff3594';
-import {CHANCELLOR_ART,chancellorBlossoms,chancellorPoint,chancellorPavingHeight} from './chancellors-garden-data.js?v=5bda68ff3594';
-import {CHANCELLOR_GARDENS,CHANCELLOR_MESH,CHANCELLOR_POOL,CHANCELLOR_PLANTS,CHANCELLOR_REMNANTS} from './chancellors-garden-parts.js?v=5bda68ff3594';
-import {fountainFigureGeometry} from './fountain-figure.js?v=5bda68ff3594';
-import {OLD_NORTH_FRAME,OLD_NORTH_ANNEX,OLD_NORTH_BRIDGE,OLD_NORTH_PLANTER,oldNorthPoint,oldNorthRectangle,oldNorthLocal,oldNorthPavingHeight} from './old-main-north-data.js?v=5bda68ff3594';
-import {OLD_NORTH_ANNEX_PARTS,OLD_NORTH_COURT,OLD_NORTH_PAVING_MESH,OLD_NORTH_REMNANTS,OLD_NORTH_POSTS} from './old-main-north-parts.js?v=5bda68ff3594';
-import {OLD_MAIN_ENTRY,OLD_MAIN_ENTRY_BIKES,OLD_MAIN_LOWER_DOOR,oldMainEntryHeight,oldMainEntryFloorHeight,oldMainEntryWalkingPatches,oldMainEastFacadePoint,oldMainEastWindowBayVisible} from './old-main-entry-data.js?v=5bda68ff3594';
-import {OLD_MAIN_ENTRY_FLOORS,OLD_MAIN_ENTRY_CUTOUT,OLD_MAIN_ENTRY_REMOVED_TRIANGLES,OLD_MAIN_ENTRY_GROUND_EDGES,OLD_MAIN_ENTRY_REMNANTS} from './old-main-entry-parts.js?v=5bda68ff3594';
-import {ENGINEERING_FRAME,ENGINEERING_EDGE,ENGINEERING_WALLS,engineeringPoint,engineeringPavingHeight,engineeringPlantLeaves} from './engineering-street-data.js?v=5bda68ff3594';
-import {ENGINEERING_GARDENS,ENGINEERING_PAVING,ENGINEERING_REMNANTS,ENGINEERING_BOLLARDS,ENGINEERING_PLANTS} from './engineering-street-parts.js?v=5bda68ff3594';
-import {PATH_MATERIALS,pathGeometry,pathMaterial} from './path-materials.js?v=5bda68ff3594';
-import {MALL_PATH_IDS,MALL_PATTERN,MALL_LIGHT,mallPathKey,mallCoordinates,mallLightCandidates} from './mall-landscape-data.js?v=5bda68ff3594';
-import {MALL_GROUND,MALL_GREEN,MALL_PAVING,MALL_PAVING_MESH,MALL_GREEN_MESH,MALL_REMNANTS} from './mall-landscape-parts.js?v=5bda68ff3594';
-import {mallGreenOffset} from './mall-landscape.js?v=5bda68ff3594';
-import {TREE_INVENTORY} from './tree-inventory-data.js?v=5bda68ff3594';
-import {inventoryTree,inventoryTreeGeometry,treeClearsRoutes} from './tree-geometry.js?v=5bda68ff3594';
-import {SOUTHERN_SCOPE,SOUTHERN_FRAME,SOUTHERN_FIXTURES,inSouthernGround} from './southern-drive-data.js?v=5bda68ff3594';
-import {SOUTHERN_ROAD,SOUTHERN_PAVING,SOUTHERN_GRASS,SOUTHERN_PLANTING,SOUTHERN_HEDGES,SOUTHERN_MEDIAN,SOUTHERN_REFUGE,SOUTHERN_STRIPES,SOUTHERN_REMNANTS,SOUTHERN_BARKER_PAVING} from './southern-drive-parts.js?v=5bda68ff3594';
-import {BARKER_EAST_TREE,barkerEastGeometry,inBarkerEastGround} from './barker-east-data.js?v=5bda68ff3594';
-import {BARKER_EAST_HEDGES} from './barker-east-parts.js?v=5bda68ff3594';
-import {repositoryGeometry,repositoryTrees,inRepositoryYard} from './repository-data.js?v=5bda68ff3594';
-import {REPOSITORY_PAVING} from './repository-parts.js?v=5bda68ff3594';
-import {SPIRAL_STAIRS,SPIRAL_TREADS,spiralPoint,spiralGeometry,inSpiralGround,inSpiralSource} from './spiral-data.js?v=5bda68ff3594';
-import {SPIRAL_DECKS,SPIRAL_LANDINGS,SPIRAL_PAVING,SPIRAL_GROUND_CUTOUT,SPIRAL_REMOVED_TRIANGLES,SPIRAL_GROUND_EDGES} from './spiral-parts.js?v=5bda68ff3594';
-import {campusTerrainHeight as terrainHeight} from './old-main-entry-landscape.js?v=5bda68ff3594';
-import {websterWalkingHeight} from './webster-entry-landscape.js?v=5bda68ff3594';
-import {NIDA_SCHOOL_ID,nidaSchoolGeometry,nidaSchoolRoofHeight,nidaSchoolColumns,nidaSchoolBoundarySegments,inNidaSchoolGround} from './nida-school-data.js?v=5bda68ff3594';
-import {NIDA_SCHOOL_PARTS,NIDA_SCHOOL_COURTS,NIDA_SCHOOL_PAVING,NIDA_SCHOOL_GARDENS} from './nida-school-parts.js?v=5bda68ff3594';
-import {regimentHallGeometry,inRegimentHallCourt} from './regiment-hall-data.js?v=5bda68ff3594';
-import {libraryWalkGeometry,inLibraryCoveredWalk} from './library-walk-data.js?v=5bda68ff3594';
-import {LIBRARY_WALK_ROOFS,LIBRARY_WALK_CELLS,LIBRARY_WALK_PAVING} from './library-walk-parts.js?v=5bda68ff3594';
-import {mathewsPavilionsGeometry,inMathewsPavilions} from './mathews-pavilions-data.js?v=5bda68ff3594';
-import {MATHEWS_PAVILION_ROOFS,MATHEWS_PAVILION_STRIPS,MATHEWS_PAVILION_ROOMS,MATHEWS_PAVILION_PAVING} from './mathews-pavilions-parts.js?v=5bda68ff3594';
-import {newCollegeGeometry,inNewCollegeGround} from './new-college-data.js?v=5bda68ff3594';
-import {NEW_COLLEGE_PARTS,NEW_COLLEGE_FACES,NEW_COLLEGE_ROOFS,NEW_COLLEGE_COURT} from './new-college-parts.js?v=5bda68ff3594';
-import {shalomGeometry,inShalomGround} from './shalom-data.js?v=5bda68ff3594';
-import {SHALOM_PARTS,SHALOM_FACES,SHALOM_ROOFS,SHALOM_GARDEN,SHALOM_LIGHTWELLS} from './shalom-parts.js?v=5bda68ff3594';
-import {warraneGeometry,inWarraneGround} from './warrane-data.js?v=5bda68ff3594';
-import {WARRANE_PARTS,WARRANE_FACES,WARRANE_ROOFS,WARRANE_COURT} from './warrane-parts.js?v=5bda68ff3594';
-import {BANK_ID,BANK_STEPS_ID,bankGeometry,inBankForecourt} from './bank-data.js?v=5bda68ff3594';
-import {walkingSurfaceHeight,walkingDestination,priorityWalkingSurface} from './walking-surfaces.js?v=5bda68ff3594';
-import {pavilionDeckPatches} from './pavilion-walking.js?v=5bda68ff3594';
-import {pavilionGeometry,pavilionRibbon,inPavilionGround} from './pavilion-data.js?v=5bda68ff3594';
-import {PAVILION_PITCHED_ROOF,PAVILION_PARTS,PAVILION_FACES,PAVILION_BALCONY,PAVILION_LANDING,PAVILION_PAVING,PAVILION_APRON,PAVILION_SEATS,PAVILION_COLUMNS} from './pavilion-parts.js?v=5bda68ff3594';
-import {l5Geometry,inL5Court} from './l5-data.js?v=5bda68ff3594';
-import {L5_PARTS,L5_FACES,L5_DECK} from './l5-parts.js?v=5bda68ff3594';
-import { ncpvGeometry,inNcpvStreet } from './ncpv-data.js?v=5bda68ff3594';
-import { NCPV_PARTS,NCPV_FACES,NCPV_PAVING } from './ncpv-parts.js?v=5bda68ff3594';
-import { Reflector } from './vendor/Reflector.js?v=5bda68ff3594';
-import { goldsteinCourtGeometry,GOLDSTEIN_ART_POINT,inGoldsteinCourt } from './goldstein-courtyard-data.js?v=5bda68ff3594';
-import { goldsteinSculptureGeometry } from './goldstein-sculpture.js?v=5bda68ff3594';
-import { GOLDSTEIN_PAVING,GOLDSTEIN_STAIR_CHEEKS } from './goldstein-courtyard-parts.js?v=5bda68ff3594';
-import { terracesGeometry } from './terraces-data.js?v=5bda68ff3594';
-import { TERRACES_PARTS,TERRACES_FACES,TERRACES_PAVING } from './terraces-parts.js?v=5bda68ff3594';
-import { VILLAGE_FACADE,VILLAGE_AXIS,VILLAGE_CROSS } from './village-data.js?v=5bda68ff3594';
-import { VILLAGE_FACADES,VILLAGE_ENTRY_PAVING } from './village-facades.js?v=5bda68ff3594';
-import { VILLAGE_CAFE_ID,villageCafeGeometry } from './village-cafe-data.js?v=5bda68ff3594';
-import { VILLAGE_CAFE_DECK } from './village-cafe-parts.js?v=5bda68ff3594';
-import { regimentGeometry,REGIMENT_STREET,inRegimentStreet } from './regiment-data.js?v=5bda68ff3594';
-import { roundhouseEntryGeometry,inRoundhouseEntrance } from './roundhouse-entry.js?v=5bda68ff3594';
-import { ROUNDHOUSE_PLANE,ROUNDHOUSE_GARDEN_SEATS,roundDisc,inRoundhouseForecourt } from './roundhouse-landscape.js?v=5bda68ff3594';
-import { ROUNDHOUSE_ID, roundhouseGeometry } from './roundhouse-data.js?v=5bda68ff3594';
-import { ROUNDHOUSE_MAIN, ROUNDHOUSE_UPPER, ROUNDHOUSE_GROUND, ROUNDHOUSE_ROOFS, ROUNDHOUSE_DECK, ROUNDHOUSE_PARAPET, ROUNDHOUSE_STEPS, ROUNDHOUSE_PAVING, ROUNDHOUSE_CANOPY } from './roundhouse-parts.js?v=5bda68ff3594';
-import { WILLIS_LANE_COVER, WILLIS_LANE_PAVING, WILLIS_COVER_FRAME, WILLIS_ENTRY_CANOPY, WILLIS_ENTRY_PAVING } from './willis-parts.js?v=5bda68ff3594';
-import { ainsworthGeometry, inAinsworthGarden } from './ainsworth-data.js?v=5bda68ff3594';
-import { AINSWORTH_UPPER, AINSWORTH_GROUND, AINSWORTH_ROOFS, AINSWORTH_CANOPY, AINSWORTH_PAVING } from './ainsworth-parts.js?v=5bda68ff3594';
-import { mathewsGeometry, mathewsTowerFacade, mathewsPodiumFacade, inMathewsForecourt } from './mathews-data.js?v=5bda68ff3594';
-import { MATHEWS_ROOFS, MATHEWS_LOWER, MATHEWS_TOWER, MATHEWS_ENTRY_FLOOR, MATHEWS_PODIUM_FACES } from './mathews-parts.js?v=5bda68ff3594';
-import { libraryGeometry, libraryFacadeRing, libraryTowerFacade, libraryConcreteUV } from './library-data.js?v=5bda68ff3594';
-import { tyreeGeometry, inTyreeForecourt, TYREE_REPLACED_STEPS } from './tyree-data.js?v=5bda68ff3594';
-import { TYREE_PARTS, TYREE_ROOFS, TYREE_PLATFORM, TYREE_STEPS, TYREE_APRON } from './tyree-parts.js?v=5bda68ff3594';
-import { blockhouseGeometry, blockhouseWindowWall, inBlockhouseForecourt } from './blockhouse-data.js?v=5bda68ff3594';
-import { BLOCKHOUSE_PARTS, BLOCKHOUSE_ROOFS, BLOCKHOUSE_AWNING, BLOCKHOUSE_PAVING } from './blockhouse-parts.js?v=5bda68ff3594';
-import { morvenGeometry, inMorvenCourt } from './morven-brown-data.js?v=5bda68ff3594';
-import { MORVEN_PARTS, MORVEN_PAVING } from './morven-brown-parts.js?v=5bda68ff3594';
-import { squarehouseGeometry } from './squarehouse-data.js?v=5bda68ff3594';
-import { SQUAREHOUSE_PARTS } from './squarehouse-parts.js?v=5bda68ff3594';
-import { redCentreGeometry, inLawrenceForecourt } from './red-centre-data.js?v=5bda68ff3594';
-import { RED_CENTRE_PARTS, RED_CENTRE_ROOFS, RED_CENTRE_PAVING } from './red-centre-parts.js?v=5bda68ff3594';
-import { oldMainGeometry } from './old-main-data.js?v=5bda68ff3594';
-import { businessGeometry, businessCanopyFaces, businessAwningGeometry } from './business-data.js?v=5bda68ff3594';
-import { lawGeometry } from './law-data.js?v=5bda68ff3594';
-import { BASSER_STEP_IDS } from './basser-ground-parts.js?v=5bda68ff3594';
-import { quadrangleGeometry, quadrangleTowerDetail, quadrangleGalleryFacade } from './quadrangle-data.js?v=5bda68ff3594';
-import { QUADRANGLE_PARTS } from './quadrangle-parts.js?v=5bda68ff3594';
-import { ELECTRICAL_LANDSCAPE as electricalGround, inElectricalCourt, courtGround, ELECTRICAL_REPLACED_STEPS } from './electrical-landscape.js?v=5bda68ff3594';
-import { ELECTRICAL_REMOVED_TRIANGLES, ELECTRICAL_GROUND_EDGES } from './electrical-landscape-parts.js?v=5bda68ff3594';
-import { electricalGeometry, ELECTRICAL_LEVELS } from './electrical-data.js?v=5bda68ff3594';
-import { REX_LINK_ID, rexGeometry, sdnGeometry } from './small-buildings-data.js?v=5bda68ff3594';
-import { BARKER_APARTMENTS_PARTS } from './barker-apartments-parts.js?v=5bda68ff3594';
-import { barkerApartmentsGeometry } from './barker-apartments-data.js?v=5bda68ff3594';
-import { vallentineGeometry } from './vallentine-data.js?v=5bda68ff3594';
-import { parkingGeometry, parkingEntry, parkingCars } from './parking-data.js?v=5bda68ff3594';
-import { esmeGeometry, scienceLabGeometry, scienceLinks } from './science-precinct-data.js?v=5bda68ff3594';
-import { poolGeometry, gymGeometry } from './aquatic-data.js?v=5bda68ff3594';
-import { newtonGeometry, keithGeometry, physicsGeometry } from './physics-precinct-data.js?v=5bda68ff3594';
-import { k17Geometry, willisGeometry, inWillisForecourt } from './engineering-lane-data.js?v=5bda68ff3594';
-import { RUPERT_ID, rupertGeometry } from './rupert-data.js?v=5bda68ff3594';
-import { RUPERT_PARTS } from './rupert-parts.js?v=5bda68ff3594';
-import * as THREE from './vendor/three.module.js?v=5bda68ff3594';
-import { terrainHeight as demHeight, buildingBase, TERRAIN_GRID } from './terrain.js?v=5bda68ff3594';
-import { buildingAppearance } from './visual-data.js?v=5bda68ff3594';
-import { CAMPUS_DETAILS } from './campus-details.js?v=5bda68ff3594';
-import { VILLAGE_SPORTS } from './sports-data.js?v=5bda68ff3594';
-import { theatreGeometry } from './architecture-data.js?v=5bda68ff3594';
-import { NIDA_PARTS } from './nida-parts.js?v=5bda68ff3594';
-import { CHEMICAL_PARTS } from './chemical-parts.js?v=5bda68ff3594';
-import { tubeFaces } from './structure-data.js?v=5bda68ff3594';
-import { clancyGeometry, chancelleryGeometry } from './upper-campus-data.js?v=5bda68ff3594';
-import { CHANCELLERY_ROOFS } from './chancellery-roofs.js?v=5bda68ff3594';
-import { bioscienceGeometry, mathewsTheatreGeometry } from './bioscience-data.js?v=5bda68ff3594';
-import { BIOSCIENCE_PARTS } from './bioscience-parts.js?v=5bda68ff3594';
-import { medicalGeometry } from './medical-data.js?v=5bda68ff3594';
-import { sirfGeometry, agsmGeometry } from './eastern-landmarks-data.js?v=5bda68ff3594';
-import { civilGeometry, patriciaGeometry, lectureFacadeRing } from './lecture-precinct-data.js?v=5bda68ff3594';
-import { samuelsGeometry, goodsellGeometry } from './eastern-faculty-data.js?v=5bda68ff3594';
-import { MEDICAL_PARTS, MEDICAL_GROUND_FLOORS } from './medical-parts.js?v=5bda68ff3594';
-import { RESIDENTIAL_PARTS } from './residential-parts.js?v=5bda68ff3594';
-import { heritageGeometry, whiteHouseStair, goldsteinGeometry } from './heritage-data.js?v=5bda68ff3594';
-import { scienceTheatreGeometry, modernFacadeFrame, scienceTheatreFoundation, websterTheatresGeometry } from './modernism-data.js?v=5bda68ff3594';
-import { orientedFrame, framePoint, frameRectangle, roundedFrameRectangle, clipFrameStrip } from './geometry.js?v=5bda68ff3594';
+import {hilmerFacadeGeometry,HILMER_FIN_PROFILE,HILMER_FIN_CAPS} from './hilmer-facade-data.js?v=d7492630d838';
+import {HILMER_COLONNADE,HILMER_LOWER,HILMER_FLOOR_TRIANGLES,HILMER_REMNANTS} from './hilmer-colonnade-parts.js?v=d7492630d838';
+import {hilmerColonnadeHeight} from './hilmer-colonnade-ground.js?v=d7492630d838';
+import {lawrenceWestEndGeometry,isLawrenceWestScreenFace,LAWRENCE_WEST_SCREEN} from './lawrence-west-screen-data.js?v=d7492630d838';
+import {newtonFacadeGeometry,NEWTON_FACADE} from './newton-facade-data.js?v=d7492630d838';
+import {HELIUM_FRAME,HELIUM_BODIES,HELIUM_FLOOR,HELIUM_OLD_ANNEX,HELIUM_ANNEX_ROOF,HELIUM_CHILLER,HELIUM_SHRUBS,heliumPoint,heliumAnnexFace,inHeliumWork} from './newton-helium-data.js?v=d7492630d838';
+import {HELIUM_GROUND,HELIUM_MESH,HELIUM_OLD_MAIN_ROOFS} from './newton-helium-parts.js?v=d7492630d838';
+import {heliumWalkingHeight} from './newton-helium-ground.js?v=d7492630d838';
+import {physicsServiceGeometry} from './physics-service-data.js?v=d7492630d838';
+import {createCampusLighting} from './campus-lighting.js?v=d7492630d838';
+import {keithEntranceGeometry,keithEntrancePaving} from './keith-entrance-data.js?v=d7492630d838';
+import {mathewsTheatreFacades,mathewsTheatreAprons} from './mathews-theatres-facade.js?v=d7492630d838';
+import {CATHERINE_PATTERN,CATHERINE_VIEW,catherineUV} from './catherine-court-data.js?v=d7492630d838';
+import {CATHERINE_MESH,CATHERINE_PITS,CATHERINE_BENCHES,CATHERINE_REMNANTS} from './catherine-court-parts.js?v=d7492630d838';
+import {catherineCourtHeight,inCatherineCourt} from './catherine-court-landscape.js?v=d7492630d838';
+import {GOODSELL,GOODSELL_ENTRY_FACE,GOODSELL_DOOR,GOODSELL_WINDOWS,GOODSELL_BRICK_PANELS,GOODSELL_CANOPY,GOODSELL_RAFTERS,GOODSELL_GLASS_PANES,GOODSELL_CANOPY_COLLISION,goodsellFacePoint,goodsellCanopyPoint,goodsellCanopyGlassHeight} from './goodsell-entrance-data.js?v=d7492630d838';
+import {SAMUELS_LIBRARY_FACE,SAMUELS_SCREEN,SAMUELS_UPPER_WINDOWS,SAMUELS_UPPER_PANELS,SAMUELS_SCREEN_PANELS,SAMUELS_SCREEN_BLADES,SAMUELS_SCREEN_SUPPORTS,samuelsFacadePoint} from './samuels-facade-data.js?v=d7492630d838';
+import {SIRF,SIRF_PORTALS,sirfPoint,sirfGlassTop,sirfGlassSpan} from './sirf-shell-data.js?v=d7492630d838';
+import {SIRF_FACETS,SIRF_PANEL_SEAMS,SIRF_HOOD,SIRF_LOWER_BODY,SIRF_RECESS,SIRF_HOOD_COLLIDERS} from './sirf-shell-parts.js?v=d7492630d838';
+import {AGSM_MASSING,AGSM_COURT_BANDS,agsmFacadeFace,agsmFaceCells,agsmScreen,agsmOffsetPoint} from './agsm-facade-data.js?v=d7492630d838';
+import {AGSM_FACADE_PARTS,AGSM_FACADE_WALLS} from './agsm-facade-parts.js?v=d7492630d838';
+import {AGSM_COURT,AGSM_TABLES,AGSM_TRELLISES,AGSM_PERGOLA,agsmCourtPoint,agsmVineForm} from './agsm-court-data.js?v=d7492630d838';
+import {AGSM_COURT_TRIANGLES,AGSM_COURT_RISERS,AGSM_COURT_REMOVED_TRIANGLES,AGSM_COURT_GROUND_EDGES,AGSM_COURT_REMNANTS} from './agsm-court-parts.js?v=d7492630d838';
+import {agsmCourtHeight} from './agsm-court-landscape.js?v=d7492630d838';
+import {CLANCY_CANOPY,CLANCY_GLAZING,CLANCY_COPPER,CLANCY_CANOPY_POINTS,CLANCY_HANGERS,CLANCY_GLASS_FINS,clancySurfaceUV} from './clancy-foyer-data.js?v=d7492630d838';
+import {WALLACE_SCREEN,WALLACE_FLOORS,WALLACE_BANDS,WALLACE_EAST_FACES,WALLACE_PIERS,wallaceFaceKind,wallaceWestSurface,wallaceCells,wallaceFacePoint,wallaceBandProfile,wallaceBayAppearance,wallaceFins,wallaceFinPoints,wallaceEave} from './wallace-facade-data.js?v=d7492630d838';
+import {lowyStreetPavingHeight} from './lowy-street-landscape.js?v=d7492630d838';
+import {LOWY_STREET,LOWY_STREET_WINDOW,LOWY_NORTH_BOX,lowyStreetBottom,lowyStreetFeature,lowyStreetLocal,LOWY_WEST_POST} from './lowy-street-data.js?v=d7492630d838';
+import {LOWY_STREET_LOWER_PARTS,LOWY_STREET_RECESS,LOWY_STREET_LOWER_WALLS,LOWY_STREET_COLLIDERS,LOWY_STREET_PAVING_TRIANGLES} from './lowy-street-parts.js?v=d7492630d838';
+import {LOWY_SCREEN,LOWY_LINK,LOWY_GREEN,lowyScreenPanels,lowyFacadeFaces} from './lowy-facade-data.js?v=d7492630d838';
+import {BIO_STREET_GARDEN,BIO_STREET_FRAME} from './bioscience-street-data.js?v=d7492630d838';
+import {BIO_STREET_BEDS,BIO_STREET_WALLS,BIO_STREET_SOIL_TRIANGLES,BIO_STREET_PLANTS} from './bioscience-street-parts.js?v=d7492630d838';
+import {bioStreetWalkingHeight,bioStreetTreeRoot} from './bioscience-street-landscape.js?v=d7492630d838';
+import {BIOSCIENCE_SCREEN,BIOSCIENCE_GLASS,BIOSCIENCE_PIER,bioscienceFin,bioscienceGreyPanel,biosciencePanelGrid,baguetteProfile} from './bioscience-facade-data.js?v=d7492630d838';
+import {MORVEN_CANOPY as MC,MORVEN_CANOPY_RING,MORVEN_CANOPY_WALL_RL,MORVEN_CANOPY_POSTS,MORVEN_CANOPY_RIBS,MORVEN_COUNTER_ANGLES,MORVEN_COUNTER_RL,MORVEN_COUNTER_FOOTPRINT,MORVEN_CANOPY_STOOLS,MORVEN_FRONTAGE,MORVEN_FRONTAGE_BAYS,morvenCanopyPoint,morvenCanopyUnderRL,morvenFrontagePoint} from './morven-canopy-data.js?v=d7492630d838';
+import {MORVEN_GARDEN_FRAME,MORVEN_BENCHES,MORVEN_SHRUBS,morvenBenchPoint,morvenShrubForm} from './morven-garden-data.js?v=d7492630d838';
+import {MORVEN_GARDEN_BEDS,MORVEN_BENCH_PADS,MORVEN_PAVING_BANDS} from './morven-garden-parts.js?v=d7492630d838';
+import {BOURKE_FRAME,BOURKE_POOL,BOURKE_STONES,BOURKE_DISH,BOURKE_PLAQUE,bourkePoint} from './morven-fountain-data.js?v=d7492630d838';
+import {bourkeStoneGeometry} from './morven-fountain-geometry.js?v=d7492630d838';
+import {WEBSTER_REPLACED_STEP_ID,WEBSTER_FRAME,WEBSTER_ENTRY,WEBSTER_PIERS,WEBSTER_ISLANDS,WEBSTER_LOWER_FLIGHTS,websterPoint,websterLocal,websterSurfaceRL,websterFacadeSpans,websterEntrySurface} from './webster-entry-data.js?v=d7492630d838';
+import {DALTON_COMMONS,DALTON_FRAME,DALTON_PANELS,DALTON_SCREEN,DALTON_MEETING_TABLES,DALTON_LOUNGE_CHAIRS,daltonPoint,daltonLocal,daltonFacadeSpans} from './dalton-commons-data.js?v=d7492630d838';
+import {daltonMosaicComposition} from './dalton-mosaic-data.js?v=d7492630d838';
+import {WEBSTER_SOLIDS,WEBSTER_RECESS_PARTS,WEBSTER_FLOORS,WEBSTER_REMOVED_TRIANGLES,WEBSTER_GROUND_EDGES,WEBSTER_REMNANTS,WEBSTER_MALL_REMNANTS} from './webster-entry-parts.js?v=d7492630d838';
+import {foliageKind,foliageSprites} from './foliage-data.js?v=d7492630d838';
+import {scienceTheatreFacades,scienceTheatreCanopy} from './science-theatre-facade.js?v=d7492630d838';
+import {civilWestFacade} from './civil-west-data.js?v=d7492630d838';
+import {SCIENTIA_STEP_IDS,SCIENTIA_STEP_SECTIONS,SCIENTIA_FLIGHTS,scientiaStepHeight,scientiaSectionHeight,scientiaOutsideStepSegments} from './scientia-steps-data.js?v=d7492630d838';
+import {SCIENTIA_STEP_GROUND,SCIENTIA_STEP_FLOORS,SCIENTIA_STEP_TIERS,SCIENTIA_STEP_REMNANTS,SCIENTIA_STEP_REMOVED_TRIANGLES,SCIENTIA_STEP_GROUND_EDGES} from './scientia-steps-parts.js?v=d7492630d838';
+import {SCIENTIA_HEDGES,SCIENTIA_STEP_PARAPET} from './scientia-steps-geometry.js?v=d7492630d838';
+import {SCIENTIA_LINKS,SCIENTIA_SOLAR,SCIENTIA_PASSAGE} from './scientia-geometry.js?v=d7492630d838';
+import {SCIENTIA_ID,SCIENTIA_NORTH_ID,SCIENTIA,SCIENTIA_FRAME,SCIENTIA_TREES,scientiaPoint,scientiaLocal,scientiaRoofPoint} from './scientia-data.js?v=d7492630d838';
+import {SCIENTIA_NORTH,SCIENTIA_SOUTH} from './scientia-parts.js?v=d7492630d838';
+import {GLOBE,GLOBE_LIGHTS,globeGround} from './globe-data.js?v=d7492630d838';
+import {globeLatticeGeometry,globeCupGeometry} from './globe-geometry.js?v=d7492630d838';
+import {OLD_MAIN_MAIN_ENTRY as MAIN_ENTRY,OLD_MAIN_FIN,OLD_MAIN_WEST_PROFILE,FALCONER} from './old-main-front-data.js?v=d7492630d838';
+import {OLD_MAIN_FRONT_APRON,OLD_MAIN_FRONT_REMNANTS} from './old-main-front-parts.js?v=d7492630d838';
+import {falconerGeometry} from './falconer-geometry.js?v=d7492630d838';
+import {CHANCELLOR_ART,chancellorBlossoms,chancellorPoint,chancellorPavingHeight} from './chancellors-garden-data.js?v=d7492630d838';
+import {CHANCELLOR_GARDENS,CHANCELLOR_MESH,CHANCELLOR_POOL,CHANCELLOR_PLANTS,CHANCELLOR_REMNANTS} from './chancellors-garden-parts.js?v=d7492630d838';
+import {fountainFigureGeometry} from './fountain-figure.js?v=d7492630d838';
+import {OLD_NORTH_FRAME,OLD_NORTH_ANNEX,OLD_NORTH_BRIDGE,OLD_NORTH_PLANTER,oldNorthPoint,oldNorthRectangle,oldNorthLocal,oldNorthPavingHeight} from './old-main-north-data.js?v=d7492630d838';
+import {OLD_NORTH_ANNEX_PARTS,OLD_NORTH_COURT,OLD_NORTH_PAVING_MESH,OLD_NORTH_REMNANTS,OLD_NORTH_POSTS} from './old-main-north-parts.js?v=d7492630d838';
+import {OLD_MAIN_ENTRY,OLD_MAIN_ENTRY_BIKES,OLD_MAIN_LOWER_DOOR,oldMainEntryHeight,oldMainEntryFloorHeight,oldMainEntryWalkingPatches,oldMainEastFacadePoint,oldMainEastWindowBayVisible} from './old-main-entry-data.js?v=d7492630d838';
+import {OLD_MAIN_ENTRY_FLOORS,OLD_MAIN_ENTRY_CUTOUT,OLD_MAIN_ENTRY_REMOVED_TRIANGLES,OLD_MAIN_ENTRY_GROUND_EDGES,OLD_MAIN_ENTRY_REMNANTS} from './old-main-entry-parts.js?v=d7492630d838';
+import {ENGINEERING_FRAME,ENGINEERING_EDGE,ENGINEERING_WALLS,engineeringPoint,engineeringPavingHeight,engineeringPlantLeaves} from './engineering-street-data.js?v=d7492630d838';
+import {ENGINEERING_GARDENS,ENGINEERING_PAVING,ENGINEERING_REMNANTS,ENGINEERING_BOLLARDS,ENGINEERING_PLANTS} from './engineering-street-parts.js?v=d7492630d838';
+import {PATH_MATERIALS,pathGeometry,pathMaterial} from './path-materials.js?v=d7492630d838';
+import {MALL_PATH_IDS,MALL_PATTERN,MALL_LIGHT,mallPathKey,mallCoordinates,mallLightCandidates} from './mall-landscape-data.js?v=d7492630d838';
+import {MALL_GROUND,MALL_GREEN,MALL_PAVING,MALL_PAVING_MESH,MALL_GREEN_MESH,MALL_REMNANTS} from './mall-landscape-parts.js?v=d7492630d838';
+import {mallGreenOffset} from './mall-landscape.js?v=d7492630d838';
+import {TREE_INVENTORY} from './tree-inventory-data.js?v=d7492630d838';
+import {inventoryTree,inventoryTreeGeometry,treeClearsRoutes} from './tree-geometry.js?v=d7492630d838';
+import {SOUTHERN_SCOPE,SOUTHERN_FRAME,SOUTHERN_FIXTURES,inSouthernGround} from './southern-drive-data.js?v=d7492630d838';
+import {SOUTHERN_ROAD,SOUTHERN_PAVING,SOUTHERN_GRASS,SOUTHERN_PLANTING,SOUTHERN_HEDGES,SOUTHERN_MEDIAN,SOUTHERN_REFUGE,SOUTHERN_STRIPES,SOUTHERN_REMNANTS,SOUTHERN_BARKER_PAVING} from './southern-drive-parts.js?v=d7492630d838';
+import {BARKER_EAST_TREE,barkerEastGeometry,inBarkerEastGround} from './barker-east-data.js?v=d7492630d838';
+import {BARKER_EAST_HEDGES} from './barker-east-parts.js?v=d7492630d838';
+import {repositoryGeometry,repositoryTrees,inRepositoryYard} from './repository-data.js?v=d7492630d838';
+import {REPOSITORY_PAVING} from './repository-parts.js?v=d7492630d838';
+import {SPIRAL_STAIRS,SPIRAL_TREADS,spiralPoint,spiralGeometry,inSpiralGround,inSpiralSource} from './spiral-data.js?v=d7492630d838';
+import {SPIRAL_DECKS,SPIRAL_LANDINGS,SPIRAL_PAVING,SPIRAL_GROUND_CUTOUT,SPIRAL_REMOVED_TRIANGLES,SPIRAL_GROUND_EDGES} from './spiral-parts.js?v=d7492630d838';
+import {campusTerrainHeight as terrainHeight} from './old-main-entry-landscape.js?v=d7492630d838';
+import {websterWalkingHeight} from './webster-entry-landscape.js?v=d7492630d838';
+import {NIDA_SCHOOL_ID,nidaSchoolGeometry,nidaSchoolRoofHeight,nidaSchoolColumns,nidaSchoolBoundarySegments,inNidaSchoolGround} from './nida-school-data.js?v=d7492630d838';
+import {NIDA_SCHOOL_PARTS,NIDA_SCHOOL_COURTS,NIDA_SCHOOL_PAVING,NIDA_SCHOOL_GARDENS} from './nida-school-parts.js?v=d7492630d838';
+import {regimentHallGeometry,inRegimentHallCourt} from './regiment-hall-data.js?v=d7492630d838';
+import {libraryWalkGeometry,inLibraryCoveredWalk} from './library-walk-data.js?v=d7492630d838';
+import {LIBRARY_WALK_ROOFS,LIBRARY_WALK_CELLS,LIBRARY_WALK_PAVING} from './library-walk-parts.js?v=d7492630d838';
+import {mathewsPavilionsGeometry,inMathewsPavilions} from './mathews-pavilions-data.js?v=d7492630d838';
+import {MATHEWS_PAVILION_ROOFS,MATHEWS_PAVILION_STRIPS,MATHEWS_PAVILION_ROOMS,MATHEWS_PAVILION_PAVING} from './mathews-pavilions-parts.js?v=d7492630d838';
+import {newCollegeGeometry,inNewCollegeGround} from './new-college-data.js?v=d7492630d838';
+import {NEW_COLLEGE_PARTS,NEW_COLLEGE_FACES,NEW_COLLEGE_ROOFS,NEW_COLLEGE_COURT} from './new-college-parts.js?v=d7492630d838';
+import {shalomGeometry,inShalomGround} from './shalom-data.js?v=d7492630d838';
+import {SHALOM_PARTS,SHALOM_FACES,SHALOM_ROOFS,SHALOM_GARDEN,SHALOM_LIGHTWELLS} from './shalom-parts.js?v=d7492630d838';
+import {warraneGeometry,inWarraneGround} from './warrane-data.js?v=d7492630d838';
+import {WARRANE_PARTS,WARRANE_FACES,WARRANE_ROOFS,WARRANE_COURT} from './warrane-parts.js?v=d7492630d838';
+import {BANK_ID,BANK_STEPS_ID,bankGeometry,inBankForecourt} from './bank-data.js?v=d7492630d838';
+import {walkingSurfaceHeight,walkingDestination,priorityWalkingSurface} from './walking-surfaces.js?v=d7492630d838';
+import {pavilionDeckPatches} from './pavilion-walking.js?v=d7492630d838';
+import {pavilionGeometry,pavilionRibbon,inPavilionGround} from './pavilion-data.js?v=d7492630d838';
+import {PAVILION_PITCHED_ROOF,PAVILION_PARTS,PAVILION_FACES,PAVILION_BALCONY,PAVILION_LANDING,PAVILION_PAVING,PAVILION_APRON,PAVILION_SEATS,PAVILION_COLUMNS} from './pavilion-parts.js?v=d7492630d838';
+import {l5Geometry,inL5Court} from './l5-data.js?v=d7492630d838';
+import {L5_PARTS,L5_FACES,L5_DECK} from './l5-parts.js?v=d7492630d838';
+import { ncpvGeometry,inNcpvStreet } from './ncpv-data.js?v=d7492630d838';
+import { NCPV_PARTS,NCPV_FACES,NCPV_PAVING } from './ncpv-parts.js?v=d7492630d838';
+import { Reflector } from './vendor/Reflector.js?v=d7492630d838';
+import { goldsteinCourtGeometry,GOLDSTEIN_ART_POINT,inGoldsteinCourt } from './goldstein-courtyard-data.js?v=d7492630d838';
+import { goldsteinSculptureGeometry } from './goldstein-sculpture.js?v=d7492630d838';
+import { GOLDSTEIN_PAVING,GOLDSTEIN_STAIR_CHEEKS } from './goldstein-courtyard-parts.js?v=d7492630d838';
+import { terracesGeometry } from './terraces-data.js?v=d7492630d838';
+import { TERRACES_PARTS,TERRACES_FACES,TERRACES_PAVING } from './terraces-parts.js?v=d7492630d838';
+import { VILLAGE_FACADE,VILLAGE_AXIS,VILLAGE_CROSS } from './village-data.js?v=d7492630d838';
+import { VILLAGE_FACADES,VILLAGE_ENTRY_PAVING } from './village-facades.js?v=d7492630d838';
+import { VILLAGE_CAFE_ID,villageCafeGeometry } from './village-cafe-data.js?v=d7492630d838';
+import { VILLAGE_CAFE_DECK } from './village-cafe-parts.js?v=d7492630d838';
+import { regimentGeometry,REGIMENT_STREET,inRegimentStreet } from './regiment-data.js?v=d7492630d838';
+import { roundhouseEntryGeometry,inRoundhouseEntrance } from './roundhouse-entry.js?v=d7492630d838';
+import { ROUNDHOUSE_PLANE,ROUNDHOUSE_GARDEN_SEATS,roundDisc,inRoundhouseForecourt } from './roundhouse-landscape.js?v=d7492630d838';
+import { ROUNDHOUSE_ID, roundhouseGeometry } from './roundhouse-data.js?v=d7492630d838';
+import { ROUNDHOUSE_MAIN, ROUNDHOUSE_UPPER, ROUNDHOUSE_GROUND, ROUNDHOUSE_ROOFS, ROUNDHOUSE_DECK, ROUNDHOUSE_PARAPET, ROUNDHOUSE_STEPS, ROUNDHOUSE_PAVING, ROUNDHOUSE_CANOPY } from './roundhouse-parts.js?v=d7492630d838';
+import { WILLIS_LANE_COVER, WILLIS_LANE_PAVING, WILLIS_COVER_FRAME, WILLIS_ENTRY_CANOPY, WILLIS_ENTRY_PAVING } from './willis-parts.js?v=d7492630d838';
+import { ainsworthGeometry, inAinsworthGarden } from './ainsworth-data.js?v=d7492630d838';
+import { AINSWORTH_UPPER, AINSWORTH_GROUND, AINSWORTH_ROOFS, AINSWORTH_CANOPY, AINSWORTH_PAVING } from './ainsworth-parts.js?v=d7492630d838';
+import { mathewsGeometry, mathewsTowerFacade, mathewsPodiumFacade, inMathewsForecourt } from './mathews-data.js?v=d7492630d838';
+import { MATHEWS_ROOFS, MATHEWS_LOWER, MATHEWS_TOWER, MATHEWS_ENTRY_FLOOR, MATHEWS_PODIUM_FACES } from './mathews-parts.js?v=d7492630d838';
+import { libraryGeometry, libraryFacadeRing, libraryTowerFacade, libraryConcreteUV } from './library-data.js?v=d7492630d838';
+import { tyreeGeometry, inTyreeForecourt, TYREE_REPLACED_STEPS } from './tyree-data.js?v=d7492630d838';
+import { TYREE_PARTS, TYREE_ROOFS, TYREE_PLATFORM, TYREE_STEPS, TYREE_APRON } from './tyree-parts.js?v=d7492630d838';
+import { blockhouseGeometry, blockhouseWindowWall, inBlockhouseForecourt } from './blockhouse-data.js?v=d7492630d838';
+import { BLOCKHOUSE_PARTS, BLOCKHOUSE_ROOFS, BLOCKHOUSE_AWNING, BLOCKHOUSE_PAVING } from './blockhouse-parts.js?v=d7492630d838';
+import { morvenGeometry, inMorvenCourt } from './morven-brown-data.js?v=d7492630d838';
+import { MORVEN_PARTS, MORVEN_PAVING } from './morven-brown-parts.js?v=d7492630d838';
+import { squarehouseGeometry } from './squarehouse-data.js?v=d7492630d838';
+import { SQUAREHOUSE_PARTS } from './squarehouse-parts.js?v=d7492630d838';
+import { redCentreGeometry, inLawrenceForecourt } from './red-centre-data.js?v=d7492630d838';
+import { RED_CENTRE_PARTS, RED_CENTRE_ROOFS, RED_CENTRE_PAVING } from './red-centre-parts.js?v=d7492630d838';
+import { oldMainGeometry } from './old-main-data.js?v=d7492630d838';
+import { businessGeometry, businessCanopyFaces, businessAwningGeometry } from './business-data.js?v=d7492630d838';
+import { lawGeometry } from './law-data.js?v=d7492630d838';
+import { BASSER_STEP_IDS } from './basser-ground-parts.js?v=d7492630d838';
+import { quadrangleRoofGeometry } from './quadrangle-roof-data.js?v=d7492630d838';
+import { quadrangleGeometry, quadrangleTowerDetail, quadrangleGalleryFacade } from './quadrangle-data.js?v=d7492630d838';
+import { QUADRANGLE_PARTS } from './quadrangle-parts.js?v=d7492630d838';
+import { ELECTRICAL_LANDSCAPE as electricalGround, inElectricalCourt, courtGround, ELECTRICAL_REPLACED_STEPS } from './electrical-landscape.js?v=d7492630d838';
+import { ELECTRICAL_REMOVED_TRIANGLES, ELECTRICAL_GROUND_EDGES } from './electrical-landscape-parts.js?v=d7492630d838';
+import { electricalGeometry, ELECTRICAL_LEVELS } from './electrical-data.js?v=d7492630d838';
+import { REX_LINK_ID, rexGeometry, sdnGeometry } from './small-buildings-data.js?v=d7492630d838';
+import { BARKER_APARTMENTS_PARTS } from './barker-apartments-parts.js?v=d7492630d838';
+import { barkerApartmentsGeometry } from './barker-apartments-data.js?v=d7492630d838';
+import { vallentineGeometry } from './vallentine-data.js?v=d7492630d838';
+import { parkingGeometry, parkingEntry, parkingCars } from './parking-data.js?v=d7492630d838';
+import { esmeGeometry, scienceLabGeometry, scienceLinks } from './science-precinct-data.js?v=d7492630d838';
+import { poolGeometry, gymGeometry } from './aquatic-data.js?v=d7492630d838';
+import { newtonGeometry, keithGeometry, physicsGeometry } from './physics-precinct-data.js?v=d7492630d838';
+import { k17Geometry, willisGeometry, inWillisForecourt } from './engineering-lane-data.js?v=d7492630d838';
+import { RUPERT_ID, rupertGeometry } from './rupert-data.js?v=d7492630d838';
+import { RUPERT_PARTS } from './rupert-parts.js?v=d7492630d838';
+import * as THREE from './vendor/three.module.js?v=d7492630d838';
+import { terrainHeight as demHeight, buildingBase, TERRAIN_GRID } from './terrain.js?v=d7492630d838';
+import { buildingAppearance } from './visual-data.js?v=d7492630d838';
+import { CAMPUS_DETAILS } from './campus-details.js?v=d7492630d838';
+import { VILLAGE_SPORTS } from './sports-data.js?v=d7492630d838';
+import { theatreGeometry } from './architecture-data.js?v=d7492630d838';
+import { NIDA_PARTS } from './nida-parts.js?v=d7492630d838';
+import { CHEMICAL_PARTS } from './chemical-parts.js?v=d7492630d838';
+import { tubeFaces } from './structure-data.js?v=d7492630d838';
+import { clancyGeometry, chancelleryGeometry } from './upper-campus-data.js?v=d7492630d838';
+import { CHANCELLERY_ROOFS } from './chancellery-roofs.js?v=d7492630d838';
+import { bioscienceGeometry, mathewsTheatreGeometry } from './bioscience-data.js?v=d7492630d838';
+import { BIOSCIENCE_PARTS } from './bioscience-parts.js?v=d7492630d838';
+import { medicalGeometry } from './medical-data.js?v=d7492630d838';
+import { sirfGeometry, agsmGeometry } from './eastern-landmarks-data.js?v=d7492630d838';
+import { civilGeometry, patriciaGeometry, lectureFacadeRing } from './lecture-precinct-data.js?v=d7492630d838';
+import { samuelsGeometry, goodsellGeometry } from './eastern-faculty-data.js?v=d7492630d838';
+import { MEDICAL_PARTS, MEDICAL_GROUND_FLOORS } from './medical-parts.js?v=d7492630d838';
+import { RESIDENTIAL_PARTS } from './residential-parts.js?v=d7492630d838';
+import { heritageGeometry, whiteHouseStair, goldsteinGeometry } from './heritage-data.js?v=d7492630d838';
+import { scienceTheatreGeometry, modernFacadeFrame, scienceTheatreFoundation, websterTheatresGeometry } from './modernism-data.js?v=d7492630d838';
+import { orientedFrame, framePoint, frameRectangle, roundedFrameRectangle, clipFrameStrip } from './geometry.js?v=d7492630d838';
 
 // Everything is measured in metres. East is +x; south is +z.
 const UP = new THREE.Vector3(0, 1, 0);
@@ -4055,13 +4056,88 @@ export function createGame({ canvas, minimap, onUpdate = () => {}, onError = () 
     medicalReflection(glazing,framePoint(g.frame,-13,29),b.base+7);
   }
 
+  function quadrangleRoofDetails(b,g){
+    const r=quadrangleRoofGeometry(b,g),metal=new Batch(),cells=new Batch(),shell=new Batch(),equipment=new Batch();
+    for(const batch of [metal,cells,shell,equipment])batch.base=b.base;
+    const vertex=(p,rl)=>[p.x,rl-b.base,p.z],P=(u,v,rl)=>vertex(r.at(u,v),rl);
+    const pv=(p,offset)=>vertex(p,g.roofAt(p)+offset);
+    for(const panel of r.panels){
+      const outer=panel.points.map(p=>pv(p,r.mountOffset)),inner=panel.inner.map(p=>pv(p,r.mountOffset)),bottom=panel.points.map(p=>pv(p,r.mountOffset-r.frameDepth));
+      cells.quad(...[0,3,2,1].map(i=>inner[i]),'#ffffff',[[0,0],[0,1],[1,1],[1,0]]);
+      for(let i=0;i<4;i++){
+        const j=(i+1)%4;
+        metal.quad(outer[i],inner[i],inner[j],outer[j],'#c3cbd0');
+        metal.quad(bottom[i],outer[i],outer[j],bottom[j],'#9aa9ad');
+      }
+      metal.quad(...bottom,'#505d62');
+    }
+    // Two rails touch both the roof and the panel underside. Segment them so
+    // even a row approaching a hip follows the same roof height function.
+    for(const row of r.rows)for(const across of [.25,.75]){
+      const start=row.axis==='u'?row.u0:row.v0,end=row.axis==='u'?row.u1:row.v1;
+      const count=Math.ceil((end-start)/.5);
+      for(let i=0;i<count;i++){
+        const at=d=>row.axis==='u'?r.at(d,row.v0+(row.v1-row.v0)*across):r.at(row.u0+(row.u1-row.u0)*across,d);
+        batchBeam(metal,pv(at(start+(end-start)*i/count),.03),pv(at(start+(end-start)*(i+1)/count),.03),.035,'#9ca9aa');
+      }
+    }
+    const h=r.barrel;
+    for(let i=0;i<h.segments;i++){
+      const a=h.profile[i],c=h.profile[i+1];
+      shell.quad(P(h.u0,a.v,a.rl),P(h.u0,c.v,c.rl),P(h.u1,c.v,c.rl),P(h.u1,a.v,a.rl),'#c7d0cf');
+      // End caps follow the curved profile all the way down to the host roof.
+      for(const u of [h.u0,h.u1]){
+        const face=[P(u,a.v,g.roofAt(r.at(u,a.v))),P(u,c.v,g.roofAt(r.at(u,c.v))),P(u,c.v,c.rl),P(u,a.v,a.rl)];
+        shell.quad(...(u===h.u0?face:[...face].reverse()),'#c4c9bd');
+      }
+    }
+    for(const v of [h.v0,h.v1]){
+      const face=[P(h.u0,v,g.roofAt(r.at(h.u0,v))),P(h.u1,v,g.roofAt(r.at(h.u1,v))),P(h.u1,v,h.heightAt(v)),P(h.u0,v,h.heightAt(v))];
+      shell.quad(...(v===h.v1?face:[...face].reverse()),'#b9c2bb');
+      batchPipe(metal,P(h.u0,v,h.heightAt(v)),P(h.u1,v,h.heightAt(v)),.055,'#abbabc');
+    }
+    const seamCount=Math.ceil((h.u1-h.u0)/1.5);
+    for(let j=0;j<=seamCount;j++)for(let i=0;i<h.segments;i++){
+      const u=h.u0+(h.u1-h.u0)*j/seamCount,a=h.profile[i],c=h.profile[i+1];
+      batchBeam(metal,P(u,a.v,a.rl+.012),P(u,c.v,c.rl+.012),.018,'#a8b6b8');
+    }
+    // Shallow conforming service area: imagery does not establish a deep well.
+    const e=r.equipment,steps=20;
+    for(let i=0;i<steps;i++){
+      const a=e.v0+(e.v1-e.v0)*i/steps,c=e.v0+(e.v1-e.v0)*(i+1)/steps;
+      equipment.quad(P(e.u0,a,h.heightAt(a)+.04),P(e.u0,c,h.heightAt(c)+.04),P(e.u1,c,h.heightAt(c)+.04),P(e.u1,a,h.heightAt(a)+.04),'#aeb5ad');
+      for(const u of [e.u0,e.u1])batchBeam(metal,P(u,a,h.heightAt(a)+.075),P(u,c,h.heightAt(c)+.075),.055,'#c9cebf');
+    }
+    for(const v of [e.v0,e.v1])batchBeam(metal,P(e.u0,v,h.heightAt(v)+.075),P(e.u1,v,h.heightAt(v)+.075),.055,'#c9cebf');
+    const unit=e.unit,unitPoints=[[unit.u0,unit.v0],[unit.u1,unit.v0],[unit.u1,unit.v1],[unit.u0,unit.v1]],top=unitPoints.map(([u,v])=>P(u,v,unit.topRL));
+    equipment.quad(...[0,3,2,1].map(i=>top[i]),'#d5d6c9');
+    for(let i=0;i<4;i++){
+      const j=(i+1)%4,[u,v]=unitPoints[i],[s,t]=unitPoints[j];
+      equipment.quad(P(u,v,h.heightAt(v)+.035),top[i],top[j],P(s,t,h.heightAt(t)+.035),'#b6beb4');
+    }
+    // Two dark circular forms visible in the aerial; function is unverified.
+    for(const fraction of [.27,.73]){
+      const u=unit.u0+(unit.u1-unit.u0)*fraction,v=(unit.v0+unit.v1)/2,radius=1.12,centre=P(u,v,unit.topRL+.012);
+      for(let i=0;i<32;i++){
+        const a=i/32*TAU,c=(i+1)/32*TAU,p=P(u+Math.cos(a)*radius,v+Math.sin(a)*radius,unit.topRL+.012),q=P(u+Math.cos(c)*radius,v+Math.sin(c)*radius,unit.topRL+.012);
+        equipment.triangle(centre,q,p,'#455357');batchPipe(metal,p,q,.035,'#a4b1af');
+      }
+    }
+    const texture=canvasTexture(192,320,(ctx,w,h)=>{
+      ctx.fillStyle='#263c50';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#74858c';ctx.lineWidth=1;
+      for(let x=0;x<=6;x++){ctx.beginPath();ctx.moveTo(x*w/6,0);ctx.lineTo(x*w/6,h);ctx.stroke();}
+      for(let y=0;y<=10;y++){ctx.beginPath();ctx.moveTo(0,y*h/10);ctx.lineTo(w,y*h/10);ctx.stroke();}
+    });
+    world.add(metal.mesh(style('#ffffff',{vertexColors:true,metalness:.35,roughness:.55})),shell.mesh(style('#ffffff',{vertexColors:true,metalness:.15,roughness:.7})),equipment.mesh(style('#ffffff',{vertexColors:true,roughness:.8})),cells.mesh(style('#ffffff',{map:texture,roughness:.36,metalness:.2})));
+  }
+
   function quadrangleBuilding(b,concrete,brick,glass,detail,roofs){
     const g=quadrangleGeometry(b),f=g.frame,y=rl=>rl-b.base,angle=Math.atan2(-f.u.z,f.u.x);
     const original=(a,c)=>b.points.some((p,i)=>{const q=b.points[(i+1)%b.points.length],dx=q.x-p.x,dz=q.z-p.z,len=Math.hypot(dx,dz),t=r=>((r.x-p.x)*dx+(r.z-p.z)*dz)/(len*len);return Math.abs(dx*(a.z-p.z)-dz*(a.x-p.x))/len<.015&&Math.abs(dx*(c.z-p.z)-dz*(c.x-p.x))/len<.015&&Math.min(t(a),t(c))>-.001&&Math.max(t(a),t(c))<1.001;});
     const floor=new Batch();
     for(const part of QUADRANGLE_PARTS){
       const ring=polygonArea(part.points)<0?[...part.points].reverse():part.points,covered=part.kind!=='main',bottom=covered?y(part.kind==='east-link'?g.eastBottom:g.ceilingRL):0;
-      shapedRoof(roofs,part.points,p=>y(g.roofAt(p)),'#a8b4a6',part.holes);
+      shapedRoof(roofs,part.points,p=>y(g.roofAt(p)),'#c6cecc',part.holes);
       if(covered&&bottom<y(g.ceilingRL)+.3)polygon(concrete,part.points,y(g.galleryTopRL),'#c4cbb9',part.holes,true);
       for(let i=0;i<ring.length;i++){
         const a=ring[i],c=ring[(i+1)%ring.length],len=distance2(a,c),mid=g.local({x:(a.x+c.x)/2,z:(a.z+c.z)/2}),ext=original(a,c),nx=(c.z-a.z)/len,nz=-(c.x-a.x)/len,nu=nx*f.u.x+nz*f.u.z,nv=nx*f.v.x+nz*f.v.z;
@@ -4265,6 +4341,7 @@ export function createGame({ canvas, minimap, onUpdate = () => {}, onError = () 
     const root=at(0,-.04),tip=at(0,-.9);detail.triangle([root.x,towerBase+td.dial.centreY+.95,root.z],[root.x,towerBase+td.dial.centreY-.05,root.z],[tip.x,towerBase+td.dial.centreY-1.05,tip.z],'#4b5144');
     facadeCaption(b,at(-2.1,-.02),at(2.1,-.02),'Quadrangle',4.5,towerBase+4.4,'#344b40');
     world.add(floor.mesh(style('#ffffff',{vertexColors:true,map:surfaceTexture('paving')}),false));
+    quadrangleRoofDetails(b,g);
     basserCanopies(g);
   }
 

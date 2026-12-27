@@ -1,5 +1,5 @@
-import {campusTerrainHeight as baselineTerrain} from './spiral-landscape.js?v=5bda68ff3594';
-import {oldMainEntryHeight} from './old-main-entry-data.js?v=5bda68ff3594';
+import {campusTerrainHeight as baselineTerrain} from './spiral-landscape.js?v=d7492630d838';
+import {oldMainEntryHeight} from './old-main-entry-data.js?v=d7492630d838';
 // Raw public elevation samples are unchanged. This bounded exterior depression
 // uses source RL anchors with fitted connections; its exact plan is estimated.
 export function campusTerrainHeight(x,z){return oldMainEntryHeight(x,z)??baselineTerrain(x,z);}
