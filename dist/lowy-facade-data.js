@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=5740aff8f98a';
-import {medicalGeometry} from './medical-data.js?v=5740aff8f98a';
-import {MEDICAL_PARTS} from './medical-parts.js?v=5740aff8f98a';
-import {framePoint} from './geometry.js?v=5740aff8f98a';
+import {CAMPUS as RAW} from './campus-data.js?v=d275b9dde48f';
+import {medicalGeometry} from './medical-data.js?v=d275b9dde48f';
+import {MEDICAL_PARTS} from './medical-parts.js?v=d275b9dde48f';
+import {framePoint} from './geometry.js?v=d275b9dde48f';
 export const LOWY_ID='osm-way-45230537';
 export const LOWY_SOURCE='https://www.lahznimmo.com/lowy-cancer-research-centre-unsw';
 // Photo-fitted detail, separate from the retained 32 m / eight-level map tags.

@@ -2,6 +2,14 @@
 
 The goal remains a detailed, recognizable recreation of the entire main Kensington campus. This pass does not establish photorealistic accuracy for the whole campus.
 
+## Blockhouse G6 recessed upper windows — December 2026
+
+The existing photo-led two-row window layout now cuts openings in the upper brick facade. Previously the glass sat in front of a continuous opaque wall. Brick strips now exactly partition the wall around the windows, and glass sits behind the face with inward-facing jambs, heads and pale projecting sills. The retained official / labelled photo observations support narrow framed windows; the 0.18 m inset is an illustrative estimate. No new photo inspection is claimed. Existing roof levels, window pitch / width, blank ends, concrete core, lower arcade, source outline and walking geometry remain unchanged.
+
+All 522 automated tests pass; site preparation, syntax and whitespace checks pass. Prepared asset revision: `d275b9dde48f`. Two additional geometry tests check exact wall coverage, non-overlap between brick and openings, preserved blank ends and alignment of both rows. Existing Blockhouse path, terrain, canopy and arrival checks remain applicable. Browser visual review is pending: the runtime reports no available browser, and this pass continues the user's requested automated publication workaround. Automated geometry verification cannot establish rendered appearance.
+
+New [DesignInc project documentation](https://www.designinc.com.au/project/sunswift-garage) identifies the Sunswift renovation as a 2023 project with an operable glass frontage. Seven gallery links and the Luc Remond photo credit are recorded in `sources/blockhouse-sunswift-research.json`. These images were not visually inspected, and the text does not establish an exact exterior bay. The research has therefore not changed the showroom geometry or the 501-record visual reference library.
+
 ## Hilmer E10 facade and northern colonnade — resumed December 2026
 
 The interrupted local Hilmer work was recovered with its existing source notes, geometry, renderer and seven tests. Most of the other modified files contained only generated module-version changes. Fresh reading of [Grimshaw’s project description](https://grimshaw.global/projects/education-and-science/unsw-hilmer-building/) confirms the off-white cast GRC louvres, full-height glazing and Alumni Green colonnade. Direct image downloads returned HTTP 403 during this pass; the specific photograph observations recorded on 4 November are retained, without claiming a fresh image inspection. [UNSW Making](https://www.making.unsw.edu.au/access/contact-us/) confirms MCIC in Hilmer E10. MCIC, its expanded name and the US spelling now find the exterior colonnade viewpoint, with an official-location link. This is not an exact-door or accessibility-routing claim.

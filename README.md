@@ -2,7 +2,13 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Hilmer facade and MCIC colonnade
+## Latest visual update: Blockhouse recessed upper windows
+
+Blockhouse G6 now has actual openings in its upper brick facade, with inset glazing, shaded jambs and projecting sills. Existing photo-led window spacing and two rows remain; the 0.18 m recess is an estimate. The mapped footprint, heights, terrain and walking routes are retained. New architect research dates the Sunswift renovation to 2023, but its exact frontage still needs image verification and has not been added to the model.
+
+Browser access remains unavailable. This update follows the user's request to continue through the automated deployment workflow; visual review is pending.
+
+## Previous visual update: Hilmer facade and MCIC colonnade
 
 Resumed the unfinished Hilmer E10 model: rectangular fields of off-white GRC blades now have returned edges, panel seams and metal fixings over recessed glazing, with a separate dark rooftop plant zone. The northern ground floor opens into a shaded colonnade with square columns and a blade screen. Its original 2.1 m mapped footway remains clear, with a second passage behind the screen. Two searchable viewpoints reach the Alumni Lawn facade and colonnade; “MCIC” and “Michael Crouch Innovation Centre” find the exterior approach, linked to UNSW Making’s official location information.
 

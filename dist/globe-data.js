@@ -1,5 +1,5 @@
-import {CAMPUS} from './campus-data.js?v=5740aff8f98a';
-import {campusTerrainHeight} from './old-main-entry-landscape.js?v=5740aff8f98a';
+import {CAMPUS} from './campus-data.js?v=d275b9dde48f';
+import {campusTerrainHeight} from './old-main-entry-landscape.js?v=d275b9dde48f';
 export const GLOBE_SOURCE='https://www.celebratingwomen.unsw.edu.au/profile/brownyn-oliver-globe';
 export const GLOBE_GALLERY='https://www.roslynoxley9.com.au/exhibition/globe/pghxp';
 export const GLOBE_LAWN_SOURCE='https://www.student.unsw.edu.au/events/2026/04/welcome-country-ceremony-o-week-term-2-2026';

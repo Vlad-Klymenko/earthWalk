@@ -1,8 +1,8 @@
-import {CAMPUS as RAW} from './campus-data.js?v=5740aff8f98a';
-import {PHYSICS_ID,physicsGeometry} from './physics-precinct-data.js?v=5740aff8f98a';
-import {PHYSICS_ROOF_PARTS} from './physics-roof-parts.js?v=5740aff8f98a';
-import {framePoint,frameRectangle} from './geometry.js?v=5740aff8f98a';
-import {terrainHeight} from './terrain.js?v=5740aff8f98a';
+import {CAMPUS as RAW} from './campus-data.js?v=d275b9dde48f';
+import {PHYSICS_ID,physicsGeometry} from './physics-precinct-data.js?v=d275b9dde48f';
+import {PHYSICS_ROOF_PARTS} from './physics-roof-parts.js?v=d275b9dde48f';
+import {framePoint,frameRectangle} from './geometry.js?v=d275b9dde48f';
+import {terrainHeight} from './terrain.js?v=d275b9dde48f';
 export const PHYSICS_SERVICE_PHOTO='https://studentvip.com.au/unsw/kensington/maps/135061';
 export const PHYSICS_CSE_GUIDE='https://cgi.cse.unsw.edu.au/~learn/where_k14_is/';
 export const PHYSICS_GIS_CANDIDATE={height:12.24,floors:4,objectId:53,url:'https://gis.unsw.edu.au/server/rest/services/Kensington_Campus/MapServer/18',selected:false,note:'Retained K14 label attributes report 12.24 m and four floors. The measured extent / height reference within the connected Physics / Old Main complex is not established here, so these fields do not replace the separate mapped theatre shell’s 8 m / one-level tags.'};

@@ -1,9 +1,36 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=5740aff8f98a';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=5740aff8f98a';
-import { buildingBase } from './terrain.js?v=5740aff8f98a';
+import { CAMPUS as SOURCE } from './campus-data.js?v=d275b9dde48f';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=d275b9dde48f';
+import { buildingBase } from './terrain.js?v=d275b9dde48f';
 export const BLOCKHOUSE_ID='blockhouse';
 export const BLOCKHOUSE_PHOTO={url:'https://www.learningenvironments.unsw.edu.au/physical-spaces/k-g6',title:'UNSW Learning Environments · Blockhouse exterior'};
 export const BLOCKHOUSE_FRAME=orientedFrame(SOURCE.buildings.find(b=>b.id===BLOCKHOUSE_ID).points,{x:-.16,z:1});
+// Existing photo-led spacing and rows are retained. Reveal depth is a fitted
+// estimate, not a surveyed dimension. Partition the brick so inset glass is
+// visible through real openings rather than hidden behind a continuous wall.
+export function blockhouseWindowWall({length,u0,u1,v,rows,roof}){
+ const panels=[],windows=[],depth=.18,columns=[];
+ if(Math.abs(u1-u0)>4&&v>=-7){
+  const count=Math.max(1,Math.round(length/3.4));
+  for(let j=0;j<count;j++){
+   const t=(j+.5)/count,u=u0+(u1-u0)*t;
+   if(Math.abs(u)>32.5)continue;
+   columns.push({l:t-.32/length,r:t+.32/length,j});
+  }
+ }
+ const panel=(l,r,low,high)=>{if(r>l&&high>low)panels.push({l,r,low,high});};
+ let low=3.8;
+ for(const row of rows){
+  panel(0,1,low,row.low);
+  let l=0;
+  for(const column of columns){
+   panel(l,column.l,row.low,row.high);
+   windows.push({...column,...row,depth});l=column.r;
+  }
+  panel(l,1,row.low,row.high);low=row.high;
+ }
+ panel(0,1,low,roof);
+ return {panels,windows};
+}
 export function blockhouseGeometry(b){
  const frame=BLOCKHOUSE_FRAME,base=buildingBase(b.points),local=p=>({u:(p.x-frame.x)*frame.u.x+(p.z-frame.z)*frame.u.z,v:(p.x-frame.x)*frame.v.x+(p.z-frame.z)*frame.v.z});
  const route=SOURCE.paths.find(p=>p.id==='osm-way-280268493');

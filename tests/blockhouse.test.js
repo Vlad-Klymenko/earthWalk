@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import clip from 'polygon-clipping';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
 import { CAMPUS } from '../dist/campus-enhancements.js';
-import { BLOCKHOUSE_ID, blockhouseGeometry } from '../dist/blockhouse-data.js';
+import { BLOCKHOUSE_ID, blockhouseGeometry, blockhouseWindowWall } from '../dist/blockhouse-data.js';
 import { BLOCKHOUSE_PARTS, BLOCKHOUSE_ROOFS, BLOCKHOUSE_AWNING, BLOCKHOUSE_PAVING } from '../dist/blockhouse-parts.js';
 import { buildingAppearance } from '../dist/visual-data.js';
 import { terrainHeight } from '../dist/terrain.js';
@@ -12,6 +12,29 @@ const area=m=>m.reduce((sum,p)=>sum+p.reduce((s,r,i)=>s+(i?-1:1)*Math.abs(r.redu
 const disc=(p,r)=>poly(Array.from({length:24},(_,i)=>({x:p.x+Math.cos(i*Math.PI/12)*r,z:p.z+Math.sin(i*Math.PI/12)*r})));
 const distance=(p,a,c)=>{const dx=c.x-a.x,dz=c.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz)));return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t);};
 const raw=SOURCE.buildings.find(b=>b.id===BLOCKHOUSE_ID),g=blockhouseGeometry(raw),src=[poly(raw.points,raw.holes)];
+test('upper brick panels and window openings partition each facade without covering inset glazing',()=>{
+ const rect=p=>[[p.l,p.low],[p.r,p.low],[p.r,p.high],[p.l,p.high],[p.l,p.low]];
+ const cases=[{length:75,u0:-37.5,u1:37.5,v:8.5},{length:37,u0:37.5,u1:.5,v:-6},{length:20,u0:-20,u1:0,v:8},{length:8,u0:-37.5,u1:-29.5,v:8}];
+ for(const span of cases){
+  const wall=blockhouseWindowWall({...span,rows:g.rows,roof:g.roof}),pieces=[...wall.panels,...wall.windows].map(p=>[rect(p)]),whole=[[rect({l:0,r:1,low:3.8,high:g.roof})]];
+  assert.ok(wall.windows.length>0);
+  const union=clip.union(...pieces);
+  assert.ok(area(clip.difference(whole,union))<1e-9);
+  assert.ok(area(clip.difference(union,whole))<1e-9);
+  for(let i=0;i<pieces.length;i++)for(let j=i+1;j<pieces.length;j++)assert.ok(area(clip.intersection(pieces[i],pieces[j]))<1e-9,'brick must not occlude an opening or overlap another panel');
+  for(const w of wall.windows){assert.ok(Math.abs((w.r-w.l)*span.length-.64)<1e-9);assert.ok(w.l>0&&w.r<1);assert.ok(w.low>3.8&&w.high<g.roof);assert.ok(w.depth>0&&w.depth<.3);}
+ }
+});
+test('plain end walls and northern core return remain solid; upper window rows stay aligned',()=>{
+ for(const span of [{length:15,u0:0,u1:0,v:0},{length:75,u0:-37.5,u1:37.5,v:-8}]){
+  const wall=blockhouseWindowWall({...span,rows:g.rows,roof:g.roof});
+  assert.equal(wall.windows.length,0);assert.ok(Math.abs(wall.panels.reduce((sum,p)=>sum+(p.r-p.l)*(p.high-p.low),0)-(g.roof-3.8))<1e-9);
+ }
+ const wall=blockhouseWindowWall({length:75,u0:-37.5,u1:37.5,v:8.5,rows:g.rows,roof:g.roof});
+ const rows=g.rows.map(row=>wall.windows.filter(w=>w.low===row.low).map(({l,r})=>[l,r]));
+ assert.deepEqual(rows[0],rows[1]);
+ for(const w of wall.windows)assert.ok(Math.abs(-37.5+75*(w.l+w.r)/2)<=32.5,'blank end panels remain blank');
+});
 test('Blockhouse retains mapped dimensions separately from photo-led roof and façade subdivisions',()=>{
  const b=CAMPUS.buildings.find(b=>b.id===BLOCKHOUSE_ID);assert.deepEqual(b.points,raw.points);assert.deepEqual(b.tags,raw.tags);assert.deepEqual(b.holes,raw.holes);assert.equal(b.height,15);assert.equal(b.levels,3);assert.equal(b.heightSource,'mapped');assert.equal(b.photoUpperRows,2);assert.match(b.heightNote,/reconstructed/);assert.equal(buildingAppearance(b).facade,'blockhouse');assert.ok(g.roof<b.height);assert.equal(Math.max(...BLOCKHOUSE_ROOFS.map(p=>p.height)),b.height);
 });

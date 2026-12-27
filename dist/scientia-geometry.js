@@ -1,6 +1,6 @@
-import {SCIENTIA as S,scientiaPoint,scientiaRoofPoint,scientiaRectangle} from './scientia-data.js?v=5740aff8f98a';
-import {SCIENTIA_NORTH} from './scientia-parts.js?v=5740aff8f98a';
-import {terrainHeight} from './terrain.js?v=5740aff8f98a';
+import {SCIENTIA as S,scientiaPoint,scientiaRoofPoint,scientiaRectangle} from './scientia-data.js?v=d275b9dde48f';
+import {SCIENTIA_NORTH} from './scientia-parts.js?v=d275b9dde48f';
+import {terrainHeight} from './terrain.js?v=d275b9dde48f';
 const inside=(p,r)=>{let yes=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i].z>p.z)!==(r[j].z>p.z)&&p.x<(r[j].x-r[i].x)*(p.z-r[i].z)/(r[j].z-r[i].z)+r[i].x)yes=!yes;return yes;};
 const contains=(p,part)=>inside(p,part.points)&&!part.holes.some(h=>inside(p,h));
 // Fitted overhead links, with no claim of interior/upper-gallery access.
