@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import clipping from 'polygon-clipping';
 import { CAMPUS } from '../dist/campus-data.js';
 import { QUADRANGLE_ID, quadrangleGeometry } from '../dist/quadrangle-data.js';
+import { quadrangleFoodcourtGeometry } from '../dist/quadrangle-foodcourt-data.js';
 import { frameRectangle } from '../dist/geometry.js';
 const b=CAMPUS.buildings.find(b=>b.id===QUADRANGLE_ID),g=quadrangleGeometry(b),poly=p=>[p.map(p=>[p.x,p.z])];
 const rect=(u0,u1,v0,v1)=>poly(frameRectangle(g.frame,u1-u0,v1-v0,(u0+u1)/2,(v0+v1)/2));
@@ -12,7 +13,7 @@ const buffer=(points,width)=>{
   return clipping.union(...pieces);
 };
 const west=clipping.union(...g.westRoute.map(p=>buffer(p.points,4.6))),east=buffer(g.eastRoute.points,6.4);
-const cuts=[['central',poly(g.central)],['west-link',west],['east-link',east],['south-arcade',rect(-30,52.5,3.7,10.3)],['west-arcade',rect(-34.7,-29.5,-44.5,10.3)],['east-arcade',rect(51.8,56.5,-39.4,10.3)]];
+const cuts=[['foodcourt',poly(quadrangleFoodcourtGeometry(b,g).cap)],['central',poly(g.central)],['west-link',west],['east-link',east],['south-arcade',rect(-30,52.5,3.7,10.3)],['west-arcade',rect(-34.7,-29.5,-44.5,10.3)],['east-arcade',rect(51.8,56.5,-39.4,10.3)]];
 let remaining=[poly(b.points)];const output=[];
 // Polygon clipping can retain zero-area out-and-back spurs at collinear
 // source vertices. Area equality alone cannot catch their collision edges.
@@ -27,5 +28,7 @@ const clean=r=>{
 const emit=(kind,m)=>{for(const r of m)output.push({kind,points:clean(r[0]),holes:r.slice(1).map(clean),reconstructed:true});};
 for(const [kind,cut]of cuts){const region=clipping.intersection(remaining,cut);emit(kind,region);remaining=clipping.difference(remaining,region);}
 emit('main',remaining);
-fs.writeFileSync(new URL('../dist/quadrangle-parts.js',import.meta.url),'// Photo-led occupied wings and open ground-floor regions preserve the mapped outline.\n// Regenerate with node scripts/make-quadrangle-parts.mjs.\nexport const QUADRANGLE_PARTS = '+JSON.stringify(output,null,2)+';\n');
+const food=quadrangleFoodcourtGeometry(b,g);
+const foodDeck=clipping.union(...[...food.terrace,food.landing].map(p=>poly(p.points))).map(r=>({points:clean(r[0]),holes:r.slice(1).map(clean),reconstructed:true}));
+fs.writeFileSync(new URL('../dist/quadrangle-parts.js',import.meta.url),'// Photo-led occupied wings and open ground-floor regions preserve the mapped outline.\n// Regenerate with node scripts/make-quadrangle-parts.mjs.\nexport const QUADRANGLE_PARTS = '+JSON.stringify(output,null,2)+';\nexport const QUADRANGLE_FOODCOURT_DECK = '+JSON.stringify(foodDeck,null,2)+';\n');
 console.log(`${output.length} Quadrangle regions`);

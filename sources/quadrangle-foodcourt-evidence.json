@@ -1,0 +1,243 @@
+{
+  "reviewed_on": "2026-12-27",
+  "scope": "Implemented source-guided exterior reconstruction; no source image pixels redistributed.",
+  "primary_text": [
+    {
+      "url": "https://www.student.unsw.edu.au/notices/2023/05/quad-food-court-opening",
+      "summary": "UNSW names the food court as lower ground near the bookshop. The notice is dated 26 May 2023."
+    },
+    {
+      "url": "https://www.unsw.edu.au/estate/campus-development/projects/quadrangle-foodcourt",
+      "summary": "The project connects upper and lower floors through a vertical loft and provides shaded balcony seating. Displayed images are architectural renderings."
+    },
+    {
+      "url": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "summary": "Contractor describes completed refurbishment including external balcony louvres, ground-floor facade upgrades and landscaping."
+    }
+  ],
+  "conclusions": [
+    "Lower ground dining floor and upper terrace are distinct levels, with curved double-height glazing between.",
+    "Main food-court roof and open blue-grey crown sit below the academic wing roof. Do not model the crown as continuous clerestory glazing.",
+    "Outer rust-brown shade ring is separate from the blue-grey upper crown. Preserve both scales and offsets.",
+    "Exterior stairs are visible at the left of ATG2, beside the academic-wing brick wall. ATG5 shows an interior staircase and must not be used to position that external flight."
+  ],
+  "uncertainties": [
+    "No surveyed floor RL, floor-to-floor dimension or dimensioned plan found. Proposed world heights remain terrain/photo fits.",
+    "No exact exterior stair riser count, hidden landing geometry or surveyed endpoint elevation established.",
+    "Aerial acquisition date unverified; photos and imagery may represent different refurbishment states.",
+    "No exact ring radii or canopy strip width measured; aerial picks are approximate and affected by roof parallax."
+  ],
+  "aerial": {
+    "file": "nsw-quadrangle-aerial.jpg",
+    "source": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+    "georeference_manifest": "nsw-imagery-export.json",
+    "approximate_picks_local_uv": [
+      {
+        "feature": "outer ring north tip",
+        "pixel": [
+          346,
+          975
+        ],
+        "uv": [
+          -49.71,
+          14.68
+        ]
+      },
+      {
+        "feature": "outer ring west",
+        "pixel": [
+          284,
+          1080
+        ],
+        "uv": [
+          -54.36,
+          26.52
+        ]
+      },
+      {
+        "feature": "outer ring south",
+        "pixel": [
+          402,
+          1205
+        ],
+        "uv": [
+          -40.14,
+          37.46
+        ]
+      },
+      {
+        "feature": "outer ring southeast",
+        "pixel": [
+          504,
+          1155
+        ],
+        "uv": [
+          -30.46,
+          30.63
+        ]
+      },
+      {
+        "feature": "upper dark ring west",
+        "pixel": [
+          329,
+          1070
+        ],
+        "uv": [
+          -49.89,
+          24.75
+        ]
+      },
+      {
+        "feature": "upper dark ring south",
+        "pixel": [
+          415,
+          1171
+        ],
+        "uv": [
+          -39.36,
+          33.74
+        ]
+      },
+      {
+        "feature": "upper dark ring east",
+        "pixel": [
+          505,
+          1121
+        ],
+        "uv": [
+          -30.91,
+          27.11
+        ]
+      }
+    ],
+    "warning": "Manual screen picks, not surveyed geometry. Ring portions are hidden under upper roof. Do not infer a precise circle or stair topology from these picks."
+  },
+  "recommended_narrow_change": "Separate lower curved glazed food-court frontage, upper walkable terrace, rust-brown outer shade ring and open blue-grey crown. Retain estimated height labeling; locate exterior stairs from source topology and terrain before adding collision.",
+  "photos": [
+    {
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-1-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "file": "atg-1.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "1120a4c60934067fa931ce9675c2bc4f2b71d594851a3dabb41c4a0aa305034a",
+      "media_type": "completed-project-photo",
+      "pixel_observation": "Upper terrace beside curved glazing overlooks a lower indoor floor. Rust-brown round columns support a pale curved soffit; striped blinds and radial shade members sit outside.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-4-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "file": "atg-4.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "ffa5b2a920f7bca06361afe63b015454bc3fbfd8c9acc64443f7c98ef33ddfac",
+      "media_type": "completed-project-photo",
+      "pixel_observation": "Terrace close-up shows round inner columns, rectangular outer posts, brown beams, striped blinds, glass balustrade and planter benches.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-5-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "file": "atg-5.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "84d6238eb68ff026173f500744e076c560b8f5e1eaac85aa15051cb69a379295",
+      "media_type": "completed-project-photo",
+      "pixel_observation": "Interior stair with pale treads and wall handrails; this does not establish exterior stair placement.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-6-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "file": "atg-6.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "0a7185f14042d083f5575f77d7f1fcffbe2aaa81cf21628c19c3127a9a1945ed",
+      "media_type": "completed-project-photo",
+      "pixel_observation": "Interior seating and finish reference only.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://www.unsw.edu.au/content/dam/images/estate-management/developments-and-projects/quadrangle-foodcourt/2025-05-quadrangle-View-1.cropimg.width=700.crop=basic.jpg",
+      "page": "https://www.unsw.edu.au/estate/campus-development/projects/quadrangle-foodcourt",
+      "file": "official-view-1.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "217d7f3a6355f2e48c0ac2fe9969b59ba7fa7e50de08190f1e6260e122047f84",
+      "media_type": "architectural-rendering",
+      "pixel_observation": "Architectural rendering depicts lower dining floor and upper terrace through double-height curved glazing.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://www.unsw.edu.au/content/dam/images/estate-management/developments-and-projects/quadrangle-foodcourt/2025-05-quadrangle-View-2.cropimg.width=700.crop=basic.jpg",
+      "page": "https://www.unsw.edu.au/estate/campus-development/projects/quadrangle-foodcourt",
+      "file": "official-view-2.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "83e3ecf627c5f5d4dd0297ef0f7e5dc44663370ebafaf221b4aa291ceb9527c6",
+      "media_type": "architectural-rendering",
+      "pixel_observation": "Architectural rendering depicts lower dining floor, rear mezzanine and an internal stair.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://www.unsw.edu.au/content/dam/images/estate-management/developments-and-projects/quadrangle-foodcourt/2025-05-quadrangle-View-3.cropimg.width=700.crop=basic.jpg",
+      "page": "https://www.unsw.edu.au/estate/campus-development/projects/quadrangle-foodcourt",
+      "file": "official-view-3.jpg",
+      "viewed": true,
+      "status": 200,
+      "sha256": "52425de971d2d2345f250bf686310f7d6d7b23ddcf5c5206209a5257006236e5",
+      "media_type": "architectural-rendering",
+      "pixel_observation": "Architectural rendering depicts mezzanine rail and lower seating.",
+      "capture_date": "unverified; filename is not a capture date"
+    },
+    {
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-2-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "file": "atg-2.jpg",
+      "viewed": true,
+      "media_type": "completed-project-photo",
+      "sha256": "bea7c7dd67321d0945d747ed73b24ff12b7c23e65a87cbc2ea24f91079850897",
+      "pixel_observation": "Curved two-level frontage is below the academic wing. Upper blue-grey ring has open posts, radial beams and dark shade panels, not proven glazing. Exterior stairs rise beside the left brick wall.",
+      "capture_date": "unverified"
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/6600dc4bcdcd782f22657c3c/4e515a09-cd76-4bb0-9532-5f1f66c29ea8/02%2BUNSW.jpg",
+      "page": "https://www.code-design.net/unsw-quad-food-court",
+      "file": "food-court-02.jpg",
+      "viewed": true,
+      "media_type": "completed-project-photo",
+      "sha256": "b29a02446f92bd0e3d574803b9429d56cad49cf19916b6511459260f236fad6b",
+      "pixel_observation": "Upper terrace has glass balustrade over a brick edge, round inner columns, rectangular outer posts and striped shades.",
+      "capture_date": "unverified"
+    }
+  ],
+  "implementation": {
+    "mass": "Exact retained source vertices25\u201334 plus corner(source25.u,source34.v) partition the low curved cap from the rectangular academic wing. Original outline and height tags remain separate evidence.",
+    "lowerEnvelope": "Photo-fitted terrace perimeter extends the ground food-court facade beneath the outer parapet. Upper glazing remains on the inner mapped arc. Lower interiors are closed.",
+    "levels": "Upper terrace courtRL+0.24 (34.92m), room roof38.89m, outer shade38.72m and open crown41.07m. Lower floor anchored to public terrain near the frontage. All are reconstruction levels, not surveyed RLs.",
+    "terrace": "Source-arc radial offsets [0,3.2,3.2,3.2,3.2,3.2,1.2,0,0,0] from fitted centre(-40.48,21.84), conservatively tapered to clear the existing Webster Theatres canopy.",
+    "stairs": "Fitted exterior flight on photo-supported left side.24 equal risers, terrace-height landing. Shape adjusted to prevent deck/tread overlap and preserve University Walk. Not a mapped stair inventory.",
+    "details": "Recessed upper glazing, lower shopfront framing, round inner brown columns, rectangular outer posts and I beams, navy/cream shades, glass rails over brick parapet, planted benches, orange signs. Details, placements, furnishings and blind states are fitted.",
+    "geometry": "Unioned terrace/landing deck eliminates overlapping coplanar faces. Open crown uses posts and shade panels, not glazing.",
+    "walking": "Actual mesh/collider creation executed without WebGL;1263 stair samples at three cross-flight positions clear. Runtime browser visual/lighting QA remains pending."
+  },
+  "validation": {
+    "automatedTests": 548,
+    "result": "All pass after final parapet closure",
+    "assetRevision": "65b1482a2c1b",
+    "mesh": {
+      "terraceRouteFound": true,
+      "terraceSamples": 2394,
+      "walkSamples": 1263,
+      "meshCount": 10,
+      "triangles": 7304,
+      "colliderCount": 70,
+      "walkingPatchCount": 25,
+      "finite": true,
+      "validation": "Actual mesh-building function executed in Node without browser/WebGL rendering; not visual QA"
+    },
+    "independentReview": "Lower glazing moved below outer parapet; round inner and rectangular outer columns corrected; open crown retained; inward parapet faces, end closures and top caps added. Landing geometry and adjacent paths independently checked.",
+    "runtimeVisualQA": "Pending: supported browser inventory empty"
+  }
+}

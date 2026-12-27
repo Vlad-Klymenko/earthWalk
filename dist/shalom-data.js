@@ -1,7 +1,7 @@
-import {CAMPUS} from './campus-data.js?v=d7492630d838';
-import {terrainHeight,buildingBase} from './terrain.js?v=d7492630d838';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=d7492630d838';
-import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=d7492630d838';
+import {CAMPUS} from './campus-data.js?v=65b1482a2c1b';
+import {terrainHeight,buildingBase} from './terrain.js?v=65b1482a2c1b';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=65b1482a2c1b';
+import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=65b1482a2c1b';
 export const SHALOM_ID='osm-way-45560897';
 export const SHALOM_GIS=UNSW_GIS_LABEL_EVIDENCE.find(p=>p.code==='N9');
 export const SHALOM_COLLEGE={title:'Shalom College · accommodation and balcony levels',url:'https://shalomcollege.unsw.edu.au/accomodation/',balconyFloors:[1,2]};

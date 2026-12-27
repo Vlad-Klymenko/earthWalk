@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=d7492630d838';
-import { buildingBase } from './terrain.js?v=d7492630d838';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=65b1482a2c1b';
+import { buildingBase } from './terrain.js?v=65b1482a2c1b';
 const frameFor=b=>orientedFrame(b.points,{x:-.16,z:1});
 const heading=(from,to)=>Math.atan2(to.x-from.x,from.z-to.z);
 

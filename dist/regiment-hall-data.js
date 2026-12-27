@@ -1,7 +1,7 @@
-import {CAMPUS} from './campus-data.js?v=d7492630d838';
-import {orientedFrame,framePoint,frameRectangle,clipFrameStrip} from './geometry.js?v=d7492630d838';
-import {buildingBase} from './terrain.js?v=d7492630d838';
-import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=d7492630d838';
+import {CAMPUS} from './campus-data.js?v=65b1482a2c1b';
+import {orientedFrame,framePoint,frameRectangle,clipFrameStrip} from './geometry.js?v=65b1482a2c1b';
+import {buildingBase} from './terrain.js?v=65b1482a2c1b';
+import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=65b1482a2c1b';
 
 export const REGIMENT_HALL_ID='osm-way-164553176';
 export const REGIMENT_HALL_PHOTO={url:'https://studentvip.com.au/unsw/kensington/maps/135725',photo:'https://s3.studentvip.com.au/photos/gated-building-178410-small.jpg'};

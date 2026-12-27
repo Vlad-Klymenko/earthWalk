@@ -1,4 +1,4 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=d7492630d838';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=65b1482a2c1b';
 
 // These separately mapped roof outlines are rendered with the auditorium's
 // copper hoods, avoiding a second generic roof and invented support posts.

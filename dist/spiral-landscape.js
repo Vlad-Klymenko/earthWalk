@@ -1,5 +1,5 @@
-import {campusTerrainHeight as existingTerrain} from './electrical-landscape.js?v=d7492630d838';
-import {spiralGroundHeight} from './spiral-data.js?v=d7492630d838';
+import {campusTerrainHeight as existingTerrain} from './electrical-landscape.js?v=65b1482a2c1b';
+import {spiralGroundHeight} from './spiral-data.js?v=65b1482a2c1b';
 
 // The source NSW grid is unchanged. Only the explicitly bounded Grad Shop
 // lower passage / approach is reconstructed beneath the coarse terrain.

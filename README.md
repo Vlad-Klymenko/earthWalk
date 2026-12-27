@@ -2,7 +2,11 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Quadrangle roof
+## Latest visual update: Quadrangle food court
+
+The curved food-court projection now sits below the academic wing, with lower shopfronts, recessed upper glazing, an outside dining terrace and an open blue-grey shade crown. Brown columns and beams, striped blinds, glass balustrades, planted benches and orange signs follow contractor/designer photographs. A fitted exterior stair reaches the terrace; search “Quadrangle food court” to visit. Terrace boundaries, levels and details remain estimates. Three new references bring the library to 520 records. Browser visual review remains pending.
+
+## Previous visual update: Quadrangle roof
 
 Public NSW aerial imagery now guides framed solar rows on all three courtyard wings, including stepped eastern strips and service gaps. The western curved metal roof has closed ends, seams and a shallow equipment area. Roof slopes meet continuously. Component dimensions and heights remain fitted estimates; mapped evidence and ground routes are retained. Two new public sources bring the reference library to 517 records. Browser visual review remains pending.
 

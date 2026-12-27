@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=d7492630d838';
-import {scienceLabGeometry} from './science-precinct-data.js?v=d7492630d838';
-import {framePoint,frameRectangle} from './geometry.js?v=d7492630d838';
-import {terrainHeight} from './terrain.js?v=d7492630d838';
+import {CAMPUS as RAW} from './campus-data.js?v=65b1482a2c1b';
+import {scienceLabGeometry} from './science-precinct-data.js?v=65b1482a2c1b';
+import {framePoint,frameRectangle} from './geometry.js?v=65b1482a2c1b';
+import {terrainHeight} from './terrain.js?v=65b1482a2c1b';
 export const HILMER_PHOTO_SOURCE='https://grimshaw.global/projects/education-and-science/unsw-hilmer-building/';
 export const HILMER_DETAIL={colonnadeDepth:5.2,finPitch:1.0,standoff:.52,floorOffset:.12,reconstructed:true};
 // Original channel-like section; only the photographed edge-return character
