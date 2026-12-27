@@ -1,14 +1,29 @@
-import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=c21f94edc6ac';
-import { CAMPUS } from './campus-enhancements.js?v=c21f94edc6ac';
-import { createGame } from './game.js?v=c21f94edc6ac';
-import { TERRAIN_SOURCE } from './terrain.js?v=c21f94edc6ac';
-import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=c21f94edc6ac';
-import { heightDescription } from './building-heights.js?v=c21f94edc6ac';
+import { bindTouchControls } from './touch-controls.js?v=2bef74558025';
+import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=2bef74558025';
+import { CAMPUS } from './campus-enhancements.js?v=2bef74558025';
+import { createGame } from './game.js?v=2bef74558025';
+import { TERRAIN_SOURCE } from './terrain.js?v=2bef74558025';
+import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=2bef74558025';
+import { heightDescription } from './building-heights.js?v=2bef74558025';
 
 const $ = id => document.getElementById(id);
-let game, state, started = false, toastTimer, restoreAfterModal = false, mapProjection, selected;
+let game, state, touchControls, started = false, toastTimer, restoreAfterModal = false, mapProjection, selected;
 const places = CAMPUS.landmarks.filter((place, index, all) => all.findIndex(other => other.name === place.name) === index).sort((a, b) => a.name.localeCompare(b.name));
 const buildings = CAMPUS.buildings;
+const coarsePointer = window.matchMedia('(any-pointer: coarse)');
+let usedTouch = false;
+const touchMode = () => coarsePointer.matches || usedTouch;
+function updateInputMode() {
+  document.documentElement.classList.toggle('touch-input', touchMode());
+  $('world').setAttribute('aria-label', touchMode()
+    ? 'First person UNSW campus. Hold arrows to walk, drag the view to look, hold Run to sprint, tap Jump to jump.'
+    : 'First person UNSW campus. W A S D to walk, Shift to sprint, Space to jump. Click or drag to look around.');
+}
+coarsePointer.addEventListener('change', updateInputMode);
+window.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' && !usedTouch) { usedTouch = true; updateInputMode(); }
+}, {capture:true});
+updateInputMode();
 const descriptions = {
   roundhouse: 'The campus’s circular live music and social venue. E6, near the Anzac Parade entrance.',
   law: 'The distinctive faceted Law Building, beside University Mall. F8.',
@@ -27,13 +42,16 @@ function notify(message, duration = 3500) {
 
 function update(next) {
   state = next;
+  if (next.paused) touchControls?.reset();
+  $('touch-controls').hidden = !started || next.paused;
+  $('touch-interact').hidden = !next.canInteract;
   $('current-area').textContent = next.area || 'UNSW Kensington';
   $('walked').textContent = (next.distance < 1000 ? `${Math.floor(next.distance || 0)} m wandered` : `${(next.distance / 1000).toFixed(2)} km wandered`) + ` · ${Number(next.elevation||0).toFixed(1)} m elevation`;
   $('crosshair').hidden = !started || next.paused || $('map-dialog').open || $('help-dialog').open;
   $('paused').hidden = !started || !next.paused || $('map-dialog').open || $('help-dialog').open;
   $('pause').setAttribute('aria-label', next.paused ? 'Resume' : 'Pause');
   $('pause').querySelector('use').setAttribute('href', next.paused ? '#play-icon' : '#pause-icon');
-  $('look-guide').textContent = next.locked ? 'ESC releases mouse' : 'click or drag to look';
+  $('look-guide').textContent = touchMode() ? 'drag the view to look' : next.locked ? 'ESC releases mouse' : 'click or drag to look';
   $('interaction').hidden = !started || !next.canInteract || next.paused;
   if (next.canInteract) $('interaction').querySelector('span').textContent = 'Kick the ball';
   if ($('map-dialog').open) drawMap();
@@ -44,7 +62,7 @@ function start({ lock = true } = {}) {
   $('welcome').hidden = true;
   game.setPaused(false);
   $('world').focus({ preventScroll: true });
-  if (lock && $('world').requestPointerLock) {
+  if (lock && !touchMode() && $('world').requestPointerLock) {
     try { $('world').requestPointerLock()?.catch?.(() => {}); } catch { /* Drag to look works in embedded browsers. */ }
   }
 }
@@ -212,7 +230,7 @@ $('close-map').addEventListener('click', () => $('map-dialog').close());
 $('help').addEventListener('click', () => openDialog($('help-dialog')));
 $('close-help').addEventListener('click', () => $('help-dialog').close());
 $('help-done').addEventListener('click', () => $('help-dialog').close());
-$('start').addEventListener('click', () => { start(); notify('W A S D to walk. Open the campus map to find a building.', 5500); });
+$('start').addEventListener('click', () => { start(); notify(touchMode() ? 'Hold the arrows to walk. Drag the view to look around. Tap the map to find a building.' : 'W A S D to walk. Open the campus map to find a building.', 5500); });
 $('resume').addEventListener('click', () => start());
 $('pause').addEventListener('click', () => { if (state.paused) start({ lock: false }); else { game.setPaused(true); if (document.pointerLockElement) document.exitPointerLock?.(); } $('pause').blur(); });
 $('reset').addEventListener('click', () => { game.reset(); notify('Back on University Mall.'); $('reset').blur(); });
@@ -231,17 +249,11 @@ window.addEventListener('keydown', event => {
   }
 });
 window.addEventListener('resize', () => { if ($('map-dialog').open) drawMap(); });
-document.querySelectorAll('[data-input]').forEach(button => {
-  const action = button.dataset.input === 'reverse' ? 'backward' : button.dataset.input;
-  const stop = () => { game?.setInput(action, false); button.classList.remove('pressed'); };
-  button.addEventListener('pointerdown', event => { event.preventDefault();button.setPointerCapture(event.pointerId);game?.setInput(action, true);button.classList.add('pressed'); });
-  for (const name of ['pointerup','pointercancel','lostpointercapture']) button.addEventListener(name, stop);
+touchControls = bindTouchControls({
+  canvas: $('world'), buttons: document.querySelectorAll('[data-input]'),
+  jumpButton: $('touch-jump'), interactButton: $('touch-interact'), getGame: () => game,
+  enabled: () => Boolean(game && started && !state?.paused)
 });
-$('touch-jump').addEventListener('pointerdown', event => { event.preventDefault();game?.jump(); });
-let touchLook;
-$('world').addEventListener('pointerdown', event => { if(event.pointerType === 'touch') touchLook = {id:event.pointerId,x:event.clientX,y:event.clientY}; });
-$('world').addEventListener('pointermove', event => { if(touchLook?.id === event.pointerId){game?.look((event.clientX-touchLook.x)*1.7,(event.clientY-touchLook.y)*1.7);touchLook.x=event.clientX;touchLook.y=event.clientY;} });
-window.addEventListener('pointerup', event => { if(touchLook?.id === event.pointerId)touchLook=null; });
 
 try {
   game = createGame({ canvas: $('world'), minimap: $('minimap'), onUpdate: update, onError: message => notify(String(message), 7000) });

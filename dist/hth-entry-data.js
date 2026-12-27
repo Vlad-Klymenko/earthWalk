@@ -1,4 +1,4 @@
-import {hthPoint,HTH_PLAN} from './hth-data.js?v=c21f94edc6ac';
+import {hthPoint,HTH_PLAN} from './hth-data.js?v=2bef74558025';
 
 const shape=coords=>coords.map(([u,v])=>hthPoint(u,v));
 // Original fitted reconstruction of Mod3 DA1001 D's tapered NW stair and

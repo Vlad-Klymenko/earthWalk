@@ -1,6 +1,6 @@
-import {CAMPUS as RAW} from './campus-data.js?v=c21f94edc6ac';
-import {agsmGeometry} from './eastern-landmarks-data.js?v=c21f94edc6ac';
-import {framePoint} from './geometry.js?v=c21f94edc6ac';
+import {CAMPUS as RAW} from './campus-data.js?v=2bef74558025';
+import {agsmGeometry} from './eastern-landmarks-data.js?v=2bef74558025';
+import {framePoint} from './geometry.js?v=2bef74558025';
 export const AGSM_FACADE_ID='osm-way-101505149';
 export const AGSM_FACADE_BUILDING=RAW.buildings.find(b=>b.id===AGSM_FACADE_ID);
 export const AGSM_FACADE=agsmGeometry(AGSM_FACADE_BUILDING);

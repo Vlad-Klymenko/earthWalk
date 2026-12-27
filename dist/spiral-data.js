@@ -1,6 +1,6 @@
-import {CAMPUS} from './campus-data.js?v=c21f94edc6ac';
-import {terrainHeight as demHeight,buildingBase} from './terrain.js?v=c21f94edc6ac';
-import {orientedFrame,framePoint,frameRectangle,clipFrameStrip} from './geometry.js?v=c21f94edc6ac';
+import {CAMPUS} from './campus-data.js?v=2bef74558025';
+import {terrainHeight as demHeight,buildingBase} from './terrain.js?v=2bef74558025';
+import {orientedFrame,framePoint,frameRectangle,clipFrameStrip} from './geometry.js?v=2bef74558025';
 
 export const SPIRAL_ID='osm-way-45604251';
 export const SPIRAL_STREET={url:'https://www.google.com/maps/@?api=1&map_action=pano&pano=1dC04C0YehTEFE6402oxMA&heading=0&pitch=25',date:'July 2015',lat:-33.9168641,lon:151.2323067};

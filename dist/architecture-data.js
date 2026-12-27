@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint } from './geometry.js?v=c21f94edc6ac';
-import { NIDA_PARTS } from './nida-parts.js?v=c21f94edc6ac';
+import { orientedFrame, framePoint } from './geometry.js?v=2bef74558025';
+import { NIDA_PARTS } from './nida-parts.js?v=2bef74558025';
 
 // Photograph-led details, expressed in the same world-metre frame as OSM.
 // Roof pitch is reconstructed; the D-shaped theatre outline / heights now use

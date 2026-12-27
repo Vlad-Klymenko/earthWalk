@@ -1,7 +1,7 @@
-import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=c21f94edc6ac';
-import {HTH_PARTS} from './hth-parts.js?v=c21f94edc6ac';
-import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthPoint} from './hth-data.js?v=c21f94edc6ac';
-import {terrainHeight} from './terrain.js?v=c21f94edc6ac';
+import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=2bef74558025';
+import {HTH_PARTS} from './hth-parts.js?v=2bef74558025';
+import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthPoint} from './hth-data.js?v=2bef74558025';
+import {terrainHeight} from './terrain.js?v=2bef74558025';
 
 // Dependency injection lets the real renderer be exercised without a DOM or
 // WebGL session. All Y coordinates here are absolute planned AHD levels.
