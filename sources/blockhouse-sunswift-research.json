@@ -1,7 +1,7 @@
 {
-  "title": "Blockhouse Sunswift showroom \u2014 research lead",
+  "title": "Blockhouse Sunswift showroom \u2014 inspected photographic evidence",
   "researchedOn": "2026-12-27",
-  "status": "Primary text verified; exterior imagery and bay placement unverified",
+  "status": "Seven architect photographs visually inspected; south-facing orientation inferred; exact bay placement unverified",
   "building": {
     "id": "blockhouse",
     "campusCode": "G6"
@@ -29,10 +29,10 @@
       "url": "https://www.designinc.com.au/project/sunswift-garage",
       "publisher": "DesignInc",
       "type": "Architect project account",
-      "access": "Page text opened and read on 2026-12-27; linked photographs not visually inspected",
+      "access": "Page text read and seven original public gallery images retrieved successfully and visually inspected on 2026-12-27",
       "observation": "The architect lists the project year as 2023 and credits photographer Luc Remond. Its account describes an operable glass facade connecting the workshop to campus pedestrian areas. Interior descriptions include white finishes and a blue glazed store. Exact exterior bay placement remains unverified.",
       "observationWordCount": 43,
-      "imageryViewed": false,
+      "imageryViewed": true,
       "projectYear": 2023,
       "photographer": "Luc Remond",
       "galleryUrls": [
@@ -43,7 +43,66 @@
         "https://www.designinc.com.au/content/uploads/2023/11/Designinc-SUNSWIFT_594b-1479x986.jpg",
         "https://www.designinc.com.au/content/uploads/2023/11/DesignInc-SUNSWIFT_318b-1479x986.jpg",
         "https://www.designinc.com.au/content/uploads/2023/11/Designinc-SUNSWIFT_533b-1920x1280.jpg"
+      ],
+      "photographs": [
+        {
+          "id": "sunswift-door",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/DesignInc-SUNSWIFT_Header-2-scaled.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "3eaa8fe255fa83854cce06a0e961b75acb10329bea1633aea0000a934c05a08d",
+          "observation": "Raised glazed door, pale fascia, brown brick piers, slim frames, white workshop and adjacent full-height glazing."
+        },
+        {
+          "id": "sunswift-outlook",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/DesignInc-SUNSWIFT_230b-1920x1280.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "fff36b22d5cecaccbf2d89517c1bbb78e05c5e33e76c62c2fc7b912538ea2a81",
+          "observation": "View from inside toward the open door; Tyree-like terracotta facade and a branching tree opposite support a south-facing orientation."
+        },
+        {
+          "id": "sunswift-workshop",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/Designinc-SUNSWIFT_580b-1920x1280.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "44fb41e2bb52ddca2c2a501470216e9087b8300307c551605673a24a60549758",
+          "observation": "Low streamlined solar vehicle, white mobile tool cabinets, exposed ceiling services and blue suspended lighting."
+        },
+        {
+          "id": "sunswift-store",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/DesignInc-SUNSWIFT_339b-scaled.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "4c1148856d10127093343e60e9661cb4636fbf9cba23bed52954d76fee67d0af",
+          "observation": "Blue translucent enclosure, white-framed doors, perforated upper panels, high worktable and suspended linear lights."
+        },
+        {
+          "id": "sunswift-frontage",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/Designinc-SUNSWIFT_594b-1479x986.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "d3ef7a79d4579f104b66714f96419c949c9d5fbacb0b61e4b029e20e1349401b",
+          "observation": "Broad lifting-door bay beneath pale fascia, narrow upper windows, adjacent full-height glass and diagonal internal brace."
+        },
+        {
+          "id": "sunswift-glazing",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/DesignInc-SUNSWIFT_318b-1479x986.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "8c025469e8910d73d0dd091591e48bbecd87a6d4dadbed0543d61b474b8cf324",
+          "observation": "Blue patterned glazing, white frames, perforated upper panel, white table and stools visible through exterior glass."
+        },
+        {
+          "id": "sunswift-display",
+          "url": "https://www.designinc.com.au/content/uploads/2023/11/Designinc-SUNSWIFT_533b-1920x1280.jpg",
+          "visuallyInspectedOn": "2026-12-27",
+          "sha256": "c81303c53de31142f51f050e341f66ae795bd65119297be65d1f22c926928f2d",
+          "observation": "Front of the low solar vehicle, blue glazed enclosure, white rolling tool cabinets and suspended blue light strips."
+        }
       ]
+    },
+    {
+      "url": "https://studentvip.com.au/unsw/kensington/maps/133656",
+      "publisher": "StudentVIP",
+      "type": "Historical room directory",
+      "access": "Page text read by research agent on 2026-12-27; direct HTML retrieval returned HTTP 403 and was not retried",
+      "observation": "The G14 CATS listing places room access within the east-side foyer. This is an access-location clue, not an exterior bay coordinate or full room outline.",
+      "imageryViewed": false
     }
   ],
   "existingModelContext": {
@@ -54,18 +113,18 @@
     ],
     "finding": "Existing Blockhouse references cover its brick facade, upper glazing, southern recess, concrete stair shaft and northern canopy. They do not include the Sunswift showroom fitout.",
     "sceneChanged": false,
-    "referenceLibraryChanged": false
+    "referenceLibraryChanged": true
   },
   "evidenceLimits": [
-    "No new photograph or Street View panorama was visually inspected during this research pass.",
-    "The named room cannot yet be assigned to a particular exterior bay from the verified sources.",
-    "The architect lists 2023 as the project year. Exact exterior location, current appearance, dimensions, opening state and public access remain unverified.",
-    "The existing footprint, source height tags and reconstruction dimensions remain unchanged."
+    "All seven DesignInc gallery photographs were visually inspected on 2026-12-27. Their capture dates are not independently established; the project page lists 2023.",
+    "The outward views show terracotta cladding consistent with Tyree opposite Blockhouse. A south-facing garage opening is an inference from landmark matching, not a surveyed camera pose.",
+    "The historical G14 listing places room access in an east-side foyer. This does not establish the room outline or exterior bay.",
+    "Exact bay placement, facade extent, dimensions, current appearance, opening state and public access remain unverified.",
+    "No showroom geometry was added; the mapped footprint, source height tags and existing reconstruction dimensions remain unchanged."
   ],
   "nextVerification": [
-    "Inspect the architect gallery in an available browser and identify a full exterior context photograph, if one exists.",
-    "Match any exterior showroom view to the unchanged Blockhouse footprint using visible building corners, the stair core and neighboring campus landmarks.",
-    "Check a dated public street-level view or official UNSW image for the same frontage before changing doors, signage or glazing.",
-    "Only add fitted geometry after the location and visible appearance are corroborated; keep all unfounded dimensions labelled as estimates."
+    "Find a whole-building exterior photograph or public room plan that locates the garage bay relative to the eastern corner and original entrance.",
+    "Corroborate the bay against a dated street-level view before replacing the existing generic lower facade.",
+    "Reconstruct the documented lifting door, white workshop, blue enclosure and visible display only after placement is supported; label all fitted dimensions as estimates."
   ]
 }

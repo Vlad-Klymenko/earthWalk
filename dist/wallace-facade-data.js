@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=d275b9dde48f';
-import {MEDICAL_PARTS} from './medical-parts.js?v=d275b9dde48f';
-import {medicalGeometry} from './medical-data.js?v=d275b9dde48f';
-import {framePoint,frameRectangle} from './geometry.js?v=d275b9dde48f';
+import {CAMPUS as RAW} from './campus-data.js?v=9d1288b15355';
+import {MEDICAL_PARTS} from './medical-parts.js?v=9d1288b15355';
+import {medicalGeometry} from './medical-data.js?v=9d1288b15355';
+import {framePoint,frameRectangle} from './geometry.js?v=9d1288b15355';
 export const WALLACE_ID='wallace-wurth';
 export const WALLACE_GEOMETRY=medicalGeometry(RAW.buildings.find(b=>b.id===WALLACE_ID));
 export const WALLACE_SCREEN={baseRL:65.53,topRL:81.97,pitch:2.65,sill:.55,windowHeight:2.65,finDepth:.95,finRun:.35,finWidth:.11,eave:.85,reconstructed:true};

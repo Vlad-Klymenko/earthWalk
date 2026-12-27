@@ -2,6 +2,12 @@
 
 The goal remains a detailed, recognizable recreation of the entire main Kensington campus. This pass does not establish photorealistic accuracy for the whole campus.
 
+## Sunswift source photography — inspected December 2026
+
+All seven original public photographs in [DesignInc's Sunswift project gallery](https://www.designinc.com.au/project/sunswift-garage) were retrieved successfully and visually inspected. This supersedes the earlier text-only research limitation. Luc Remond's photographs establish the lifting glazed door, brown brick piers, pale fascia, white workshop, blue glazed enclosure, rolling cabinets, exposed services and slender blue lights. Two outward views support a south-facing orientation by showing the opposite terracotta facade consistent with Tyree. The historical G14 room listing identifies access through an eastern foyer; this is not a room footprint.
+
+The exact garage bay and current opening state remain unverified. No showroom geometry or route was added. Seven linked photographic records bring the source library to 508. Source-image hashes and individual inspection notes are retained in `sources/blockhouse-sunswift-research.json`; the image files are research artifacts outside the published repository. The photos are linked at their original source, not embedded in game textures. A public campus GIS metadata request returned HTTP 403 and was not retried. The next useful placement evidence is a whole-building exterior image or room plan.
+
 ## Blockhouse G6 recessed upper windows — December 2026
 
 The existing photo-led two-row window layout now cuts openings in the upper brick facade. Previously the glass sat in front of a continuous opaque wall. Brick strips now exactly partition the wall around the windows, and glass sits behind the face with inward-facing jambs, heads and pale projecting sills. The retained official / labelled photo observations support narrow framed windows; the 0.18 m inset is an illustrative estimate. No new photo inspection is claimed. Existing roof levels, window pitch / width, blank ends, concrete core, lower arcade, source outline and walking geometry remain unchanged.

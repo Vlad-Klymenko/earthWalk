@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=d275b9dde48f';
-import {NEWTON_ID,newtonGeometry} from './physics-precinct-data.js?v=d275b9dde48f';
-import {framePoint,frameRectangle} from './geometry.js?v=d275b9dde48f';
-import {terrainHeight} from './terrain.js?v=d275b9dde48f';
+import {CAMPUS as RAW} from './campus-data.js?v=9d1288b15355';
+import {NEWTON_ID,newtonGeometry} from './physics-precinct-data.js?v=9d1288b15355';
+import {framePoint,frameRectangle} from './geometry.js?v=9d1288b15355';
+import {terrainHeight} from './terrain.js?v=9d1288b15355';
 export const HELIUM_SOURCE='https://www.unsw.edu.au/estate/campus-development/projects/supporting-research-with-new-helium-infrastructure';
 export const HELIUM_FRAME=newtonGeometry(RAW.buildings.find(b=>b.id===NEWTON_ID)).frame;
 export const heliumPoint=(u,v)=>framePoint(HELIUM_FRAME,u,v);

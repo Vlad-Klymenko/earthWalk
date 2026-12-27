@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=d275b9dde48f';
-import {mathewsTheatreGeometry} from './bioscience-data.js?v=d275b9dde48f';
-import {buildingBase,terrainHeight} from './terrain.js?v=d275b9dde48f';
-import {framePoint} from './geometry.js?v=d275b9dde48f';
+import {CAMPUS as RAW} from './campus-data.js?v=9d1288b15355';
+import {mathewsTheatreGeometry} from './bioscience-data.js?v=9d1288b15355';
+import {buildingBase,terrainHeight} from './terrain.js?v=9d1288b15355';
+import {framePoint} from './geometry.js?v=9d1288b15355';
 
 export const MATHEWS_THEATRES_ID='mathews-theatres';
 export const MATHEWS_THEATRES_PHOTO='https://www.learningenvironments.unsw.edu.au/physical-spaces/k-d23';

@@ -1,7 +1,7 @@
-import {CAMPUS} from './campus-data.js?v=d275b9dde48f';
-import {terrainHeight} from './terrain.js?v=d275b9dde48f';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=d275b9dde48f';
-import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=d275b9dde48f';
+import {CAMPUS} from './campus-data.js?v=9d1288b15355';
+import {terrainHeight} from './terrain.js?v=9d1288b15355';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=9d1288b15355';
+import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=9d1288b15355';
 export const L5_ID='osm-way-97699521';
 export const L5_BUILDER={title:'Lipman · UNSW L5 Building',url:'https://lipman.com.au/projects/unsw-l5-building/',eastFloors:6,westFloors:3};
 export const L5_COLLEGE={title:'UNSW College · current L5 facilities',url:'https://www.unswcollege.edu.au/experience/facilities'};

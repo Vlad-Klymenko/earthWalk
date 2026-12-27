@@ -2,6 +2,10 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
+## Latest research: Sunswift garage
+
+Seven architect photographs have now been visually inspected and linked in the 508-record reference library. They document the lifting glass door, white workshop, blue glazed enclosure and solar-car display. Exact frontage placement remains unverified, so the showroom has not yet been added to the campus model.
+
 ## Latest visual update: Blockhouse recessed upper windows
 
 Blockhouse G6 now has actual openings in its upper brick facade, with inset glazing, shaded jambs and projecting sills. Existing photo-led window spacing and two rows remain; the 0.18 m recess is an estimate. The mapped footprint, heights, terrain and walking routes are retained. New architect research dates the Sunswift renovation to 2023, but its exact frontage still needs image verification and has not been added to the model.
