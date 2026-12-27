@@ -1,0 +1,133 @@
+{
+  "reviewed_on": "2026-12-27",
+  "scope": "G15 height and western exterior reconstruction. Source images inspected, not redistributed as game assets.",
+  "identity": {
+    "conclusion": "The tall pale wall immediately beside the curved Quadrangle food court is G15 Webster Theatres.",
+    "confidence": "High for identity; actual labelled passage photo matches ATG2 and official map adjacency.",
+    "evidence": [
+      "StudentVIP135193 photo1 looks north with curved foodcourt left/west and pale G15 wall right/east; G14 is south, behind the viewer.",
+      "Official 2026 campus map places G15 between E15 and long G14.",
+      "Existing OSM G15 footprint occupies this gap; original footprint is retained independently."
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://s3.studentvip.com.au/photos/1-177520-small.jpg",
+      "sha256": "9062cb5a222fc100e091b910224eb9238cf6ea3a076d495e5c5e7971632d2406",
+      "status": 200,
+      "viewed": true,
+      "page": "https://studentvip.com.au/unsw/kensington/maps/135193",
+      "pixel_observation": "View looks north along G15 west side: curved Quadrangle brick frontage is left/west and tall pale G15 wall right/east. Wall has recessed dark horizontal slots and pale dividers. Canopy panels step toward the raised northern landing. Far glazed bay identity and exact footprint attachment are unresolved; it is not the G14 southern block.",
+      "capture_date": "unverified"
+    },
+    {
+      "url": "https://s3.studentvip.com.au/photos/2-177521-small.jpg",
+      "sha256": "2b27e1e0968d7fe1ef6e7b7290b4691e9238b1bb59ecd078b801bfc32a6dda16",
+      "status": 200,
+      "viewed": true,
+      "page": "https://studentvip.com.au/unsw/kensington/maps/135193",
+      "pixel_observation": "G15 entrance has silver-framed paired glazed doors and side panes, horizontal transom, upper glazing and projecting pale hood. A dark canopy post stands before the entrance. Door threshold is on a raised paved landing. Full building height is not visible.",
+      "capture_date": "unverified"
+    },
+    {
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/estate-management/general/2026-10-kensington-campus.pdf",
+      "sha256": "023af3421916d15b71dce94e7f247fbe5b4eca28de012034fe91722aa20f599d",
+      "status": 200,
+      "viewed": true,
+      "pixel_observation": "The map labels G15 Robert Webster Theatres between E15 Quadrangle and the long G14 Robert Webster block."
+    },
+    {
+      "url": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "image": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-2-1.jpg",
+      "sha256": "bea7c7dd67321d0945d747ed73b24ff12b7c23e65a87cbc2ea24f91079850897",
+      "observed": "Tall pale G15 wall immediately beside curved food court, two slot-window bands, broad panel fields and low passage canopy. Upper roofline is cropped; exact building height cannot be measured from this image."
+    }
+  ],
+  "height": {
+    "url": "https://gis.unsw.edu.au/server/rest/services/Kensington_Campus/MapServer/18",
+    "retained_snapshot": "sources/unsw-gis-label-height-fields.json",
+    "sha256": "748c9b20eb59a1ff011af8a1b57d994015b7a69d10e095efd6af4a05da8f4327",
+    "fieldAliases": {
+      "OBJECTID": "OBJECTID",
+      "egdb_ES_14": "Building Code",
+      "egdb_ES_15": "Building Name",
+      "egdb_ES_18": "No. of Floors",
+      "egdb_ES_26": "Building Height"
+    },
+    "records": [
+      {
+        "attributes": {
+          "OBJECTID": 41,
+          "egdb_ES_14": "G15",
+          "egdb_ES_15": "Robert Webster Theatres",
+          "egdb_ES_18": 4,
+          "egdb_ES_26": 18.78
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 65,
+          "egdb_ES_14": "G14",
+          "egdb_ES_15": "Robert Webster",
+          "egdb_ES_18": 5,
+          "egdb_ES_26": 18.78
+        }
+      }
+    ],
+    "selected": "G15 OBJECTID41 explicitly reports Building Height 18.78 m and four floors. Applied above the existing western-midpoint DEM anchor, retaining original OSM two-level tag and prior 6.4 m derived estimate.",
+    "uncertainty": "The source does not define component/base/roof reference. G14 independently has the same value with five floors. The cropped photos support a taller mass, not a measured 18.78 m height or roof RL. Actual model roof RL51.39005 is a reconstructed datum choice, not a surveyed elevation."
+  },
+  "reconstruction": {
+    "facade": "Only the long west wall receives the complete photo-guided aperture layout. Two recessed horizontal slots at fitted local5.35\u20136.2 m and11.85\u201312.8 m;0.24 m recesses, pale dividers, broad pale panel fields and grey opaque lower wall. Other elevations remain simplified.",
+    "entrance": "Local northern glazed bay with silver door/transom divisions and projecting hood. The passage photo looks north; the far glazing is not G14. Tight entrance photo does not establish exact attachment or XY, so the northern west-wall bay remains an estimate. Exact raised landing/treads are unresolved, not newly invented.",
+    "canopy": "Four curved closed roof leaves over the retained4.2 by14.5 m exterior footprint, stepping down from north to south. Independent low panel datums5.0,4.5,4.0,3.5 m above existing base, with shallow arch. Dark frames, longitudinal post-bearing member and corrugation lines. Existing post XY and passage footprint retained; posts now meet the corresponding leaf frame.",
+    "preservation": "Original footprint, source tags, terrain, neighbouring G14, food-court deck/stair and courtyard furniture unchanged. No photograph or map pixels used as textures."
+  },
+  "validation": {
+    "geometry_tests": "Five new tests cover source identity/height preservation, exact facade partition, northern fitted bay, independent canopy heights/headroom and exterior panel/post fit. Existing canopy/foodcourt/courtyard tests also pass.",
+    "actual_mesh": {
+      "meshes": 7,
+      "triangles": 3503,
+      "colliders": 10,
+      "walkingSamples": 438,
+      "finite": true,
+      "closedCanopyNormals": true,
+      "roofRL": 51.3900506555964,
+      "runtimeVisualQA": "Pending: actual Three.js geometry builder executed without browser/WebGL rendering."
+    },
+    "runtime_visual_QA": "Pending: supported browser unavailable; user authorized source-photo and geometry checks as workaround.",
+    "full_suite": {
+      "passed": 559,
+      "failed": 0
+    },
+    "asset_revision": "a69f7a2ddbe4",
+    "independent_review": "Correct facade/canopy/reveal windings, exact aperture partition, separate main/passages colliders and transparent height provenance. Dense6,364point canopy sample minimum collider headroom3.429m aboveDEM. Support beams/posts raised0.02m so they meet sheet undersides."
+  },
+  "denied_retrievals": [
+    {
+      "url": "https://www.learningenvironments.unsw.edu.au/physical-spaces/k-g15",
+      "status": 403
+    },
+    {
+      "url": "https://www.learningenvironments.unsw.edu.au/physical-spaces/study-spaces/webster-terrace-study-space",
+      "status": 403
+    },
+    {
+      "url": "https://bizlab.unsw.edu.au/website/downloads/BizLab%20Workshop%202024%20Final%20Program.pdf",
+      "status": 403
+    },
+    {
+      "url": "https://bgeeng.com/wp-content/uploads/2026/01/Adaptive-Reuse_Case-Study_HQ_BGE.pdf",
+      "status": 403
+    },
+    {
+      "url": "https://gis.unsw.edu.au/server/rest/services/Kensington_Campus/MapServer/18?f=pjson",
+      "status": 403
+    },
+    {
+      "url": "https://www.learningenvironments.unsw.edu.au/sites/default/files/styles/teaser_mobile/public/images/webster-theatres.jpg?itok=4qS1jah0",
+      "status": 403
+    }
+  ],
+  "retrieval_limit": "Denied downloads stopped without alternate image versions or browser bypass. Current GIS query did not succeed; retained snapshot is explicitly used."
+}

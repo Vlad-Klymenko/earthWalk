@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=5b3aba6df9c9';
-import {terrainHeight} from './terrain.js?v=5b3aba6df9c9';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=a69f7a2ddbe4';
+import {terrainHeight} from './terrain.js?v=a69f7a2ddbe4';
 
 export const SCIENCE_THEATRE_HEIGHT={height:11.73,reportedFloors:5,objectId:9,url:'https://gis.unsw.edu.au/server/rest/services/Kensington_Campus/MapServer/18',title:'UNSW public building labels · Science Theatre F13',linkLabel:'Height source · UNSW GIS',note:'Retained public Building Labels Feb2023 snapshot reports height11.73m and five floors. Original OSM15m/five-level tags remain. Height-field definition and roof reference are unspecified; this is not a roof-RL or component survey.'};
 
@@ -45,10 +45,13 @@ export function scienceTheatreFoundation(b,heightAt){
 
 export function websterTheatresGeometry(b){
   const frame=orientedFrame(b.points),west=-frame.width/2;
-  const canopy={depth:4.2,start:-5.5,end:9,length:14.5,west:west-4.2,height:3.5};
-  const roofHeight=t=>canopy.height+.45*Math.sin(Math.PI*t)+.2*(1-t);
+  const canopy={depth:4.2,start:-5.5,end:9,length:14.5,west:west-4.2,height:3.5,frameDrop:.12};
+  // Four separate roof leaves step down toward the southern courtyard. Keep
+  // their low clearances independent of the reported whole-building height.
+  const panels=Array.from({length:4},(_,i)=>({start:canopy.start+i*canopy.length/4,end:canopy.start+(i+1)*canopy.length/4-.06,height:canopy.height+(3-i)*.5}));
+  const roofHeight=(t,v=canopy.end)=>{const panel=panels.find(p=>v>=p.start&&v<=p.end+.06)||panels.at(-1);return panel.height+.45*Math.sin(Math.PI*t)+.2*(1-t);};
   const posts=[-5,-1,3,7,8.8].map(v=>framePoint(frame,west-3.9,v));
   const paving=frameRectangle(frame,canopy.depth+.5,canopy.length+1.5,west-canopy.depth/2,(canopy.start+canopy.end)/2);
   const arrival=framePoint(frame,west-8.5,-1.5);
-  return {frame,west,canopy,roofHeight,posts,paving,arrival,heading:Math.atan2(frame.u.x,-frame.u.z)};
+  return {frame,west,canopy,panels,roofHeight,posts,paving,arrival,heading:Math.atan2(frame.u.x,-frame.u.z)};
 }

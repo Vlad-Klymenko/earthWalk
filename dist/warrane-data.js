@@ -1,7 +1,7 @@
-import {CAMPUS} from './campus-data.js?v=5b3aba6df9c9';
-import {terrainHeight,buildingBase} from './terrain.js?v=5b3aba6df9c9';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=5b3aba6df9c9';
-import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=5b3aba6df9c9';
+import {CAMPUS} from './campus-data.js?v=a69f7a2ddbe4';
+import {terrainHeight,buildingBase} from './terrain.js?v=a69f7a2ddbe4';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=a69f7a2ddbe4';
+import {UNSW_GIS_LABEL_EVIDENCE} from './unsw-gis-evidence.js?v=a69f7a2ddbe4';
 export const WARRANE_ID='osm-way-45560472';
 export const WARRANE_GIS=UNSW_GIS_LABEL_EVIDENCE.find(p=>p.code==='M7');
 export const WARRANE_LIVING={title:'Warrane College · facilities and courtyard',url:'https://warrane.unsw.edu.au/living/',residentialFloors:5};

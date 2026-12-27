@@ -1,7 +1,7 @@
-import {CAMPUS as RAW} from './campus-data.js?v=5b3aba6df9c9';
-import {agsmGeometry} from './eastern-landmarks-data.js?v=5b3aba6df9c9';
-import {terrainHeight} from './terrain.js?v=5b3aba6df9c9';
-import {framePoint,frameRectangle} from './geometry.js?v=5b3aba6df9c9';
+import {CAMPUS as RAW} from './campus-data.js?v=a69f7a2ddbe4';
+import {agsmGeometry} from './eastern-landmarks-data.js?v=a69f7a2ddbe4';
+import {terrainHeight} from './terrain.js?v=a69f7a2ddbe4';
+import {framePoint,frameRectangle} from './geometry.js?v=a69f7a2ddbe4';
 export const AGSM_ID='osm-way-101505149';
 export const AGSM_BUILDING=RAW.buildings.find(b=>b.id===AGSM_ID);
 export const AGSM_COURT=agsmGeometry(AGSM_BUILDING);

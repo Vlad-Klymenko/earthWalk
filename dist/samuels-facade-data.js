@@ -1,6 +1,6 @@
-import {CAMPUS as RAW} from './campus-data.js?v=5b3aba6df9c9';
-import {samuelsGeometry} from './eastern-faculty-data.js?v=5b3aba6df9c9';
-import {framePoint} from './geometry.js?v=5b3aba6df9c9';
+import {CAMPUS as RAW} from './campus-data.js?v=a69f7a2ddbe4';
+import {samuelsGeometry} from './eastern-faculty-data.js?v=a69f7a2ddbe4';
+import {framePoint} from './geometry.js?v=a69f7a2ddbe4';
 export const SAMUELS_ID='osm-way-290473701';
 export const SAMUELS_BUILDING=RAW.buildings.find(b=>b.id===SAMUELS_ID);
 export const SAMUELS=samuelsGeometry(SAMUELS_BUILDING);
