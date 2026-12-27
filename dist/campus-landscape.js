@@ -1,4 +1,4 @@
-import { CAMPUS as MAPPED_CAMPUS } from './campus-data.js?v=ab876df370f8';
+import { CAMPUS as MAPPED_CAMPUS } from './campus-data.js?v=1651a6eeda44';
 
 // The garden boundary is OSM geometry. Paving extent, edging height and planting
 // are visual reconstructions from public Street View and the architect's photos.

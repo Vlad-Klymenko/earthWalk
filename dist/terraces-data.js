@@ -1,6 +1,6 @@
-import { CAMPUS } from './campus-data.js?v=ab876df370f8';
-import { buildingBase } from './terrain.js?v=ab876df370f8';
-import { orientedFrame,framePoint,frameRectangle } from './geometry.js?v=ab876df370f8';
+import { CAMPUS } from './campus-data.js?v=1651a6eeda44';
+import { buildingBase } from './terrain.js?v=1651a6eeda44';
+import { orientedFrame,framePoint,frameRectangle } from './geometry.js?v=1651a6eeda44';
 export const TERRACES_ID='osm-way-45490780';
 export const TERRACES_ARCHITECT={title:'fjcstudio · University Terraces Student Housing',url:'https://dev.fjcstudio.com/projects/university-terraces-student-housing/'};
 export const TERRACES_HEIGHT_REPORT={title:'Grimshaw SSD built-form context, July 2016 · p. 30',url:'https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-7518%2120190227T232843.857+GMT',printedPage:30,pdfPage:3,roofRL:56.71};

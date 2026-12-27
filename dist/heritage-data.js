@@ -1,4 +1,4 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=ab876df370f8';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1651a6eeda44';
 
 // Appearance dimensions reconstructed from linked public photographs. The
 // mapped outlines remain authoritative for location; these are not surveys.

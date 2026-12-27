@@ -1,10 +1,11 @@
-import {buildHTHSigns} from './hth-signs.js?v=ab876df370f8';
-import {buildHTHPlaza} from './hth-plaza-model.js?v=ab876df370f8';
-import {HTH_APPROACH} from './hth-approach-data.js?v=ab876df370f8';
-import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=ab876df370f8';
-import {HTH_PARTS} from './hth-parts.js?v=ab876df370f8';
-import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthNorthBays,hthPoint,hthLocal} from './hth-data.js?v=ab876df370f8';
-import {terrainHeight} from './terrain.js?v=ab876df370f8';
+import {buildHTHRoofTerrace} from './hth-roof-terrace.js?v=1651a6eeda44';
+import {buildHTHSigns} from './hth-signs.js?v=1651a6eeda44';
+import {buildHTHPlaza} from './hth-plaza-model.js?v=1651a6eeda44';
+import {HTH_APPROACH} from './hth-approach-data.js?v=1651a6eeda44';
+import {HTH_ENTRY,HTH_ENTRY_STEPS} from './hth-entry-data.js?v=1651a6eeda44';
+import {HTH_PARTS} from './hth-parts.js?v=1651a6eeda44';
+import {HTH_LEVELS,HTH_PLAN,HTH_COLUMNS,HTH_BRIDGE,hthFacadeStyle,hthNorthBays,hthEastBays,hthPoint,hthLocal} from './hth-data.js?v=1651a6eeda44';
+import {terrainHeight} from './terrain.js?v=1651a6eeda44';
 
 // Dependency injection lets the real renderer be exercised without a DOM or
 // WebGL session. All Y coordinates here are absolute planned AHD levels.
@@ -16,7 +17,7 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  const edges=(p,fn)=>{const r=ordered(p);for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length],length=Math.hypot(b.x-a.x,b.z-a.z);if(length>.05)fn(a,b,length);}};
  const cap=(parts,y,color,down=false)=>{for(const p of parts)polygon(roof,p.points,y,color,p.holes,down);};
  const collider=(p,bottom,top)=>addCollider({points:p.points,holes:p.holes,base:0,bottom,top});
- const hood=(a,b,len,start,width,low,high,north=false)=>{
+ const hood=(a,b,len,start,width,low,high,rounded=false,mirror=false)=>{
   const h=high-low,dx=(b.x-a.x)/len,dz=(b.z-a.z)/len;
   const P=(x,y,d)=>[a.x+dx*(start+x)+dz*d,low+y,a.z+dz*(start+x)-dx*d];
   const roundHeads=(ring,radius)=>ring.flatMap((p,i)=>{
@@ -26,10 +27,11 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
    const a=toward(before),b=toward(after);
    return Array.from({length:5},(_,j)=>{const t=j/4;return[(1-t)**2*a[0]+2*(1-t)*t*p[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*p[1]+t*t*b[1]];});
   });
-  const outer=north?roundHeads([[0,0],[width,0],[width,h],[0,h]],.48):[[0,0],[width,0],[width,h],[0,h]];
-  // The photographed north cheek is broad at its head and narrows at the
-  // sill. Other elevations retain the earlier fit pending frontal evidence.
-  const inner=north?roundHeads([[.20,.15],[width-.15,.15],[width-.15,h-.28],[Math.min(1.30,width*.27),h-.28]],.32):[[Math.min(1.55,width*.28),.15],[width-.15,.15],[width-.15,h-.25],[.58,h-.25],[.35,h-.31],[.22,h-.46],[.2,h-.68]];
+  const outer=rounded?roundHeads([[0,0],[width,0],[width,h],[0,h]],.48):[[0,0],[width,0],[width,h],[0,h]];
+  // Verified north and angled east cheeks broaden at the head. On the
+  // east face the mirrored cheek keeps the northeast corner glazed.
+  let inner=rounded?roundHeads([[.20,.15],[width-.15,.15],[width-.15,h-.28],[Math.min(1.30,width*.27),h-.28]],.32):[[Math.min(1.55,width*.28),.15],[width-.15,.15],[width-.15,h-.25],[.58,h-.25],[.35,h-.31],[.22,h-.46],[.2,h-.68]];
+  if(mirror)inner=inner.map(([x,y])=>[width-x,y]).reverse();
   const depth=y=>.14+.85*y/h,all=[...outer,...inner];
   const triangles=THREE.ShapeUtils.triangulateShape(outer.map(p=>new THREE.Vector2(...p)),[inner.map(p=>new THREE.Vector2(...p))]);
   for(const t of triangles){const q=t.map(i=>P(...all[i],depth(all[i][1])));pale.triangle(q[2],q[1],q[0],'#e5e5d9');}
@@ -57,13 +59,14 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
      wallPanel(metal,a,b,hi-.035,hi,'#a6b9b5',.025);
      continue;
     }
-    const bays=treatment.northFace?hthNorthBays(len,row,role):Array.from({length:count},(_,j)=>({start:j*width,width}));
+    const detailed=treatment.northFace||treatment.eastFace;
+    const bays=treatment.northFace?hthNorthBays(len,row,role):treatment.eastFace?hthEastBays(len,row):Array.from({length:count},(_,j)=>({start:j*width,width}));
     for(const bay of bays){
      if(bay.width<1.1){wallPanel(pale,a,b,lo,hi,'#deded2',.1,bay.start/len,(bay.start+bay.width)/len);continue;}
-     hood(a,b,len,bay.start,bay.width,lo,hi,treatment.northFace);
+     hood(a,b,len,bay.start,bay.width,lo,hi,detailed,treatment.eastFace);
      // Thin glazing mullions remain independent of the broad sculpted hoods.
-     const divisions=treatment.northFace?Math.max(2,Math.round(bay.width/1.55)):2;
-     for(let k=1;k<divisions;k++){const t=(bay.start+bay.width*(treatment.northFace?k/divisions:.57))/len;
+     const divisions=detailed?Math.max(2,Math.round(bay.width/1.55)):2;
+     for(let k=1;k<divisions;k++){const t=(bay.start+bay.width*(detailed?k/divisions:.57))/len;
       wallPanel(metal,a,b,lo+.12,hi-.25,'#97a9a7',-.105,t-.018/len,t+.018/len);
      }
     }
@@ -88,8 +91,7 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  facade(HTH_PARTS.tower,[...HTH_LEVELS.slice(8,15),HTH_PLAN.topRL],'tower');
  for(const p of HTH_PARTS.main){collider(p,64.8,92.9);edges(p.points,(a,b)=>{
   if(!hthFacadeStyle(a,b,'podium').atrium)wallPanel(pale,a,b,64.8,65.2,'#dcded1',.05);
-  wallPanel(glass,a,b,92.9,93.8,'#9aacaa');
-  wallPanel(metal,a,b,93.76,93.82,'#c3cec5',.02);
+  // Exposed upper-terrace guard is built separately as transparent glass.
  });}
  for(const p of HTH_PARTS.wing){collider(p,64.8,83.2);edges(p.points,(a,b)=>{
   wallPanel(pale,a,b,64.8,65.2,'#dcded1',.05);
@@ -237,7 +239,13 @@ export function buildHealthTranslationHub({THREE,Batch,polygon,wallPanel,batchPi
  }
  const bridgePoints=[B(0,0,-w),B(1,0,-w),B(1,0,w),B(0,0,w)].map(p=>({x:p[0],z:p[2]}));
  addCollider({points:bridgePoints,base:0,bottom:br.soffit,top:br.roof});
- buildHTHSigns({THREE,batch:metal});
- world.add(pale.mesh(style('#ffffff',{vertexColors:true})),glass.mesh(style('#ffffff',{vertexColors:true,metalness:.35,roughness:.25})),metal.mesh(style('#ffffff',{vertexColors:true,metalness:.55,roughness:.4})),roof.mesh(style('#ffffff',{vertexColors:true})),doorGlass.mesh(style('#ffffff',{vertexColors:true,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide,roughness:.2,metalness:.15})),approach.mesh(style('#ffffff',{vertexColors:true})));
+ const signNormals=buildHTHSigns({THREE,batch:metal}),metalMesh=metal.mesh(style('#ffffff',{vertexColors:true,metalness:.55,roughness:.4}));
+ // Small glyph slivers lose normal precision after world-coordinate Float32
+ // conversion. Their known planar normals keep shading stable without
+ // removing triangles, changing winding or adding per-letter draw calls.
+ const normal=metalMesh.geometry.attributes.normal;
+ for(const r of signNormals)for(let i=r.start;i<r.end;i++)normal.setXYZ(i,r.x,0,r.z);
+ world.add(pale.mesh(style('#ffffff',{vertexColors:true})),glass.mesh(style('#ffffff',{vertexColors:true,metalness:.35,roughness:.25})),metalMesh,roof.mesh(style('#ffffff',{vertexColors:true})),doorGlass.mesh(style('#ffffff',{vertexColors:true,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide,roughness:.2,metalness:.15})),approach.mesh(style('#ffffff',{vertexColors:true})));
  buildHTHPlaza({THREE,Batch,polygon,wallPanel,batchPipe,batchBeam,addCollider,world,style,groundPatches});
+ buildHTHRoofTerrace({THREE,Batch,polygon,wallPanel,batchPipe,batchBeam,addCollider,world,style});
 }

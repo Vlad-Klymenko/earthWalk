@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=ab876df370f8';
-import { frameRectangle } from './geometry.js?v=ab876df370f8';
-import { buildingBase, terrainHeight } from './terrain.js?v=ab876df370f8';
+import { CAMPUS as SOURCE } from './campus-data.js?v=1651a6eeda44';
+import { frameRectangle } from './geometry.js?v=1651a6eeda44';
+import { buildingBase, terrainHeight } from './terrain.js?v=1651a6eeda44';
 export const ROUNDHOUSE_ID='roundhouse';
 export const ROUNDHOUSE_ARCHITECT={title:'TZG · UNSW Roundhouse, 2015–2017',url:'https://tzg.com.au/project/unsw-roundhouse/'};
 const raw=SOURCE.buildings.find(b=>b.id===ROUNDHOUSE_ID),curve=[...raw.points.slice(0,13),...raw.points.slice(22)];

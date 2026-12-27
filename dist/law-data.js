@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint } from './geometry.js?v=ab876df370f8';
-import { buildingBase } from './terrain.js?v=ab876df370f8';
+import { orientedFrame, framePoint } from './geometry.js?v=1651a6eeda44';
+import { buildingBase } from './terrain.js?v=1651a6eeda44';
 export const LAW_ID='law';
 export const LAW_ARCHITECT={title:'Lyons · Faculty of Law, completed 2006',url:'https://www.lyonsarch.com.au/project/faculty-of-law-university-of-nsw/',visibleLevels:4};
 export const LAW_MATERIAL_SOURCE='https://www.hunterdouglasarchitectural.com/referenceprojects/article.jsp?pId=8a4383491149a36401114cc0a5ba0033';

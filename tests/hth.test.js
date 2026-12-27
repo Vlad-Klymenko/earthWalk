@@ -1,3 +1,4 @@
+import {HTH_SIGNS} from '../dist/hth-signs.js';
 import {HTH_LOWER_TERRACES,HTH_LOWER_VIEW} from '../dist/hth-lower-terraces.js';
 import {HTH_PLAZA,HTH_PLAZA_VIEW} from '../dist/hth-plaza-data.js';
 import {pathGeometry} from '../dist/path-materials.js';
@@ -325,4 +326,52 @@ test('north UNSW lettering faces outwards and remains clear of opaque hood geome
   assert.equal(ray.intersectObject(pale).some(hit=>hit.distance<2),false,'letter remains in visible glass opening');
  }
  assert.ok(count>50,'actual outline triangles generated');
+});
+
+// Test the exposed roof detail independently of the source layout arrays.
+test('upper terrace furniture and planting stay on the roof while its guard remains transparent',()=>{
+ const terrace=union(HTH_PARTS.terrace),roof=world.getObjectByName('HTH L8 terrace details'),clear=world.getObjectByName('HTH L8 clear balustrade');
+ assert.ok(roof&&clear);assert.equal(clear.material.transparent,true);assert.ok(clear.material.opacity<=.3);assert.equal(clear.material.depthWrite,false);assert.equal(clear.castShadow,false);
+ const positions=roof.geometry.attributes.position;
+ for(let i=0;i<positions.count;i++){
+  const p={x:positions.getX(i),z:positions.getZ(i)},y=positions.getY(i);
+  assert.ok(y>=92.87&&y<93.86,'small details remain on L8, allowing the base shoe to embed20mm');
+  assert.ok(HTH_PARTS.terrace.some(part=>collision.circleTouchesPolygon(p.x,p.z,.12,part.points,part.holes)),'detail stays within roof or thin edge hardware allowance');
+ }
+ const ray=new THREE.Raycaster(),a=hthPoint(10,-2),b=hthPoint(10,-1),direction=new THREE.Vector3(b.x-a.x,0,b.z-a.z);
+ world.updateMatrixWorld(true);ray.set(new THREE.Vector3(a.x,93.65,a.z),direction);
+ assert.ok(ray.intersectObject(clear).some(h=>h.distance<3),'actual clear pane covers north edge');
+ const opaque=world.children.filter(m=>!m.material.transparent);
+ assert.equal(ray.intersectObjects(opaque).some(h=>h.distance<8),false,'no old opaque perimeter behind glass');
+});
+
+test('angled east geometry has six broad staggered openings and a glazed northeast corner',()=>{
+ const r=HTH_PARTS.main[0].points,i=r.findIndex((a,i)=>hthFacadeStyle(a,r[(i+1)%r.length],'podium').eastFace),a=r[i],b=r[(i+1)%r.length],length=Math.hypot(b.x-a.x,b.z-a.z),dx=(b.x-a.x)/length,dz=(b.z-a.z)/length,ray=new THREE.Raycaster(),pale=world.children[0];
+ const gaps=y=>{
+  let start=null;const groups=[];
+  for(let t=.08;t<length-.08;t+=.08){
+   ray.set(new THREE.Vector3(a.x+dx*t+dz*2,y,a.z+dz*t-dx*2),new THREE.Vector3(-dz,0,dx));
+   const open=!ray.intersectObject(pale).some(h=>h.distance<2.3);
+   if(open&&start===null)start=t;
+   if(!open&&start!==null){if(t-start>.5)groups.push([start,t]);start=null;}
+  }
+  if(start!==null)groups.push([start,length-.08]);return groups;
+ };
+ const first=gaps(67.45),second=gaps(71.95);
+ assert.equal(first.length,6,JSON.stringify(first));assert.equal(second.length,6,JSON.stringify(second));
+ assert.ok(first[0][0]<.4&&second[0][0]<.4,'northeast opening reaches glazed corner');
+ assert.ok(second[0][1]-first[0][1]>2,'larger corner aperture on alternate row');
+});
+
+test('eastern two-line lettering faces outward and clears the corrected L7 hood',()=>{
+ const sign=HTH_SIGNS[1],out=new THREE.Vector3(-sign.right.z,0,sign.right.x),p=world.children[2].geometry.attributes.position,n=world.children[2].geometry.attributes.normal,ray=new THREE.Raycaster();let letters=0;
+ for(let i=0;i<p.count;i+=3){
+  const vs=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(p,i+j));
+  if(!vs.every(q=>q.y>90.3&&q.y<92&&Math.abs((q.x-sign.x)*out.x+(q.z-sign.z)*out.z)<.002))continue;
+  letters++;assert.ok(new THREE.Vector3().fromBufferAttribute(n,i).dot(out)>.99);
+  assert.ok(vs[1].clone().sub(vs[0]).cross(vs[2].clone().sub(vs[0])).dot(out)>0,'real glyph winding remains outward');
+  const centre=vs.reduce((s,q)=>s.add(q),new THREE.Vector3()).multiplyScalar(1/3);ray.set(centre,out);
+  assert.equal(ray.intersectObject(world.children[0]).some(h=>h.distance<2),false,'letter hidden by hood');
+ }
+ assert.ok(letters>150,'actual glyph outlines, not a backing plate');
 });

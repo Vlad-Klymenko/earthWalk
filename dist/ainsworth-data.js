@@ -1,6 +1,6 @@
-import { CAMPUS as SOURCE } from './campus-data.js?v=ab876df370f8';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=ab876df370f8';
-import { buildingBase, terrainHeight } from './terrain.js?v=ab876df370f8';
+import { CAMPUS as SOURCE } from './campus-data.js?v=1651a6eeda44';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1651a6eeda44';
+import { buildingBase, terrainHeight } from './terrain.js?v=1651a6eeda44';
 
 export const AINSWORTH_ID='osm-way-616805099';
 export const AINSWORTH_HEIGHT_REPORT={title:'J17 / J18 · JBA response to submissions, March 2013',url:'https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-5572%2120190227T040752.811+GMT',pdfPage:1,linkLabel:'Height source · planning response p. 1',maximumRL:63.88,existingLiftRL:62.22};

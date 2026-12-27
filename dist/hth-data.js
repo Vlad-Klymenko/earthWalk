@@ -19,8 +19,9 @@ export function hthFacadeStyle(a,b,role){
  const length=Math.hypot(b.x-a.x,b.z-a.z),nx=(b.z-a.z)/length,nz=-(b.x-a.x)/length;
  const north=nx*HTH_FRAME.v.x+nz*HTH_FRAME.v.z<-.9;
  const p=hthLocal({x:(a.x+b.x)/2,z:(a.z+b.z)/2});
- const northFace=north&&p.v<11;
- return{northFace,role,count:northFace&&(role==='podium'||role==='tower')?3:Math.max(1,Math.round(length/3.25)),atrium:role==='podium'&&p.u>-2&&p.u<2.5&&p.v>40&&p.v<55};
+ const northFace=north&&p.v<11,pa=hthLocal(a),pb=hthLocal(b);
+ const eastFace=(role==='podium'||role==='tower')&&pa.u>20&&pb.u>30&&pa.v<11&&pb.v>30&&pb.v<45;
+ return{northFace,eastFace,role,count:eastFace?6:northFace&&(role==='podium'||role==='tower')?3:Math.max(1,Math.round(length/3.25)),atrium:role==='podium'&&p.u>-2&&p.u<2.5&&p.v>40&&p.v<55};
 }
 // Endpoints fitted to the two independently mapped shells, not georeferenced
 // drawing coordinates. The source's 31.110 m dimension remains separate.
@@ -32,5 +33,13 @@ export const HTH_VIEW={id:'health-translation-hub',name:'Health Translation Hub'
 // Podium row0 is L2→L3; tower row6 is the taller top band in the model.
 export function hthNorthBays(length,row,role){
  const stations=role==='tower'?(row%2?[0,.40,.81,1]:[0,.28,.65,1]):(row%2?[0,.40,.82,1]:[0,.25,.62,1]);
+ return stations.slice(0,-1).map((t,i)=>({start:t*length,width:(stations[i+1]-t)*length}));
+}
+
+// Completed aerial: six groups on these two angled eastern segments only,
+// including the narrow southern bend opening. Alternation is observed;
+// these station fractions compensate visually for perspective, not survey.
+export function hthEastBays(length,row){
+ const stations=row%2?[0,.22,.42,.61,.78,.94,1]:[0,.14,.33,.52,.71,.92,1];
  return stations.slice(0,-1).map((t,i)=>({start:t*length,width:(stations[i+1]-t)*length}));
 }

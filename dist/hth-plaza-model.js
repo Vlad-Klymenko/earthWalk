@@ -1,7 +1,7 @@
-import {HTH_LOWER_TERRACES as L} from './hth-lower-terraces.js?v=ab876df370f8';
-import {HTH_PLAZA as A,clipHTHPlaza} from './hth-plaza-data.js?v=ab876df370f8';
-import {hthPoint,hthLocal} from './hth-data.js?v=ab876df370f8';
-import {terrainHeight} from './terrain.js?v=ab876df370f8';
+import {HTH_LOWER_TERRACES as L} from './hth-lower-terraces.js?v=1651a6eeda44';
+import {HTH_PLAZA as A,clipHTHPlaza} from './hth-plaza-data.js?v=1651a6eeda44';
+import {hthPoint,hthLocal} from './hth-data.js?v=1651a6eeda44';
+import {terrainHeight} from './terrain.js?v=1651a6eeda44';
 
 export function buildHTHPlaza({THREE,Batch,polygon,wallPanel,batchPipe,batchBeam,addCollider,world,style,groundPatches}){
  const stone=new Batch(),detail=new Batch();stone.base=detail.base=0;

@@ -1,4 +1,4 @@
-import {hthPoint,hthLocal,HTH_PLAN} from './hth-data.js?v=ab876df370f8';
+import {hthPoint,hthLocal,HTH_PLAN} from './hth-data.js?v=1651a6eeda44';
 
 const shape=uv=>uv.map(p=>hthPoint(...p));
 // A bounded reconstruction from Mod2/3 and the published Architectus plan.

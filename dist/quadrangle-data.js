@@ -1,6 +1,6 @@
-import { CAMPUS } from './campus-data.js?v=ab876df370f8';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=ab876df370f8';
-import { terrainHeight, buildingBase } from './terrain.js?v=ab876df370f8';
+import { CAMPUS } from './campus-data.js?v=1651a6eeda44';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=1651a6eeda44';
+import { terrainHeight, buildingBase } from './terrain.js?v=1651a6eeda44';
 export const QUADRANGLE_ID='osm-way-45229649';
 export const QUADRANGLE_PHOTO={title:'Sardaka · Quadrangle sundial and courtyard, March 2019',url:'https://commons.wikimedia.org/wiki/File:(1)UNSW_Quadrangle_002.jpg',linkLabel:'Height · photograph-led tower estimate'};
 

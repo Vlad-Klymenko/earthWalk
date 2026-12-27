@@ -1,10 +1,10 @@
-import { bindTouchControls } from './touch-controls.js?v=ab876df370f8';
-import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=ab876df370f8';
-import { CAMPUS } from './campus-enhancements.js?v=ab876df370f8';
-import { createGame } from './game.js?v=ab876df370f8';
-import { TERRAIN_SOURCE } from './terrain.js?v=ab876df370f8';
-import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=ab876df370f8';
-import { heightDescription } from './building-heights.js?v=ab876df370f8';
+import { bindTouchControls } from './touch-controls.js?v=1651a6eeda44';
+import { campusTerrainHeight as terrainHeight } from './old-main-entry-landscape.js?v=1651a6eeda44';
+import { CAMPUS } from './campus-enhancements.js?v=1651a6eeda44';
+import { createGame } from './game.js?v=1651a6eeda44';
+import { TERRAIN_SOURCE } from './terrain.js?v=1651a6eeda44';
+import { VISUAL_REFERENCES, buildingAppearance } from './visual-data.js?v=1651a6eeda44';
+import { heightDescription } from './building-heights.js?v=1651a6eeda44';
 
 const $ = id => document.getElementById(id);
 let game, state, touchControls, started = false, toastTimer, restoreAfterModal = false, mapProjection, selected;

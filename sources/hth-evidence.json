@@ -389,8 +389,18 @@
       "landscape": "Four fitted young trees with open narrow-leaf clusters and original low-poly grass clumps. Species/counts/positions are not a tree inventory. Corten skin6mm visual offset prevents coplanar flicker at retained underlying wall.",
       "limitations": "Mod4 Design Levels North B-ASP-LA-1303 P (01 July2024) not obtained. 2021 landscape levels55.34/54.44/53.76 are historical context only, not merged into a verified current schedule. Eastern hospital context, finer seating folds, exact planting and drainage remain incomplete. Browser runtime visual QA pending."
     },
-    "northFacade": "North only: three photo-fitted aperture groups, alternating stations, cheeks broad near head and narrow at sill, faceted rounded top returns, fine independent mullions. Cheek widths, radius, projection, depths and station ratios are fitted. Other elevations retain earlier simplified treatment pending equivalent evidence.",
-    "northSkySign": "White UNSW outline lettering in eastern group of north tower upper band, fitted(u17.9,v9.9), centreRL122.3, advancewidth4.8m. Licensed DejaVu Sans derivative approximates lettering; not exact UNSW typeface. This reduced fit is not the historical nominal6.260m sign dimension. East podium two-line HEALTH/TRANSLATION HUB sign remains unmodelled pending correction of its facade bays. No source pixels redistributed."
+    "northFacade": "North only: three photo-fitted aperture groups, alternating stations, cheeks broad near head and narrow at sill, faceted rounded top returns, fine independent mullions. Cheek widths, radius, projection, depths and station ratios are fitted. The two northern angled east segments are now corrected separately; remaining elevations retain earlier simplified treatment pending equivalent evidence.",
+    "northSkySign": "White UNSW outline lettering in eastern group of north tower upper band, fitted(u17.9,v9.9), centreRL122.3, advancewidth4.8m. Licensed DejaVu Sans derivative approximates lettering; not exact UNSW typeface. This reduced fit is not the historical nominal6.260m sign dimension. East podium now includes photo-supported two-line HEALTH/TRANSLATION HUB with fitted5.5m width, right alignment and centreRL91.1 inside the corrected L7 corner bay. No source pixels redistributed.",
+    "eastFacade": "Only northern angled podium segment(23.45,-.33)\u2192(35.52,32.01) and tower segment(21,10)\u2192(34.5,44) use six broad alternating opening groups, preserving a narrow southern bend aperture. Mirrored broad-head cheeks leave northeast corner glazed. Completed aerial and close views support count/alternation/taper, with moderate-to-high count confidence. Exact station fractions, radii and depths are fitted; narrower adjoining eastern/southern faces are not assigned this treatment.",
+    "upperTerrace": {
+      "status": "Photo-led original low-poly exterior reconstruction; no invented public interior/roof walking route.",
+      "levels": "Historical floorRL92.900 and existing top-of-wall93.800 retained as fitted guard top, not a verified modern balustrade specification.",
+      "glass": "Nearly frameless clear panes with opacity0.24, no opaque duplicate behind, narrow metal top/base rails and small foot plates. Guard follows exposed boundary of actual terrace polygon, excluding tower walls. Thin base shoe embeds20mm into slab.",
+      "planting": "One bounded north strip, roughly1.25m wide with pale340mm coping, mulch60mm below coping and sparse low vegetation. Counts/species not surveyed; no invented continuous east/west garden.",
+      "furniture": "Three fitted timber picnic sets with pale inclined supports, crossbars under benches, and three dark bed bollards based on completed photos. Exact count, locations and dimensions not an inventory.",
+      "paving": "Original pale rectangular pavers clipped to northern apron. Module dimensions are fitted.",
+      "limits": "Later Mod4 planting sheet unverified; furniture/landscape dimensions and renderer materials approximate. Transparent rendering checked by material/geometry tests and software alpha projection; browser runtime remains unverified."
+    }
   },
   "entryAtriumEvidence": {
     "subject": "C29 northern entrance and central west atrium",
@@ -1713,5 +1723,201 @@
     "status": "18 HTH tests independently passed; no blocking mesh, sign or walking defect. Three groups, alternating phase and corrected taper agree with frontal photo. Lettering faces outward, clears opaque hoods and includes font license.",
     "repair": "Preserved earlier57-percent mullion station on non-north faces after reviewer identified unintended50-percent shift.",
     "runtime": "Static real-mesh projections inspected. Browser runtime remains unverified."
+  },
+  "upperTerraceDetailReview": {
+    "subject": "HTH L8 north terrace glazing and planting detail",
+    "scope": "Read-only refinement using completed photographs and the previously inspected DA1009C plan. No repo edits. Exact dimensions and as-built levels remain unverified.",
+    "sources": {
+      "photo_page": "https://leathwood.com.au/projects/unsw-health-translation-hub",
+      "aerial_page": "https://architectus.com.au/projects/health-translation-hub/",
+      "plan_url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+      "plan_sheet": "p12 DA1009C Level08",
+      "plan_image": "/tmp/earthwalk-hth-research/mod2-level08.png"
+    },
+    "inspected_photos": [
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW152.jpg",
+        "path": "/tmp/earthwalk-hth-research/leathwood-152.jpg",
+        "sha256": "346f15cc97ee9a4179719f8760d8b35b4959f840def8399ab8eefdc5f178e3a4",
+        "http_status": 200,
+        "inspected_pixels": true
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW145.jpg",
+        "path": "/tmp/earthwalk-hth-research/leathwood-145.jpg",
+        "sha256": "2772b4102edfc16d3e53c65ab9ed29be482393c75494e88246450a0f35876499",
+        "http_status": 200,
+        "inspected_pixels": true
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-2400x2379.jpg?x33351",
+        "path": "/tmp/earthwalk-hth-research/architectus-aerial2400.jpg",
+        "sha256": "18d25f1c20e023c3da3f94a529e14d99e10715969ca578fc787c65616cdf0013",
+        "http_status": 200,
+        "inspected_pixels": true
+      }
+    ],
+    "direct_photo_observations": [
+      "Leathwood145/152 show one long continuous narrow planted bed immediately inside the north glazed terrace edge, with a low pale concrete curb facing the paved terrace.",
+      "Bed surface has gravel/stone mulch, sparse grasses and low shrubs. Most foliage remains below the guard top; no tall roof trees appear in these views.",
+      "Glass is clear, with slim dark panel joints, metal base shoe/clamps and a continuous slender top cap. It does not read as an opaque coloured wall or a heavy post-and-rail fence.",
+      "Dark cylindrical uprights stand independently within the bed beside the inner curb; their capped heads identify bollard lights. They must not be mistaken for guard posts.",
+      "The paved occupied strip separates tower glazing from the planted rim. Actual picnic furniture appears, but these views do not establish a complete furnishing plan."
+    ],
+    "orientation_and_extent": {
+      "north": "Strongly supported: short tower face and campus/skyline relationship identify the photographed main apron as the north L8 terrace. Long bed parallels its outer north edge.",
+      "NE": "Aerial supports low planting near northeast corner, but exact planted end/return shape is unresolved.",
+      "west": "Neither close photo proves planting continues down the west maintenance strip. End of main bed and adjacent corner/return are partly foreshortened.",
+      "east": "No evidence for a continuous bed extending the whole east maintenance strip. Do not turn the north bed into a complete U-shaped perimeter garden.",
+      "continuity": "Continuous within the photographed long north run; exact end trims and compartment joints are not surveyable from these images."
+    },
+    "approximate_visual_fit_only": {
+      "bed_width_m": [
+        1.0,
+        1.4
+      ],
+      "inner_curb_height_above_paving_m": [
+        0.3,
+        0.4
+      ],
+      "curb_thickness_m": [
+        0.1,
+        0.16
+      ],
+      "typical_foliage_height_above_bed_m": [
+        0.15,
+        0.45
+      ],
+      "rail_height_note": "Photo establishes plants/curb below clear guard, not an absolute rail top RL. Existing planned floor92.9/top-of-wall93.8 remain historical evidence; that wall label is not a verified modern guard specification.",
+      "glass_appearance": "Mostly transparent, very mild green-grey tint; thin top cap and base line. If posts are needed for rendering, keep them extremely slender and do not conflate them with the thicker independent bed lights.",
+      "do_not_claim": "These ranges are proportional visual fits, not measured dimensions, regulatory specifications or species records."
+    },
+    "candidate_geometry_in_current_frame": {
+      "basis": "Current main north edge near(0,0)\u2192(23.45,-.33); tower north edge(2,10)\u2192(21,10). Preserve HTH_PARTS.terrace containment.",
+      "north_bed_example_uv": [
+        [
+          1,
+          0.65
+        ],
+        [
+          22.6,
+          0.34
+        ],
+        [
+          22.6,
+          1.6
+        ],
+        [
+          1,
+          1.9
+        ]
+      ],
+      "description": "Approximately1.25m wide strip parallel to and just inside north guard, trimmed at both ends. This is a safe fit, not exact source tracing.",
+      "curb": "Thin low pale curb along terrace-facing southern edge and fitted short end caps; gravel/foliage inside.",
+      "guard": "Follow actual terrace outer boundary; north run sits outside bed. Other exposed maintenance edges can retain plan-supported perimeter guarding without invented planting.",
+      "walk_space": "Keep open paved area from bed inner edge toward tower north facade; no bed extension through tower/occupied footprint.",
+      "depth_detail": "Use one continuous clear guard surface with panel seams. Avoid opaque glazing behind it or stacked duplicate surfaces, which would negate transparency."
+    },
+    "correction_to_previous_review": "Earlier description of slender posts should be narrowed: close photos show almost frameless glass; the more prominent dark vertical objects are bollard lights. Previous low-planting observation stands.",
+    "unresolved": [
+      "Exact north bed end positions and whether either short end wraps.",
+      "Precise glass panel count, base-clamp spacing, light count and species.",
+      "Mod4 B-ASP-LA-1802B Level08 North planting sheet remains unavailable.",
+      "Completed capture date not independently established."
+    ]
+  },
+  "eastFacadeReview": {
+    "review_date": "2026-12-27",
+    "scope": "Read-only photo audit of northern angled east podium and tower faces.",
+    "target_segments": {
+      "podium_local_uv": [
+        [
+          23.45,
+          -0.33
+        ],
+        [
+          35.52,
+          32.01
+        ]
+      ],
+      "tower_local_uv": [
+        [
+          21,
+          10
+        ],
+        [
+          34.5,
+          44
+        ]
+      ],
+      "orientation": "North-to-south; exclude narrower repeated apertures beyond southern bend."
+    },
+    "evidence": [
+      {
+        "url": "https://images.adsttc.com/media/images/69b4/2f72/314f/664f/06ca/e9c9/large_jpg/unsw-health-translation-hub-architectus_2.jpg?1773416347",
+        "path": "/tmp/earthwalk-hth-research/archdaily-aerial-large.jpg",
+        "sha256": "b88bfbd7f22fbdca383edb10d47641a40ff0eb25d0bee9791eac22ecbe9870d4",
+        "viewed": true,
+        "observation": "Both angled faces show approximately six aperture groups including a narrow group at the southern bend. Piers alternate between rows. Northeast openings wrap into north glazing without a broad opaque corner pier."
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2026/02/UNSW-Health-Translation-Hub_Photographer-HuftonCrow_04-web-1600x2208.jpg",
+        "path": "/tmp/earthwalk-hth-research/architectus-3.jpg",
+        "sha256": "1058b0a79dc3a379ac645b8feb5cdbc24f4bbaa493502b6f708caac9b51cafa2",
+        "viewed": true,
+        "observation": "Eastern close view corroborates staggered stations, broad projecting heads, tapered cheeks and rounded ribbed returns. It crops the far end, so cannot independently establish total count."
+      }
+    ],
+    "crops": [
+      {
+        "path": "/tmp/earthwalk-hth-research/east-podium-crop.png",
+        "box_in_aerial_px": [
+          560,
+          892,
+          1160,
+          1526
+        ],
+        "face_approx_crop_x": [
+          115,
+          556
+        ]
+      },
+      {
+        "path": "/tmp/earthwalk-hth-research/east-tower-crop.png",
+        "box_in_aerial_px": [
+          540,
+          376,
+          1140,
+          971
+        ],
+        "face_approx_crop_x": [
+          166,
+          490
+        ]
+      }
+    ],
+    "conclusions": {
+      "count": "Six groups on each targeted face is the strongest fit versus generic3.25m subdivision producing about11.",
+      "count_confidence": "Moderate to high; southern bend boundaries are perspective-compressed.",
+      "podium_phase": "Lowest L2 corner opening narrower, L3 wider; sequence repeats.",
+      "tower_phase": "Rows alternate. Top plant row and lowest visible L8 corner openings appear narrower than adjacent rows. Verify renderer level indexing.",
+      "phase_confidence": "High for alternation; moderate for per-level phase near obscured low rows.",
+      "corner_hand": "For north-to-south edge traversal, keep starting northeast corner glazed. Broad cheek should be on southern end of corner aperture; blindly copying north start-cheek geometry is unsuitable.",
+      "taper": "Cheeks broader near head than sill, with rounded head returns.",
+      "limits": "Exact bay widths, cheek dimensions, corner radii and equal spacing cannot be measured from foreshortened pixels. No global east-facade treatment is justified.",
+      "recommendation": "Fit six-group alternating geometry to these two faces only, preserving glazed corner and narrow bend aperture."
+    },
+    "supplementary_plan": {
+      "path": "/tmp/earthwalk-hth-research/mod2-east-elevation.png",
+      "document": "Existing public Mod2 plans page22, DA2003B East Elevation",
+      "status": "Historical design context; not as-built proof."
+    },
+    "no_repo_edits": true
+  },
+  "upperTerraceAndEastVerification": {
+    "repairs": "Removed old opaque upper perimeter. Corrected glyph hole indices by triangulating before flattening normalized contours. Assigned exact per-sign planar normals to prevent Float32 sliver shading instability while preserving outward triangle winding.",
+    "walking": "No rooftop ground patches added; ground routes retain their existing surfaces. Raised detail colliders have absolute L8 bottom levels.",
+    "tests": "21 relevant HTH tests, including real-mesh aperture rays, transparent guard/opaque duplicate check, roof containment and outward unoccluded east lettering.",
+    "independentReview": "Reviewer independently reran all21HTH tests after repairs; no remaining blocking defects. Inspected static views; roof containment, glass duplication, lettering and ground-route isolation checked. Browser runtime unverified."
   }
 }
