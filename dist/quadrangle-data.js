@@ -1,8 +1,40 @@
-import { CAMPUS } from './campus-data.js?v=95490fedafac';
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=95490fedafac';
-import { terrainHeight, buildingBase } from './terrain.js?v=95490fedafac';
+import { CAMPUS } from './campus-data.js?v=5bda68ff3594';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=5bda68ff3594';
+import { terrainHeight, buildingBase } from './terrain.js?v=5bda68ff3594';
 export const QUADRANGLE_ID='osm-way-45229649';
 export const QUADRANGLE_PHOTO={title:'Sardaka · Quadrangle sundial and courtyard, March 2019',url:'https://commons.wikimedia.org/wiki/File:(1)UNSW_Quadrangle_002.jpg',linkLabel:'Height · photograph-led tower estimate'};
+
+// Metres along a photographed courtyard face. The bay rhythm and levels are
+// retained fits; narrow slots, V braces and paired posts follow the photographs.
+export function quadrangleGalleryFacade(length,{bottom,deck,galleryTop,clerestory,top},supports=[]){
+  if(length<=3||clerestory<=galleryTop)return null;
+  const bays=Math.max(1,Math.round(length/3.1)),pitch=length/bays,windows=[],balconies=[],panels=[];
+  for(let k=0;k<bays;k++)if(k%6===3&&length>12){
+    const centre=(k+.5)*pitch,half=Math.min(2.6,pitch*1.2),d0=Math.max(0,centre-half),d1=Math.min(length,centre+half);
+    balconies.push({d0,d1,level:galleryTop+.12,hood:clerestory-.05});
+    windows.push({d0:d0+.12,d1:d1-.12,low:galleryTop+.17,high:clerestory-.2,depth:.22,kind:'door'});
+  }
+  for(let k=0;k<bays;k++){
+    const centre=(k+.5)*pitch,width=Math.min(1.08,pitch*.45),d0=centre-width/2,d1=centre+width/2;
+    if(balconies.some(b=>d1>b.d0-.12&&d0<b.d1+.12))continue;
+    windows.push({d0,d1,low:Math.max(galleryTop+.55,bottom+.3),high:clerestory-.45,depth:.22,kind:k%4===2?'window':'louvre'});
+  }
+  windows.sort((a,b)=>a.d0-b.d0);
+  const levels=[...new Set([galleryTop,clerestory,...windows.flatMap(w=>[w.low,w.high])])].sort((a,b)=>a-b);
+  const panel=(d0,d1,low,high)=>{if(d1-d0>1e-9&&high-low>1e-9)panels.push({d0,d1,low,high});};
+  for(let i=0;i<levels.length-1;i++){
+    const low=levels[i],high=levels[i+1],cuts=windows.filter(w=>w.low<high&&w.high>low);let d=0;
+    for(const w of cuts){panel(d,w.d0,low,high);d=w.d1;}panel(d,length,low,high);
+  }
+  const braceCount=Math.max(1,Math.round(length/6.2)),braces=Array.from({length:braceCount},(_,i)=>{
+    const centre=(i+.5)*length/braceCount,half=Math.min(1.55,length/braceCount*.38);
+    return {centre,left:centre-half,right:centre+half,low:clerestory+.12,high:top-.19};
+  });
+  // Project existing ground-pier centres onto each source face instead of
+  // starting a new support grid at every clipped facade segment.
+  const postPairs=[...new Set(supports.filter(d=>d>.45&&d<length-.45).map(d=>+d.toFixed(5)))].sort((a,b)=>a-b).map(d=>({centre:d,left:d-.14,right:d+.14,low:deck+.62,high:galleryTop+.08}));
+  return {length,bays,pitch,windows,balconies,panels,braces,postPairs,front:.025,railHeights:[.85,1.05,1.25,1.45].map(h=>deck+h),hood:{back:-.05,front:.85,low:galleryTop+.06,high:galleryTop+.14},reconstructed:true};
+}
 
 // Relative tower coordinates: u across the frontage, v behind its mapped nose,
 // y above the retained courtyard ground. Dimensions are archival-photo fits.

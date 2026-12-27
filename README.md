@@ -2,7 +2,11 @@
 
 An unofficial browser walking sandbox of UNSW's Kensington campus. Explore the campus outdoors in first person, find a building on the interactive map, and teleport to a landmark. The terrain now follows the public NSW 5 m elevation grid, with source-guided façades and mapped furniture.
 
-## Latest visual update: Quadrangle sundial tower
+## Latest visual update: Quadrangle courtyard galleries
+
+The southern and western lawn frontages now have narrow recessed classroom windows, dark louvres, V-shaped upper glazing supports and paired gallery posts beneath a silver canopy. Small balconies have recessed doors and visible undersides. Official wide photos and a dated 2004 archive view guide the reconstruction; detailed dimensions remain estimates. Four new references bring the library to 515 records, including food-court research for a later pass. Browser visual review remains pending.
+
+## Previous visual update: Quadrangle sundial tower
 
 The tower now has stepped brick shoulders, a projecting sundial bay, a full circular gallery opening, recessed glazing and four pale upper louvre panels. Broad steel crown beams and thicker brick piers follow the official archival photograph. Component dimensions remain estimates within the retained 27 m tower; the ground passage stays open. The reference library retains 511 records. Browser visual review remains pending.
 

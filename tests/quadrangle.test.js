@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import clipping from 'polygon-clipping';
 import { CAMPUS } from '../dist/campus-enhancements.js';
 import { CAMPUS as SOURCE } from '../dist/campus-data.js';
-import { QUADRANGLE_ID, quadrangleGeometry, quadrangleTowerDetail } from '../dist/quadrangle-data.js';
+import { QUADRANGLE_ID, quadrangleGeometry, quadrangleTowerDetail, quadrangleGalleryFacade } from '../dist/quadrangle-data.js';
 import { QUADRANGLE_PARTS } from '../dist/quadrangle-parts.js';
 import { buildingAppearance } from '../dist/visual-data.js';
 import { framePoint } from '../dist/geometry.js';
@@ -13,6 +13,46 @@ const poly=(points,holes=[])=>[points,...holes].map(r=>r.map(p=>[p.x,p.z]));
 const ringArea=r=>Math.abs(r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2;
 const area=m=>m.reduce((s,p)=>s+ringArea(p[0])-p.slice(1).reduce((s,h)=>s+ringArea(h),0),0);
 const circle=(p,r=.35)=>poly(Array.from({length:32},(_,i)=>({x:p.x+Math.cos(i*Math.PI/16)*r,z:p.z+Math.sin(i*Math.PI/16)*r})));
+
+test('courtyard wall partitions around narrow slots and balcony doors without covering their recesses',()=>{
+  const levels={bottom:4.25,deck:4.49,galleryTop:7.7,clerestory:11.55,top:14.2};
+  const rect=w=>[[[w.d0,w.low],[w.d1,w.low],[w.d1,w.high],[w.d0,w.high]]];
+  for(const length of [3.2,26.09,46,46.96]){
+    const d=quadrangleGalleryFacade(length,levels),solid=clipping.union(...d.panels.map(rect)),voids=clipping.union(...d.windows.map(rect));
+    const outer=rect({d0:0,d1:length,low:levels.galleryTop,high:levels.clerestory});
+    assert.ok(area(clipping.intersection(solid,voids))<1e-8,'opaque field never covers the windows');
+    assert.ok(area(clipping.difference(outer,clipping.union(solid,voids)))<1e-8,'no missing wall outside apertures');
+    assert.ok(area(clipping.difference(clipping.union(solid,voids),outer))<1e-8);
+    assert.ok(Math.abs(d.panels.reduce((sum,p)=>sum+area([rect(p)]),0)-area(solid))<1e-8,'no overlapping opaque panels');
+    for(const w of d.windows){
+      assert.ok(w.depth>.1&&w.depth<.4,'genuine shallow recess');
+      assert.ok(w.low>=levels.galleryTop&&w.high<=levels.clerestory);
+      if(w.kind!=='door'){
+        assert.ok((w.d1-w.d0)/(w.high-w.low)<.4,'tall narrow photographed proportions');
+        assert.ok(d.balconies.every(b=>w.d1<=b.d0||w.d0>=b.d1),'slot does not cross balcony opening');
+      }
+    }
+    assert.equal(d.windows.filter(w=>w.kind==='door').length,d.balconies.length);
+  }
+});
+
+test('gallery paired supports meet their hood and upper V braces fit below the unchanged roof',()=>{
+  const levels={bottom:4.25,deck:4.49,galleryTop:7.7,clerestory:11.55,top:14.2};
+  const d=quadrangleGalleryFacade(46.96,levels,[-1,.1,3,7.4,11.8,11.8,47]);
+  assert.deepEqual(d.postPairs.map(p=>p.centre),[3,7.4,11.8]);
+  for(const pair of d.postPairs){
+    assert.ok(pair.left<pair.centre&&pair.right>pair.centre);
+    assert.ok(pair.right-pair.left>.2&&pair.right-pair.left<.4);
+    assert.ok(pair.low<=levels.deck+.68&&pair.high>=d.hood.low,'posts contact parapet and hood');
+    assert.ok(pair.high<d.hood.high,'hood stays above the posts');
+  }
+  for(const b of d.braces){
+    assert.ok(b.left>0&&b.right<d.length&&b.left<b.centre&&b.right>b.centre);
+    assert.ok(b.low>levels.clerestory&&b.high<levels.top&&b.high>b.low);
+  }
+  assert.ok(d.hood.low-levels.deck>3,'gallery remains visibly open');
+  assert.ok(d.railHeights.every(h=>h>levels.deck+.68&&h<d.hood.low));
+});
 
 test('tower circular opening has matching face/reveal edges and a complete non-overlapping surround',()=>{
   const d=quadrangleTowerDetail(),c=d.circle,near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-9;

@@ -1,0 +1,162 @@
+{
+  "title": "Quadrangle southern and western courtyard galleries",
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {
+      "file": "learning-quad.jpg",
+      "url": "https://www.learningenvironments.unsw.edu.au/sites/default/files/styles/teaser_mobile/public/images/The%20Quad-25.jpg?itok=AI_9fkbt",
+      "page": "https://www.learningenvironments.unsw.edu.au/physical-spaces/k-e15",
+      "retrieved": "2026-12-27",
+      "viewed": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "food-court-02.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/6600dc4bcdcd782f22657c3c/4e515a09-cd76-4bb0-9532-5f1f66c29ea8/02%2BUNSW.jpg",
+      "page": "https://www.code-design.net/unsw-quad-food-court",
+      "retrieved": "2026-12-27",
+      "viewed": true,
+      "status": 200,
+      "sha256": "b29a02446f92bd0e3d574803b9429d56cad49cf19916b6511459260f236fad6b",
+      "bytes": 582749,
+      "pixelObservations": [
+        "Curved glass frontage, rust-brown round columns and broad beams, navy/cream striped roller shades, glazed balustrade, planter-backed benches.",
+        "This terrace differs from straight lawn galleries; do not transfer these details to the tower frontage."
+      ]
+    },
+    {
+      "file": "quadrangle-008-2024.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/E15_Quadrangle_008.jpg/1280px-E15_Quadrangle_008.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:E15_Quadrangle_008.jpg",
+      "retrieved": "2026-12-27",
+      "viewed": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "archive-2004.jpg",
+      "url": "https://digitalcollections.library.unsw.edu.au/assets/display/390046-max?u=e53960b583d2f7689ad1593aded50ed3",
+      "page": "https://digitalcollections.library.unsw.edu.au/nodes/view/144991",
+      "retrieved": "2026-12-27",
+      "viewed": true,
+      "status": 200,
+      "sha256": "08fa03a49ee4beea8137d059ad956832ee3409e53471543a45cf78e208eafcb3",
+      "bytes": 159487,
+      "pixelObservations": [
+        "Wide view shows tower-adjacent southern courtyard wing and perpendicular western wing; metadata states 12 March 2004.",
+        "Tall narrow individual upper classroom openings, paired slim gallery posts, brick parapets with horizontal guardrails, continuous clerestory and diagonal braces.",
+        "Historical evidence; does not establish current window covering condition."
+      ]
+    },
+    {
+      "file": "atg-2.jpg",
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-2-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "retrieved": "2026-12-27",
+      "viewed": true,
+      "status": 200,
+      "sha256": "bea7c7dd67321d0945d747ed73b24ff12b7c23e65a87cbc2ea24f91079850897",
+      "bytes": 580844,
+      "pixelObservations": [
+        "Curved two-level food-court frontage with ground glazed doors, brick ground piers, upper brown columns, striped shades, curved upper steel canopy and outdoor seats.",
+        "The adjacent white building provides site context, but exact footprint fit remains unverified."
+      ]
+    },
+    {
+      "file": "atg-3.jpg",
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-3-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "retrieved": "2026-12-27",
+      "viewed": true,
+      "status": 200,
+      "sha256": "7504a56173a011321b51b61233f68886d27d27498fb694bf7896b34abed3bcab",
+      "bytes": 686964,
+      "pixelObservations": [
+        "Food court interior with curved upper glazing, white columns and planted seating; no new lawn-gallery evidence."
+      ]
+    },
+    {
+      "file": "atg-7.jpg",
+      "url": "https://atggroup.com.au/wp-content/uploads/2024/03/ATG_Group_UNSW_Food_Court_Construction-7-1.jpg",
+      "page": "https://atggroup.com.au/projects/construction/education/unsw-sydney-kensington-nsw/",
+      "retrieved": "2026-12-27",
+      "viewed": true,
+      "status": 200,
+      "sha256": "44333b9df3f316ca7bffd63bf28813967f73eacaa3cf0b1f13a906296af8e3a1",
+      "bytes": 888439,
+      "pixelObservations": [
+        "Interior view confirms curved upper glazing and external slatted canopy; no new lawn-gallery evidence."
+      ]
+    },
+    {
+      "file": "/home/vlad/Documents/programming/earthWalk/artifacts/quadrangle-research/archive.jpg",
+      "page": "https://digitalcollections.library.unsw.edu.au/nodes/view/125890",
+      "url": "https://digitalcollections.library.unsw.edu.au/assets/display/351322-max?u=a79e1995ac20e569308dcda55c39c49e",
+      "sha256": "58c3ac770e4929502013d8d24f506d0692c53489bd18e75f1d2b021d001cb580",
+      "viewed": true,
+      "pixelObservations": [
+        "Tower-adjacent lawn-facing gallery has paired slender posts and several horizontal guardrails. Upper classrooms show dark frames, glazed lower panes and some partial pale coverings.",
+        "This historical image conflicts with full dark louvres visible in the 2022 publication; do not remove louvres wholesale."
+      ]
+    },
+    {
+      "file": "/home/vlad/Documents/programming/earthWalk/artifacts/quadrangle-gallery-research/diap-44.png",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/edi/UNSW-DIAP_web_July2022.pdf",
+      "pageNumber": 44,
+      "sha256": "993c11f2d2025ccf7e25f80bf596ed27fe312b72e0043365fcd96648a0a115c8",
+      "viewed": true,
+      "pixelObservations": [
+        "Narrow dark louvred classroom openings, paired gallery posts, horizontal gallery rails and silver gallery canopy.",
+        "Clerestory shows substantial V braces in glazing plane plus separate outward eave struts. Roof has solar strips."
+      ],
+      "limits": [
+        "Publication is 2022; exact photographic capture date unverified."
+      ]
+    },
+    {
+      "file": "/home/vlad/Documents/programming/earthWalk/artifacts/quadrangle-gallery-research/diap-45.png",
+      "url": "https://www.unsw.edu.au/content/dam/pdfs/edi/UNSW-DIAP_web_July2022.pdf",
+      "pageNumber": 45,
+      "sha256": "9a6053101b1cae10c82751deb930ac0f9b98c608f57955c26eb2056a53a84135",
+      "viewed": true,
+      "pixelObservations": [
+        "Narrow dark louvred classroom openings, paired gallery posts, horizontal gallery rails and silver gallery canopy.",
+        "Clerestory shows substantial V braces in glazing plane plus separate outward eave struts. Roof has solar strips."
+      ],
+      "limits": [
+        "Publication is 2022; exact photographic capture date unverified."
+      ]
+    }
+  ],
+  "pdf": {
+    "url": "https://www.unsw.edu.au/content/dam/pdfs/edi/UNSW-DIAP_web_July2022.pdf",
+    "sha256": "c00c70fe2ca54a0d85c1bc37ba36e8650213ed3ca5414ed58004fa29e1743bae",
+    "pagesInspected": [
+      44,
+      45
+    ],
+    "publicationYear": 2022,
+    "captureDate": "Unverified"
+  },
+  "implemented": [
+    "Narrow 1.08 m classroom slots with 0.22 m recesses, four-sided reveals and dark frames. Existing fitted bay rhythm and heights retained.",
+    "Dense dark slats in most slots; some open divided windows retain variation visible in older archive views. Blind states are illustrative.",
+    "Balcony centre positions and count retained, widths fitted to 5.2 m; door fields exclude narrow slots. Undersides make balcony slabs and canopies visible from below.",
+    "Paired posts 0.28 m apart align with projected existing ground-pier centres; four horizontal guardrails, pale upstands and silver corrugated hood.",
+    "In-plane V braces, separate outward eave struts and transomed narrow clerestory panes."
+  ],
+  "unchanged": [
+    "Original footprint, source height/level tags, reconstructed tower, terrain, collisions, ground passages and Basser stairs/canopies.",
+    "Unseen outer and eastern elevations keep their earlier illustrative treatment."
+  ],
+  "limits": [
+    "Exact widths, recesses, bay/brace spacing, canopy projection and materials are photo fits, not surveyed construction details.",
+    "2022 PDF date is not a confirmed capture date. The older archive record dates its photo to 12 March 2004.",
+    "Visible rooftop photovoltaic strip and rear curved roof need a separate geometry pass.",
+    "New food-court photos identify a distinct curved terrace; exact footprint fit and grade remain unverified, so no terrace geometry is added in this pass.",
+    "Source image pixels are not redistributed. Browser visual/lighting verification pending; supported browser inventory is empty."
+  ],
+  "review": [
+    "Independent reviewer found no blocking source/geometry issue; checked aperture separation, face windings, post/hood contact and balcony exclusion.",
+    "New checks cover facade area partition, unobstructed recesses, tall slot proportions, paired supports and brace bounds."
+  ]
+}

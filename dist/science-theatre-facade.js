@@ -1,5 +1,5 @@
-import {scienceTheatreGeometry,modernFacadeFrame} from './modernism-data.js?v=95490fedafac';
-import {buildingBase} from './terrain.js?v=95490fedafac';
+import {scienceTheatreGeometry,modernFacadeFrame} from './modernism-data.js?v=5bda68ff3594';
+import {buildingBase} from './terrain.js?v=5bda68ff3594';
 
 // Photo-fitted openings cut through the wall mesh. All intervals refer to the
 // original mapped elevation; the source footprint is never enlarged.

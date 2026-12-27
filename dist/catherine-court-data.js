@@ -1,5 +1,5 @@
-import {CAMPUS as RAW} from './campus-data.js?v=95490fedafac';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=95490fedafac';
+import {CAMPUS as RAW} from './campus-data.js?v=5bda68ff3594';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=5bda68ff3594';
 export const CATHERINE_SOURCE_ID='osm-way-45559629';
 export const CATHERINE_SOURCE=RAW.plazas.find(p=>p.id===CATHERINE_SOURCE_ID);
 export const CATHERINE_FRAME=orientedFrame(CATHERINE_SOURCE.points,{x:-.16,z:1});
