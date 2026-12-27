@@ -1,5 +1,5 @@
-import {hthPoint,hthLocal,HTH_PLAN} from './hth-data.js?v=7c84a2cce50c';
-import {terrainHeight} from './terrain.js?v=7c84a2cce50c';
+import {hthPoint,hthLocal,HTH_PLAN} from './hth-data.js?v=a74430cc0b5f';
+import {terrainHeight} from './terrain.js?v=a74430cc0b5f';
 
 // Mod3 DA1001D supplies a connected two-leg route and 1:22 labels, but no
 // endpoint RLs. These extents and levels are a fit to the retained DEM and

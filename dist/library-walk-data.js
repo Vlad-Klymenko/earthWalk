@@ -1,8 +1,8 @@
-import {CAMPUS} from './campus-data.js?v=7c84a2cce50c';
-import {buildingBase} from './terrain.js?v=7c84a2cce50c';
-import {campusTerrainHeight as terrainHeight} from './spiral-landscape.js?v=7c84a2cce50c';
-import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=7c84a2cce50c';
-import {libraryGeometry} from './library-data.js?v=7c84a2cce50c';
+import {CAMPUS} from './campus-data.js?v=a74430cc0b5f';
+import {buildingBase} from './terrain.js?v=a74430cc0b5f';
+import {campusTerrainHeight as terrainHeight} from './spiral-landscape.js?v=a74430cc0b5f';
+import {orientedFrame,framePoint,frameRectangle} from './geometry.js?v=a74430cc0b5f';
+import {libraryGeometry} from './library-data.js?v=a74430cc0b5f';
 export const LIBRARY_WALK_ID='osm-way-1178531022';
 export const LIBRARY_WALK_STREET='https://www.google.com/maps/@?api=1&map_action=pano&pano=udqW0IAOm1AM4MOkgMDr5w&heading=180&pitch=12';
 export const LIBRARY_LAWN_REFRESH='https://www.unsw.edu.au/estate/campus-development/projects/library-lawn-refresh';

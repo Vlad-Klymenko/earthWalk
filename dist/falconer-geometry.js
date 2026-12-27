@@ -1,5 +1,5 @@
-import * as THREE from './vendor/three.module.js?v=7c84a2cce50c';
-import {FALCONER} from './old-main-front-data.js?v=7c84a2cce50c';
+import * as THREE from './vendor/three.module.js?v=a74430cc0b5f';
+import {FALCONER} from './old-main-front-data.js?v=a74430cc0b5f';
 // Procedural relief interpretation from the linked university photographs.
 // The 14m catalogue envelope includes the upper sky elements, not just rider.
 export function falconerGeometry(){

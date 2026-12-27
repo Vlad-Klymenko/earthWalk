@@ -1,5 +1,5 @@
-import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=7c84a2cce50c';
-import {terrainHeight} from './terrain.js?v=7c84a2cce50c';
+import { orientedFrame, framePoint, frameRectangle } from './geometry.js?v=a74430cc0b5f';
+import {terrainHeight} from './terrain.js?v=a74430cc0b5f';
 
 export const SCIENCE_THEATRE_HEIGHT={height:11.73,reportedFloors:5,objectId:9,url:'https://gis.unsw.edu.au/server/rest/services/Kensington_Campus/MapServer/18',title:'UNSW public building labels · Science Theatre F13',linkLabel:'Height source · UNSW GIS',note:'Retained public Building Labels Feb2023 snapshot reports height11.73m and five floors. Original OSM15m/five-level tags remain. Height-field definition and roof reference are unspecified; this is not a roof-RL or component survey.'};
 

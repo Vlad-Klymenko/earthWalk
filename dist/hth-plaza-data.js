@@ -1,4 +1,4 @@
-import {hthPoint,hthLocal,HTH_PLAN} from './hth-data.js?v=7c84a2cce50c';
+import {hthPoint,hthLocal,HTH_PLAN} from './hth-data.js?v=a74430cc0b5f';
 
 const shape=uv=>uv.map(p=>hthPoint(...p));
 // A bounded reconstruction from Mod2/3 and the published Architectus plan.
@@ -6,7 +6,7 @@ const shape=uv=>uv.map(p=>hthPoint(...p));
 // (historical RL56.800), and separate southern planted islands. Break line,
 // XY, stair runs and all furniture positions are fitted, not surveyed.
 const floor=HTH_PLAN.groundRL;
-const uv=[[24,17],[33.3,16],[38,9],[63,9],[63,76],[54,76],[54,98],[46,98],[46,73],[34,73],[34,43],[24,20]];
+const uv=[[24,17],[33.3,16],[38,9],[42,12],[49,12],[61,12],[63,17],[63,76],[54,76],[54,98],[46,98],[46,73],[34,73],[34,43],[24,20]];
 export function clipHTHPlaza(ring,value,above,axis=0){
  const result=[];
  for(let i=0;i<ring.length;i++){
@@ -33,4 +33,4 @@ export const HTH_PLAZA={floor,uv,points:shape(uv),parts:[clipHTHPlaza(uv,45,fals
  lights:[[42,38],[57,44],[45,64],[58,73]],
  benches:[{a:[45,15.7],b:[45,20],back:true},{a:[45,25.8],b:[49,30.7],back:true},{a:[36.5,48.2],b:[40.7,47.7]},{a:[47.1,58],b:[52.5,59.8]}]
 };
-export const HTH_PLAZA_VIEW={id:'health-translation-hub-plaza',name:'Health Translation Hub · eastern plaza',code:'C29',kind:'garden',...view,walkFloor:heightAt(view.x,view.z),heading:Math.atan2(target.x-view.x,view.z-target.z),pitch:.12,showSign:false,description:'Raised eastern court with pale paving, angular corten planting, palms, timber seats and a terraced lawn. Public approved plans support FFL56.240, lawn RL56.800 and west-draining 1:40 paving; the model break line, boundary fit, steps, furniture and vegetation are reconstructed from completed photographs. These historical design levels are not an as-built survey. Northern lower terraces, hospital buildings and link remain incomplete.'};
+export const HTH_PLAZA_VIEW={id:'health-translation-hub-plaza',name:'Health Translation Hub · eastern plaza',code:'C29',kind:'garden',...view,walkFloor:heightAt(view.x,view.z),heading:Math.atan2(target.x-view.x,view.z-target.z),pitch:.12,showSign:false,description:'Raised eastern court with pale paving, angular corten planting, palms, timber seats and a terraced lawn. Public approved plans support FFL56.240, lawn RL56.800 and west-draining 1:40 paving; the model break line, boundary fit, steps, furniture and vegetation are reconstructed from completed photographs. These historical design levels are not an as-built survey. Northern lower lawn and eastern connecting stair are reconstructed; hospital buildings and link remain incomplete.'};

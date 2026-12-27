@@ -1,3 +1,4 @@
+import {HTH_LOWER_TERRACES,HTH_LOWER_VIEW} from '../dist/hth-lower-terraces.js';
 import {HTH_PLAZA,HTH_PLAZA_VIEW} from '../dist/hth-plaza-data.js';
 import {pathGeometry} from '../dist/path-materials.js';
 import {HTH_APPROACH} from '../dist/hth-approach-data.js';
@@ -243,4 +244,52 @@ test('rendered plaza tops follow their walking planes and cover the eastern cour
  }
  assert.ok(checked>1000,'inspect actual clipped paving mesh, not only source coordinates');
  for(const p of A.points)assert.equal(blocked(p,terrainHeight(p.x,p.z)),true,'raised court has solid retaining sides');
+});
+
+test('lower terraces replace the high northern paving without overlapping other walking levels',()=>{
+ const L=HTH_LOWER_TERRACES;
+ for(const part of [{points:L.lawn.points},...L.upper.triangles,L.lowerLanding,...L.steps,...L.bank]){
+  assert.ok(area(clipping.intersection(poly(part),poly(HTH_PLAZA)))<1e-6,'no hidden high plaza above the lower terraces');
+  assert.ok(area(clipping.intersection(poly(part),union(HTH_PARTS.ground)))<1e-6,'no occupied building overlap');
+ }
+ const upper=union(L.upper.triangles),sum=L.upper.triangles.reduce((s,t)=>s+area([poly(t)]),0);
+ assert.ok(Math.abs(sum-area(upper))<1e-6,'upper transition triangles partition without overlap');
+ assert.ok(area(clipping.xor(upper,poly(L.upper)))<1e-6);
+ for(const step of L.steps)assert.ok(area(clipping.intersection(poly(step),upper))<1e-6);
+ assert.ok(area(clipping.intersection(poly(L.lawn),upper))<1e-6);
+ assert.equal(L.lawn.height,55.3);assert.equal(L.steps.at(-1).height,56.24);
+ for(const t of L.bank)for(let i=0;i<3;i++)if(t.heights[i]<55)assert.ok(Math.abs(t.heights[i]-terrainHeight(t.points[i].x,t.points[i].z)-.06)<1e-8);
+});
+
+test('lower lawn is walkable from the main plaza via the eastern stair and from the fitted planted slope',()=>{
+ const routes=[[[37,12],[40,10],[46,10],[55,10],[61,10],[61,4],[54,2]],[[53,-7],[53,-3],[53,2]]];
+ for(const points of routes)for(const path of [points,[...points].reverse()]){
+  let previous=walking(hthPoint(...path[0]));
+  for(let i=1;i<path.length;i++){
+   const a=hthPoint(...path[i-1]),b=hthPoint(...path[i]),n=Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/.02);
+   for(let j=0;j<=n;j++){
+    const p={x:a.x+(b.x-a.x)*j/n,z:a.z+(b.z-a.z)*j/n},height=walking(p);
+    assert.equal(blocked(p,previous),false,'clear lower route '+JSON.stringify(hthLocal(p)));
+    assert.ok(Math.abs(height-previous)<.241,'no hidden slab jump '+JSON.stringify({at:hthLocal(p),height,previous}));previous=height;
+   }
+  }
+ }
+ assert.equal(walking(HTH_LOWER_VIEW),HTH_LOWER_VIEW.walkFloor);assert.equal(blocked(HTH_LOWER_VIEW),false);
+ assert.ok(CAMPUS.landmarks.some(p=>p.id===HTH_LOWER_VIEW.id));
+ for(const [u,v] of [[59.08,7],[62.92,7],[52,7],[49,7]])assert.equal(blocked(hthPoint(u,v)),true,'rails, planted separator and tree block passage');
+});
+
+test('lower transition surfaces use the actual rendered triangle planes and finite upward normals',()=>{
+ const L=HTH_LOWER_TERRACES,p=world.children[6].geometry.getAttribute('position'),n=world.children[6].geometry.getAttribute('normal');
+ for(const part of [...L.upper.triangles,...L.bank]){
+  const x=part.points.reduce((s,p)=>s+p.x,0)/3,z=part.points.reduce((s,p)=>s+p.z,0)/3;let found=false;
+  for(let i=0;i<p.count;i+=3){
+   const vs=[0,1,2].map(j=>({x:p.getX(i+j),y:p.getY(i+j),z:p.getZ(i+j)}));
+   if(Math.abs(vs.reduce((s,p)=>s+p.x,0)/3-x)>.001||Math.abs(vs.reduce((s,p)=>s+p.z,0)/3-z)>.001)continue;
+   if(vs.every(v=>Math.abs(v.y-part.heightAt(v.x,v.z))<.0001)){
+    assert.ok(n.getY(i)>.8,'upward transition top');assert.ok(Math.abs(vs.reduce((s,p)=>s+p.y,0)/3-part.heightAt(x,z))<.0001);found=true;break;
+   }
+  }
+  assert.ok(found,'real transition top found');
+ }
 });

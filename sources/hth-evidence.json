@@ -368,7 +368,7 @@
     "geometry": "Fitted podium split, tower and ground shell clipped inside original perimeter; sloping white hood frames with faceted curved aperture corners; glass west bridge endpoints fitted to mapped buildings.",
     "bridge": "Planned span31.110 m and clear width2.800 m retained as independent evidence; reconstructed span between map endpoints differs. No interior route.",
     "terrain": "NSW5m DEM remains unchanged. Bounded reconstructed entrance, ramps and eastern plaza sit above it with solid retaining sides. Bounds stay inside existing DEM coverage.",
-    "limitations": "Eastern hospital bridge/buildings, northern lower lawn terraces, water feature, fine signage, service cores and interiors remain incomplete. Detailed dimensions and later revised/as-built condition unverified. Browser runtime visual QA pending.",
+    "limitations": "Eastern hospital bridge/buildings, water feature, exact terrace seating folds, detailed planting, signage, service cores and interiors remain incomplete. Historical levels and fitted geometry are not as-built survey data. Browser runtime visual QA pending.",
     "entrance": "Planned FFL56.240 terrace and eight fitted170mm tapered L treads, closed revolving/hinged doors, warm panelled soffit and planted edge. Count, rise/run, door dimensions, terrace perimeter, column positions and handrail are reconstructed. Two fitted approach runs now reference Mod3 1:22 labels, joined by a level bend and terrain toe transition. Stepped corten beds and high-edge rails are reconstructed; see approachReconstruction.",
     "atrium": "All three original mapped notch faces use plain glazing below planned Level4FFL74.200, with fine framing. Upper notch finish remains simplified. Northern short elevation has4podium and5towerhood bays fromDA2001 and completedphoto.",
     "plaza": {
@@ -379,6 +379,15 @@
       "landscape": "Angular raised lawn with pale coping, three lawn palms and five southern palms, five corten beds, four timber bench runs and four dark lamps. Dimensions, plants/species/counts and fixture positions are photo-fitted. Original procedural geometry only; source pixels not copied.",
       "terrain": "Retained DEM lies approximately2\u20134.3m below the planned plaza. Bounded solid retaining sides extend into it; entrance is reached through the existing fitted ramps. These exposed model boundaries are not photo-verified built walls; adjacent hospital context and northern lower terraces remain incomplete.",
       "remaining": "Northern lower lawn terraces, eastern hospital bridge/buildings, water feature, detailed service entries and exact paving patterns remain incomplete. Later Mod4 landscape revisions unverified; browser runtime QA pending."
+    },
+    "lowerTerraces": {
+      "status": "Original fitted reconstruction from completed photographs and historical plans; no as-built survey",
+      "layout": "Separate lower lawn north of main lawn, broad pale coping, intervening corten planted strip, eastern stair and narrow upper circulation terrace. Former rectangular high-plaza north edge trimmed to avoid overlapping lower surfaces.",
+      "levels": "Lower lawn55.300 follows historical Mod2 terrace-region label. Upper west and stair landing fitted56.240, explicitly40mm above historical56.200 label; eastern shared vertices match existing model plaza56.340/56.640/56.690. All upper triangles have exact affine rendering/walking functions.",
+      "stairs": "Five fitted188mm rises and500mm treads,4m nominal width, eastern lower landing, paired dark rails. No direct High Street stair is claimed.",
+      "bank": "Eight fitted planted transition triangles have outer vertices at retained DEM+60mm and inner edge55.200 just below the lawn/copings. Outer edges interpolate between vertices and can differ by about22mm from DEM+60mm between samples. Extent stays north of lawn and within approximate northern planboundaryv-6.5. This is not a surveyed biofiltration/drainage design.",
+      "landscape": "Four fitted young trees with open narrow-leaf clusters and original low-poly grass clumps. Species/counts/positions are not a tree inventory. Corten skin6mm visual offset prevents coplanar flicker at retained underlying wall.",
+      "limitations": "Mod4 Design Levels North B-ASP-LA-1303 P (01 July2024) not obtained. 2021 landscape levels55.34/54.44/53.76 are historical context only, not merged into a verified current schedule. Eastern hospital context, finer seating folds, exact planting and drainage remain incomplete. Browser runtime visual QA pending."
     }
   },
   "entryAtriumEvidence": {
@@ -1160,5 +1169,288 @@
     "outcome": "Passed after raising bench supports to meet the revised seat height",
     "checks": "13 HTH tests; no overlap with other retained buildings or mapped trees; component walking/render planes, stairs and arrival point checked.",
     "limitation": "Outer east/south edges approximately3.1\u20134.3m above retained DEM are reconstructed model retaining boundaries; unfinished surrounding hospital/terrace context."
+  },
+  "lowerTerracePlanReview": {
+    "subject": "HTH northern lower terraces: plan, surface-level and connection evidence",
+    "scope": "Read-only research; no repository edits. Historical design levels and fitted coordinates remain provisional because Mod4 landscape drawings were not obtained.",
+    "sources": [
+      {
+        "key": "mod2-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2023/10/A22-a-1-SSD-10822510-Mod-2-Approved-Plans-5.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod2-plans.pdf",
+        "sha256": "703ea62ec2979cd0b1653f4461b8da80b095ab7552e9771d440a36b6afab5299",
+        "download_status": 200
+      },
+      {
+        "key": "mod3-plans",
+        "url": "https://cms.plenary.com/wp-content/uploads/2024/06/SSD-10822510-Mod-3-Approved-Plans.pdf",
+        "local": "/tmp/earthwalk-hth-research/mod3-plans.pdf",
+        "sha256": "dc3442a85b534c300f39f7777413d44403af05e81aa064250949435a76b35a8a",
+        "download_status": 200
+      },
+      {
+        "key": "mod4-consent",
+        "url": "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSD-10822510-MOD-4%2120250416T012359.395+GMT",
+        "local": "/tmp/earthwalk-hth-research/mod4-consent.pdf",
+        "sha256": "637012218d4468460553229e0fcf56ce8488507a30bf8e374efd34986a4e5a92",
+        "download_status": 200
+      },
+      {
+        "key": "landscape-a22-2021",
+        "url": "https://cms.plenary.com/wp-content/uploads/2022/11/HTH-Landscape-Drawings-a22-set.pdf",
+        "local": "/tmp/earthwalk-hth-research/landscape-a22.pdf",
+        "sha256": "7ef5242331874248c5fa0e6c38f49e99ee0f25d74ff2fc2c7322f2e97dac2bbd",
+        "download_status": 200,
+        "revision_warning": "Plenary labels this Mod4 landscaping, but inspected title blocks are 2021. Do not treat as newer approved drawings."
+      }
+    ],
+    "inspected_images": [
+      {
+        "path": "/tmp/earthwalk-hth-research/mod2-lower-terraces.png",
+        "source": "Mod2 plans PDF p4, DA1001 C",
+        "render": "/usr/bin/pdftoppm -f4 -l4 -scale-to10000 -x3700 -y100 -W2400 -H1900 -png -singlefile"
+      },
+      {
+        "path": "/tmp/earthwalk-hth-research/mod3-lower-terraces.png",
+        "source": "Mod3 plans PDF p2, DA1001 D",
+        "render": "Same crop, page2"
+      },
+      {
+        "path": "/tmp/earthwalk-hth-research/landscape-north-02.png",
+        "source": "2021 landscape PDF p2, 20084_SSDA-002 J, 07 September2021"
+      },
+      {
+        "path": "/tmp/earthwalk-hth-research/landscape-north-03.png",
+        "source": "2021 landscape PDF p3, 20084_SSDA-003 I, 07 September2021"
+      },
+      {
+        "path": "/tmp/earthwalk-hth-research/landscape-north-04.png",
+        "source": "2021 landscape PDF p4, 20084_SSDA-004 F, 27 July2021"
+      },
+      {
+        "path": "/tmp/earthwalk-hth-research/archdaily-ground-large.jpg",
+        "source": "Architectus ground-floor drawing published on ArchDaily2026; drawing revision/date absent",
+        "url": "https://images.adsttc.com/media/images/69b4/2fc2/785c/2724/7893/1a4d/large_jpg/unsw-hth-drawings-page-2-2.jpg?1773416426"
+      }
+    ],
+    "topology_from_mod2_mod3": [
+      "High Street is north. The main raised lawn is south of the terraced landscape, not the northernmost landscape strip.",
+      "Angular bands traverse approximately east-west north of the lawn. Trees/planting pockets interrupt the bands; the edges fold rather than forming a rectangular amphitheatre.",
+      "A narrow, separate white inset extends south from the High Street boundary near gridE. Its sides include vertically hatched boundary elements; it is not the main plaza or ramp bend.",
+      "The western side abuts the north/east ramp and paved plaza approach. Keep that corridor free; do not fill across it with a broad terrace slab.",
+      "Short parallel stair-like strips appear at the eastern end of the southern terrace group, beside the upper lawn. Other folding strips connect around planting pockets.",
+      "A planted strip separates much of the terraces from High Street. The plan does not show a wide direct central staircase through the entire planted strip to the street."
+    ],
+    "mod2_level_associations": [
+      {
+        "RL_AHD": 55.3,
+        "association": "Inside the broad lower terraced region near gridF-G, north of the upper56.200 region. Spot is not marked TOW and has no wall-top leader. Tree symbols obscure the surface hatch; cannot confidently classify grass versus hardscape from this architectural sheet alone.",
+        "model_fit_uv": [
+          55,
+          1.7
+        ]
+      },
+      {
+        "RL_AHD": 56.2,
+        "association": "Near western end of the upper terraced/landscape region, south of55.300 and adjacent to the ramp-side planted edge. Not a labelled wall top; exact substrate grass/paving is ambiguous.",
+        "model_fit_uv": [
+          43,
+          5
+        ]
+      },
+      {
+        "RL_AHD": 54.986,
+        "association": "Within the separate white High Street-side inset near gridE, north of the culvert easement line. This is distinct from main ramp bend55.670; it is most consistent with an inset seating/paved-area level, but the architectural sheet does not specify material.",
+        "model_fit_uv": [
+          39,
+          -3
+        ]
+      },
+      {
+        "RL_AHD": 54.17,
+        "association": "At northern site boundary west of inset, beside street landscape. Not a terrace top or ramp endpoint."
+      },
+      {
+        "RL_AHD": 55.67,
+        "association": "Main entrance ramp bend to west. Do not assign it to lower seating terrace."
+      },
+      {
+        "RL_AHD": 56.237,
+        "association": "Paved approach beyond southern ramp end, southwest of terraces."
+      },
+      {
+        "RL_AHD": 56.8,
+        "association": "Inside large raised lawn south of terraces."
+      }
+    ],
+    "mod3_limit": "DA1001 D retains the angular terrace topology but removes those external spot labels. It does not confirm their survival.",
+    "older_landscape_explanation": {
+      "status": "2021 superseded proposal: useful for semantic interpretation, not exact built grading.",
+      "identified_features": "Raised turf; seating edge with stairs/ramp; informal terraced seating with planting pockets; biofiltration; planted slope; High Street seating.",
+      "section_levels_AHD": [
+        {
+          "RL": 56.8,
+          "surface": "Raised lawn"
+        },
+        {
+          "RL": 56.24,
+          "surface": "Adjacent plaza"
+        },
+        {
+          "RL": 55.34,
+          "surface": "Lower terraced platform surface"
+        },
+        {
+          "RL": 54.44,
+          "surface": "Biofiltration/low planting surface"
+        },
+        {
+          "RL": 53.76,
+          "surface": "High Street-side surface"
+        },
+        {
+          "RL": 53.181,
+          "surface": "Buried stormtrap level; NOT walkable ground"
+        }
+      ],
+      "pale_seating": "Perspective shows pale continuous folded retaining/seating faces around lawn and planted pockets; small steps are integrated between levels. Neither all pale bands nor their tops should become broad walking ramps.",
+      "connection": "Terracing descends north toward street-side planting and seating. Main public approach remains around the west side. The old1:14 label belongs to that earlier design and should not override Mod3 ramps1:22.",
+      "difference_warning": "Older lower level55.34 resembles Mod2spot55.300 but is not identical; do not combine them as one surveyed schedule."
+    },
+    "fitted_geometry_guidance": {
+      "coordinate_basis": "Same approximate two-column grid fit as hth-east-plaza-plan-review.json. Source A2\u2192(2,3.4),C2\u2192(20,3.4); u\u22482+18/16.05*gridX, v\u2248gridY-.6. Not survey georeferencing.",
+      "lower_terrace_group_bounds_uv": {
+        "u": [
+          43,
+          63
+        ],
+        "v": [
+          -0.5,
+          12
+        ]
+      },
+      "upper_terrace_band_v": [
+        5,
+        11
+      ],
+      "lower_terrace_band_v": [
+        -0.5,
+        4
+      ],
+      "northern_planted_strip_v": [
+        -6.7,
+        0
+      ],
+      "street_side_inset_bounds_uv": {
+        "u": [
+          36,
+          44
+        ],
+        "v": [
+          -6.1,
+          0.2
+        ]
+      },
+      "north_street_boundary_v": -6.7,
+      "approach_warning": "Keep u\u224833..43 west-side corridor and existing ramp connections clear; actual width varies with angled building/landscape edges.",
+      "reconstruction_advice": "A bounded pair of asymmetric folded terraces with pale seat/retaining edges and planting pockets is supported. Use historical surface levels only as disclosed provisional anchors; fit transitions rather than invent exact intermediate step schedules. Avoid levelling the entire north strip to55.3 or56.2."
+    },
+    "newer_plan_search": {
+      "result": "No newer landscape PDF obtained in bounded search. Exact-design-level queries returned the known Mod4 consent only. Search-engine indexed node list was stale and live page unrelated.",
+      "required_sheets_from_mod4_consent": [
+        "B-ASP-LA-0501 Q, General Arrangement Overall,01 July2024",
+        "B-ASP-LA-1301 Q, Materials and Finishes North,13 November2024",
+        "B-ASP-LA-1303 P, Design Levels North,01 July2024",
+        "B-ASP-LA-2501 H, High Street and Botany Street Sections,01 July2024",
+        "B-ASP-LA-2502 H /2503 J, Public Domain Interface Sections,01 July2024"
+      ],
+      "access_boundary": "Previously403 attachment endpoints were not retried or worked around."
+    },
+    "limits": [
+      "No label reviewed is explicitly a top-of-wall elevation.",
+      "Mod2 external surfaces cannot be assumed as-built or unchanged in Mod3/Mod4.",
+      "The2021 landscape perspective is an illustration, not a completed photograph.",
+      "The published2026 architect plan gives no verified revision or levels.",
+      "Pale material appearance and completed stair details should be cross-checked against inspected finished photographs."
+    ]
+  },
+  "lowerTerracePhotoReview": {
+    "review_date": "2026-12-27",
+    "scope": "Read-only lower northern terrace location and topology review; no repository edits.",
+    "images": [
+      {
+        "url": "https://images.adsttc.com/media/images/69b4/2fac/3c49/4944/8bbc/768d/large_jpg/unsw-health-translation-hub-architectus_2.jpg?1773416390",
+        "local_path": "/tmp/earthwalk-hth-research/archdaily-lower-lawn-large.jpg",
+        "sha256": "a63e315405b9523aff95cae2da4f34fb211264117df25d58fee4f53801a19b82",
+        "http_status": 200,
+        "viewed_pixels": true,
+        "source_page": "https://www.archdaily.com/1039612/unsw-health-translation-hub-architectus/69b42fac3c4949448bbc768d-unsw-health-translation-hub-architectus-photo",
+        "credit": "Ned Donohoe; verified gallery metadata",
+        "source_kind": "Architect-provided project gallery with credited completed photograph",
+        "location_certainty": "High: HTH eastern glazing is behind, its northern corner and High Street tram intersection are visible right.",
+        "observations": [
+          "Narrow lower lawn lies north of the larger lawn and timber backed seat. An angular corten planted strip separates the lawns.",
+          "A broad pale concrete coping wraps the lower lawn on its street-facing side; dense planting lies outside it.",
+          "Handrails and partial steps appear on the hospital-side end. The photo does not expose a direct street-footpath connection."
+        ],
+        "capture_date": "Not verified; publication is 2026, not proof of capture date."
+      },
+      {
+        "url": "https://architectus.com.au/wp-content/uploads/2021/08/UNSW-Health-Translation-Hub_HuftonCrow_01-1600x1586.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/architectus-1.jpg",
+        "sha256": "0502f9194320c394fb65de30d5428fe1bb89d8da882282574d844840f0c8d762",
+        "viewed_pixels": true,
+        "source_page": "https://architectus.com.au/projects/health-translation-hub/",
+        "location_certainty": "High: aerial identifies High Street, HTH and hospital simultaneously.",
+        "observations": [
+          "The lower lawn is a narrow angular strip north of the large palm lawn, inside a pale outer retaining edge.",
+          "A stair is visible at its hospital-side end. White edges form several offsets; planting continues toward the street below.",
+          "The full route from High Street footpath into this lower terrace is obscured. Do not infer a direct crossing or stair from this view."
+        ]
+      },
+      {
+        "url": "https://leathwood.com.au/uploads/general/_768x1152_crop_center-center_none_ns/251202_LeathwoodUNSW594.jpg",
+        "local_path": "/tmp/earthwalk-hth-research/leathwood-594.jpg",
+        "sha256": "9dbe1e7ca91375c92bb8ea039bbc32d2908797b688fd7d11f97c5117f4a35f95",
+        "viewed_pixels": true,
+        "source_page": "https://leathwood.com.au/projects/unsw-health-translation-hub",
+        "location_certainty": "Moderate to high: consistent reverse view of the lower northern lawn toward hospital cladding, with matching angular pale walls and planted separator. Exact camera point unverified.",
+        "observations": [
+          "Pale wall follows the grass perimeter, with broad seat-like horizontal surfaces and a lower ledge beside planting.",
+          "Steps appear at the hospital-side end, beside a rust-coloured planted edge and dark handrail.",
+          "This is useful lower-terrace material/section evidence; it should not be reused as a second unrelated lawn elsewhere."
+        ]
+      }
+    ],
+    "coherent_topology": [
+      "South: existing main palm lawn with timber backed seating.",
+      "Intermediate: angular planted separator with corten face toward the lower lawn.",
+      "North: narrow lower lawn bounded by broad pale concrete coping/retaining edge.",
+      "Outside the pale edge: planting towards High Street.",
+      "Hospital-side end: stair/rail transition between landscaped levels; exact riser count and endpoints unverified."
+    ],
+    "implementation_constraints": [
+      "Treat the lower lawn as part of the existing northeastern landscape group, not an independent generic planter.",
+      "Keep corten planted separator distinct from pale concrete outer seatwall.",
+      "Do not add a direct High Street stair solely from these photographs.",
+      "Use plans for route and RL evidence; photographs establish relative levels and appearance only.",
+      "Wall heights, lawn outlines, step count and fitted coordinates remain reconstruction."
+    ],
+    "new_image_manifest": "/tmp/earthwalk-hth-research/archdaily-lower-lawn-large.json",
+    "no_new_access_restrictions": "Published large image returned200; no denied resource retried."
+  },
+  "lowerTerraceReconstruction": {
+    "status": "Original fitted reconstruction from completed photographs and historical plans; no as-built survey",
+    "layout": "Separate lower lawn north of main lawn, broad pale coping, intervening corten planted strip, eastern stair and narrow upper circulation terrace. Former rectangular high-plaza north edge trimmed to avoid overlapping lower surfaces.",
+    "levels": "Lower lawn55.300 follows historical Mod2 terrace-region label. Upper west and stair landing fitted56.240, explicitly40mm above historical56.200 label; eastern shared vertices match existing model plaza56.340/56.640/56.690. All upper triangles have exact affine rendering/walking functions.",
+    "stairs": "Five fitted188mm rises and500mm treads,4m nominal width, eastern lower landing, paired dark rails. No direct High Street stair is claimed.",
+    "bank": "Eight fitted planted transition triangles have outer vertices at retained DEM+60mm and inner edge55.200 just below the lawn/copings. Outer edges interpolate between vertices and can differ by about22mm from DEM+60mm between samples. Extent stays north of lawn and within approximate northern planboundaryv-6.5. This is not a surveyed biofiltration/drainage design.",
+    "landscape": "Four fitted young trees with open narrow-leaf clusters and original low-poly grass clumps. Species/counts/positions are not a tree inventory. Corten skin6mm visual offset prevents coplanar flicker at retained underlying wall.",
+    "limitations": "Mod4 Design Levels North B-ASP-LA-1303 P (01 July2024) not obtained. 2021 landscape levels55.34/54.44/53.76 are historical context only, not merged into a verified current schedule. Eastern hospital context, finer seating folds, exact planting and drainage remain incomplete. Browser runtime visual QA pending."
+  },
+  "lowerTerraceIndependentReview": {
+    "status": "16 HTH tests pass; actual mesh views coherent; no blocking geometry/collision defect found.",
+    "bankJoin": "Endpoint-based interpolation differs from DEM+60mm by up to21.4mm between samples; disclosed as approximate.",
+    "preview": "Slender foreground green shape is inset lawn cap across pale coping, not a stray triangle."
   }
 }
